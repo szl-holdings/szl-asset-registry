@@ -14,10 +14,10 @@ Machine-readable **legacy source-hint** map for Hugging Face assets in the SZLHO
 
 ## Source-binding evidence qualification (2026-11-20)
 
-The checked-in v1 map reports a plausible source-repo hint for 648 of 666 assets but carries no verified producer-source checkout and model/dataset artifact digest pair. The reproducible, network-free audit in `tools/source_binding_audit.py` classified **428 card-link hints to `estate-cards`** as `SHOWCASE_LINK_NOT_PRODUCER_PROOF`; it can identify those links without assuming the showcase repo trained 428 models. **Producer bindings proven by this input: 0** (missing proof fields, not proof no training occurred). The audit SHA-256-binds its input, rejects duplicate asset identities and unsupported self-asserted verification, and publishes no tokens. This is an honesty overlay; changing a source hint into an authenticated producer link requires a separately reviewed, asset-specific attestation and migration.
+The current map has 356 legacy repository hints across 397 typed assets. The source-binding audit classifies 55 card-method links to `estate-cards` as `SHOWCASE_LINK_NOT_PRODUCER_PROOF`. Its 65 override-method links to the same repository are included separately in the producer-evidence audit. Neither class verifies a producer. The [current unsigned shadow receipt](receipts/source-binding-shadow-018000f44f5e.json) binds every classification to the exact map bytes. The [previous receipt](receipts/source-binding-shadow-20261120.json) remains available for its own input digest. The November 20 baseline had 648 hints among 666 assets and 428 card-method links to `estate-cards`.
 
 ```bash
-python tools/source_binding_audit.py --input asset_map.json --output source-binding-shadow-20261120.json
+python tools/source_binding_audit.py --input asset_map.json --output source-binding-replay.json
 ```
 
 The output is exclusive-create and should be retained with the source map commit. `coverage.mapped` is a historical count of hints, not a release gate, trained-model count, or operational-source-bound count.
