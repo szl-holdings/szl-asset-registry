@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please credit SZL Holdings."
-title: "szl-asset-registry - Canonical HF-asset -> GitHub source-repo map (fail-closed; 351 assets, 222 evidence-mapped, 129 honest-unmapped) (SZL Holdings governed-AI estate)"
+title: "SZL Asset Registry"
 authors:
   - name: SZL Holdings
 type: software
