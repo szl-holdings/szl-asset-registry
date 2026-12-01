@@ -2,7 +2,6 @@
 `szl-holdings/<repo>@<40-hex>` recorded by sync/publish commits. Titles only; no file content. Resumable."""
 import os, sys, json, re
 from .common import *
-TOK = os.environ.get("HF_TOKEN_SZL") or os.environ["HF_TOKEN"]
 RAW = os.path.join(RAW_ROOT, "hf")
 OUT = f"{RAW}/hf_commits.json"
 SEG = {"model": "models", "dataset": "datasets", "space": "spaces", "kernel": "kernels"}
@@ -10,6 +9,9 @@ PIN = re.compile(r"szl-holdings/([A-Za-z0-9_.-]+)@([0-9a-f]{40})")
 PIN_SHORT = re.compile(r"szl-holdings/([A-Za-z0-9_.-]+)@([0-9a-f]{7,39})\b")
 
 def main():
+    token = os.environ.get("HF_TOKEN_SZL") or os.environ.get("HF_TOKEN")
+    if not token:
+        raise RuntimeError("An authenticated Hugging Face reader is required for commit ingestion")
     inv = json.load(open(f"{RAW}/hf_inventory.json"))
     st = json.load(open(OUT)) if os.path.exists(OUT) else {"items": {}}
     n = 0
@@ -18,7 +20,7 @@ def main():
             key = f"{kind}:{it['id']}"
             if key in st["items"]: continue
             try:
-                c = http_json(f"https://huggingface.co/api/{seg}/{it['id']}/commits/main", TOK)
+                c = http_json(f"https://huggingface.co/api/{seg}/{it['id']}/commits/main", token)
                 titles = [{"id": x["id"], "title": x["title"], "date": x.get("date")} for x in c[:50]]
                 pin = None
                 for t in titles:

@@ -3,6 +3,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import http.server, json, os, threading, unittest
 from registry_db.ingest import common, gh_refs, hf_commits
+from unittest.mock import patch
 import re
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -60,6 +61,13 @@ class ReferenceExtractionTest(unittest.TestCase):
         t = "deploy(hf): sync szl-holdings/a11oy@02fe78903c859aa7ef570b96bcb36724b5d59bb4 derived COPY"
         m = hf_commits.PIN.search(t); self.assertEqual((m.group(1), m.group(2)), ("a11oy", "02fe78903c859aa7ef570b96bcb36724b5d59bb4"))
         self.assertIsNone(hf_commits.PIN.search("sync szl-holdings/a11oy@abc123"))      # short shas are not accepted as verified pins
+
+class CommitIngestionAuthenticationTests(unittest.TestCase):
+    def test_reader_required_before_inventory_or_network_access(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "authenticated Hugging Face reader"):
+                hf_commits.main()
+
 
 if __name__ == "__main__":
     unittest.main()

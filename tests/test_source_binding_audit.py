@@ -85,10 +85,9 @@ class SourceBindingAuditTests(unittest.TestCase):
     def test_committed_shadow_receipt_is_byte_bound_to_current_asset_map(self):
         root = Path(__file__).resolve().parents[1]
         raw = (root / "asset_map.json").read_bytes()
-        receipt = read_json_strict(
-            (root / "receipts/source-binding-shadow-20261120.json").read_bytes()
-        )
         digest = hashlib.sha256(raw).hexdigest()
+        receipt_path = root / "receipts" / f"source-binding-shadow-{digest[:12]}.json"
+        receipt = read_json_strict(receipt_path.read_bytes())
         self.assertEqual(receipt["source_map_sha256"], digest)
         self.assertEqual(receipt, audit_map(read_json_strict(raw), digest))
 

@@ -18,11 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/validate.py
-      - run: python -m unittest discover -s tests -p 'test_model_hygiene.py' -v
-      - run: python -m unittest discover -s tests -p 'test_drift_gate.py' -v
-      - run: python -m unittest discover -s tests -p 'test_coverage_check.py' -v
-      - run: python -m unittest discover -s tests -p 'test_build_catalog.py' -v
-      - run: python -m unittest discover -s tests -p 'test_verify_receipt.py' -v
+      - run: python -m unittest discover -s tests -v
       - run: python tools/test_unmapped_reasons.py
       # The drift gate ALWAYS runs (consult v480, S3): an absent pins file
       # is a reported unseeded state (green zero-pin verdict), never a skip.
@@ -32,6 +28,10 @@ jobs:
       - name: "Catalog deterministic replay (regenerated catalog must be byte-identical to committed bytes)"
         run: |
           python tools/build_catalog.py .
-          git diff --exit-code -- data/
+          changes="$(git status --porcelain --untracked-files=all -- data/)"
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
       # Receipt verification: clean-room re-derivation at each pinned revision (unsigned evidence, never grants publication).
       - run: python tools/verify_receipt.py
