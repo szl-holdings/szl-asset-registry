@@ -62,7 +62,8 @@ The [frozen 184-row public model triage snapshot](data/hf_public_model_hygiene_2
 
 A read-only, timestamped public Hub model census is available with:
 `python tools/audit_model_hygiene.py --live --output hf-model-hygiene-$(date -u +%Y%m%dT%H%M%SZ).json`.
-For offline replay, pass `--snapshot <public-full-models-response.json>` instead of `--live`.
+For offline replay, pass `--snapshot <full-models-response.json>` instead of `--live`.
+A supplied snapshot is labeled `SUPPLIED_SNAPSHOT_ORIGIN_UNVERIFIED`, even if it contains private rows: its declared visibility flags do not establish authenticated provenance or complete coverage. The report separately counts declared private, public, and unspecified-visibility rows. If a supposedly public API input contains private rows, the tool reports `PROVENANCE_CONFLICT` rather than a public coverage certificate. **Keep authenticated private snapshots on authorized private storage; do not commit them to this public repository.**
 The output path is exclusive-create; the tool never changes Hub repository content or visibility.
 
 At **2026-11-19T14:46:49Z**, the independent public API read returned **184 models**.
