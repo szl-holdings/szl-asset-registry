@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Contract tests for fail-closed, read-only HF model hygiene census."""
 import importlib.util
+import json
 from pathlib import Path
+import tempfile
 import unittest
 
 # The existing protected CI targets this module by filename. Re-export the
@@ -116,6 +118,51 @@ class HygieneTest(unittest.TestCase):
         items = [model("repo-" + str(n), []) for n in range(hygiene.MAX_MODELS)]
         with self.assertRaises(ValueError):
             self.report(*items)
+
+    def test_public_scope_preserves_existing_contract(self):
+        report = self.report(model("public", ["README.md", "weights.gguf"]))
+        self.assertEqual(report["scope"], "PUBLIC_API_ONLY")
+        self.assertEqual(report["coverage"]["status"], "COMPLETE_FOR_RETURNED_PUBLIC_LIST_BELOW_API_CAP")
+
+    def test_supplied_snapshot_private_rows_are_never_labeled_public(self):
+        private_row = model("private-fixture", ["adapter_model.safetensors"])
+        private_row["private"] = True
+        public_row = model("public-fixture", ["README.md"])
+        public_row["private"] = False
+        report = hygiene.audit([private_row, public_row], observed_at="2026-12-01T00:00:00Z",
+                               input_kind="provided_snapshot")
+        self.assertEqual(report["scope"], "SUPPLIED_SNAPSHOT_ORIGIN_UNVERIFIED")
+        self.assertEqual(report["source"], "CALLER_SUPPLIED_OFFLINE_SNAPSHOT")
+        self.assertEqual(report["coverage"]["status"], "COMPLETE_FOR_RETURNED_INPUT_BELOW_API_CAP")
+        self.assertEqual(report["counts"]["declared_private_model_rows"], 1)
+        self.assertEqual(report["counts"]["declared_public_model_rows"], 1)
+        self.assertEqual(report["counts"]["visibility_unspecified_rows"], 0)
+        self.assertFalse(report["mutation_performed"])
+        self.assertTrue(all(not row["training_verified"] for row in report["models"]))
+
+    def test_public_api_private_row_conflict_fail_closed(self):
+        private_row = model("private-fixture", [])
+        private_row["private"] = True
+        report = self.report(private_row)
+        self.assertEqual(report["scope"], "PUBLIC_API_PRIVATE_ROW_CONFLICT")
+        self.assertEqual(report["coverage"]["status"], "PROVENANCE_CONFLICT")
+
+    def test_invalid_inventory_provenance_rejected(self):
+        with self.assertRaises(ValueError):
+            hygiene.audit([], observed_at="2026-12-01T00:00:00Z", input_kind="guess")
+
+    def test_cli_supplied_snapshot_scope_round_trip(self):
+        fixture = model("private-fixture", ["README.md", "model.safetensors"])
+        fixture["private"] = True
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "snapshot.json"
+            output = Path(tmp) / "audit.json"
+            source.write_text(json.dumps([fixture]), encoding="utf-8")
+            self.assertEqual(hygiene.main(["--snapshot", str(source), "--output", str(output)]), 0)
+            report = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(report["scope"], "SUPPLIED_SNAPSHOT_ORIGIN_UNVERIFIED")
+        self.assertEqual(report["counts"]["declared_private_model_rows"], 1)
+        self.assertFalse(report["models"][0]["training_verified"])
 
     def test_order_deterministic(self):
         names = [row["repo"] for row in self.report(model("z", []), model("a", []))["models"]]

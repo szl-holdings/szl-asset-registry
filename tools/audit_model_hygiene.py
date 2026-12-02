@@ -26,7 +26,9 @@ SOFTWARE_TAGS = {"software", "kernels", "kernel", "not-weights", "test-fixture",
 CANDIDATE_TAGS = {"proposal-only", "not-promotable", "research-only", "experimental"}
 
 
-def audit(models: list[dict], *, observed_at: str) -> dict:
+def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api") -> dict:
+    if input_kind not in {"public_api", "provided_snapshot"}:
+        raise ValueError("unrecognized model inventory provenance")
     if not isinstance(models, list):
         raise ValueError("Hugging Face response must be a list")
     if len(models) >= MAX_MODELS:
@@ -104,13 +106,31 @@ def audit(models: list[dict], *, observed_at: str) -> dict:
         })
     rows.sort(key=lambda r: r["repo"].lower())
     counts = Counter(flag for row in rows for flag in row["flags"])
+    private_rows = sum(row["public_api_private_field"] is True for row in rows)
+    public_rows = sum(row["public_api_private_field"] is False for row in rows)
+    unknown_visibility_rows = len(rows) - private_rows - public_rows
+    if input_kind == "provided_snapshot":
+        scope = "SUPPLIED_SNAPSHOT_ORIGIN_UNVERIFIED"
+        coverage_state = "COMPLETE_FOR_RETURNED_INPUT_BELOW_API_CAP"
+        scope_limit = "Supplied snapshots may include private rows. Their origin and completeness are not independently authenticated."
+    elif private_rows:
+        scope = "PUBLIC_API_PRIVATE_ROW_CONFLICT"
+        coverage_state = "PROVENANCE_CONFLICT"
+        scope_limit = "An ostensibly public inventory contained private rows; do not certify public or estate coverage."
+    else:
+        scope = "PUBLIC_API_ONLY"
+        coverage_state = "COMPLETE_FOR_RETURNED_PUBLIC_LIST_BELOW_API_CAP"
+        scope_limit = "Private or inaccessible repositories are not included."
     return {
         "schema": "szl.hf.model-hygiene-census/v1",
         "observed_at": observed_at,
-        "source": URL,
-        "scope": "PUBLIC_API_ONLY",
-        "coverage": {"status": "COMPLETE_FOR_RETURNED_PUBLIC_LIST_BELOW_API_CAP", "models": len(rows)},
+        "source": URL if input_kind == "public_api" else "CALLER_SUPPLIED_OFFLINE_SNAPSHOT",
+        "scope": scope,
+        "coverage": {"status": coverage_state, "models": len(rows)},
         "counts": {
+            "declared_private_model_rows": private_rows,
+            "declared_public_model_rows": public_rows,
+            "visibility_unspecified_rows": unknown_visibility_rows,
             "model_card_readme_missing": counts["MODEL_CARD_README_MISSING"],
             "license_metadata_not_observed": counts["LICENSE_METADATA_NOT_OBSERVED"],
             "no_recognized_tensor_weight_file": counts["NO_RECOGNIZED_TENSOR_WEIGHT_FILE"],
@@ -121,7 +141,7 @@ def audit(models: list[dict], *, observed_at: str) -> dict:
             "text_generation_label_without_recognized_tensor_weights": counts["TEXT_GENERATION_LABEL_WITHOUT_RECOGNIZED_TENSOR_WEIGHTS"],
         },
         "limits": [
-            "Private or inaccessible repositories are not included.",
+            scope_limit,
             "Non-tensor trained models (e.g. JSON/NumPy) may be valid despite absence of listed tensor files.",
             "Checkpoint filename and receipt-artifact presence do not prove training, weights identity, evaluations, runtime, or release.",
             "README presence and a declared license tag are only metadata; neither validates usage rights, documentation accuracy, training provenance or card quality.",
@@ -150,7 +170,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         models = live_models() if args.live else json.loads(args.snapshot.read_text(encoding="utf-8"))
         observed_at = datetime.now(timezone.utc).isoformat()
-        report = audit(models, observed_at=observed_at)
+        report = audit(models, observed_at=observed_at,
+                       input_kind="public_api" if args.live else "provided_snapshot")
         if args.output:
             # Avoid destructive replacement: new report path must be unused.
             with args.output.open("x", encoding="utf-8") as out:
