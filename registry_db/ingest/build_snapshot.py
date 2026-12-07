@@ -9,6 +9,33 @@ TOOL_VERSION = "0.1.0"
 ORG, HFORG = "szl-holdings", "SZLHOLDINGS"
 HF_TYPE = {"model": "hf_model", "dataset": "hf_dataset", "space": "hf_space", "kernel": "hf_kernel", "bucket": "hf_bucket", "collection": "hf_collection"}
 
+def typed_asset_map(rows):
+    """Index source hints by the Hub's composite (kind, id) identity.
+
+    Legacy asset_map uses plural type labels; inventory uses singular labels.
+    A missing/unknown type or duplicate typed identity cannot be resolved by
+    guessing or by letting the last row overwrite the first.
+    """
+    labels = {"models": "model", "datasets": "dataset", "spaces": "space",
+              "kernels": "kernel", "buckets": "bucket", "collections": "collection"}
+    index = {}
+    if not isinstance(rows, list):
+        raise ValueError("asset-map rows must be a list")
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("asset-map row must be an object")
+        typ, hid = row.get("type"), row.get("id")
+        if not isinstance(typ, str) or typ not in labels:
+            raise ValueError("asset-map row has missing or unsupported type")
+        if not isinstance(hid, str) or not hid.startswith(HFORG + "/") or hid.count("/") != 1 or not hid.split("/", 1)[1]:
+            raise ValueError("asset-map row has invalid Hub identity")
+        key = (labels[typ], hid)
+        if key in index:
+            raise ValueError("duplicate typed asset-map identity")
+        index[key] = row
+    return index
+
+
 def jl(p):
     with open(os.path.join(RAW, p)) as f: return json.load(f)
 def sha_file(p):
@@ -22,7 +49,7 @@ def main(out_path, quiet=False):
     sbinds = jl("hf/hf_source_bindings.json")["items"] if os.path.exists(f"{RAW}/hf/hf_source_bindings.json") else {}
     py = jl("pypi/pypi_inventory.json"); cf = jl("cloudflare/cf_inventory.json")
     cmp_ = jl("github/compare.json")["pairs"] if os.path.exists(f"{RAW}/github/compare.json") else {}
-    amap = {a["id"]: a for a in jl("github/asset_map_szl-asset-registry.json")["assets"]}
+    amap = typed_asset_map(jl("github/asset_map_szl-asset-registry.json")["assets"])
     audit = jl("github/audit_repo_events.json")["events"] if os.path.exists(f"{RAW}/github/audit_repo_events.json") else []
     heads = {n: r["gql"]["defaultBranchRef"]["target"]["oid"] for n, r in gh["repos"].items()}
     assets = {}; bindings = []; crefs = []
@@ -86,10 +113,10 @@ def main(out_path, quiet=False):
                     status = "identical" if pin["sha"] == head else (cmp_.get(cmp_key) or {}).get("status")
                     bindings.append({"asset_id": aid, "upstream_asset_id": f"github_repo:{ORG}/{pin['repo']}", "kind": "declared_map", "grade": "declared", "pinned_ref": pin["sha"], "upstream_head": head,
                                      "compare_status": status, "observed_at": cp["observed_at"], "evidence_path": f"hf/hf_card_pins.json#items.{kind}:{hid}.pins[{pin['pattern']}:L{pin['line']}]"})
-            am = amap.get(hid)
+            am = amap.get((kind, hid))
             if am and am.get("source_repo") and f"github_repo:{ORG}/{am['source_repo']}" in assets:
                 bindings.append({"asset_id": aid, "upstream_asset_id": f"github_repo:{ORG}/{am['source_repo']}", "kind": "declared_map", "grade": "declared", "pinned_ref": None, "upstream_head": heads.get(am["source_repo"]),
-                                 "compare_status": None, "observed_at": hf_obs, "evidence_path": f"github/asset_map_szl-asset-registry.json#assets[{hid}](method={am.get('method')})"})
+                                 "compare_status": None, "observed_at": hf_obs, "evidence_path": f"github/asset_map_szl-asset-registry.json#assets[{am['type']}:{hid}](method={am.get('method')})"})
 
     for key, rec in (sbinds or {}).items():
         parsed = parse_source_binding(rec.get("doc") or rec)

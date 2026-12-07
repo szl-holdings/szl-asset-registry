@@ -30,7 +30,7 @@ def write_raw(root, hf_pin=H1, repo_head=H2, with_compare=True):
         {"repo": "core", "kind": "pypi", "target_type": "project", "target_id": "szl-core", "evidence_path": "core:pyproject.toml#project.name", "snippet": "name=szl-core version=0.2.0"},
         {"repo": "core", "kind": "cloudflare", "target_type": "worker_script", "target_id": "core-worker", "evidence_path": "core:wrangler.toml#L1", "snippet": 'name = "core-worker"'},
         {"repo": "core", "kind": "hf", "target_type": "model", "target_id": "SZLHOLDINGS/orphan-ref", "evidence_path": "core:README.md#L3", "snippet": "see huggingface.co/SZLHOLDINGS/orphan-ref"}]})
-    _w(root, "github/asset_map_szl-asset-registry.json", {"assets": [{"id": "SZLHOLDINGS/declared-model", "source_repo": "core", "method": "card"}]})
+    _w(root, "github/asset_map_szl-asset-registry.json", {"assets": [{"id": "SZLHOLDINGS/declared-model", "type": "models", "source_repo": "core", "method": "card"}]})
     _w(root, "github/audit_repo_events.json", {"events": []})
     cmp_ = {}
     if with_compare and hf_pin != repo_head: cmp_[f"core@{hf_pin}...{repo_head}"] = {"status": "ahead"}
