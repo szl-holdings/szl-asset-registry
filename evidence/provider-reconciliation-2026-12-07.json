@@ -1,0 +1,246 @@
+{
+  "schema_version": "szl.provider_reconciliation.v1",
+  "observed_at_utc": "2026-12-07T12:13:31Z",
+  "scope": "read_only_reconciliation",
+  "github": {
+    "public_repo_count": 216,
+    "public_archived_count": 27,
+    "authenticated_accessible_lower_bound": 226,
+    "note": "Public count excludes private repos; authenticated connector union is not a canonical full-org export."
+  },
+  "huggingface": {
+    "author": "SZLHOLDINGS",
+    "models": 91,
+    "datasets": 172,
+    "spaces": 77,
+    "runtime_spot_checks": [
+      {
+        "id": "SZLHOLDINGS/a11oy",
+        "stage": "RUNNING",
+        "sha": "b4ffcb20b88ab71b2ee5935c13014a87e7850489",
+        "domains": [
+          "szlholdings-a11oy.hf.space",
+          "a-11-oy.com"
+        ],
+        "domains_stage": "READY"
+      },
+      {
+        "id": "SZLHOLDINGS/killinchu",
+        "stage": "RUNNING",
+        "sha": "93d56cf7f73910bdf861ea1a87ed6ecf8ce0fd89",
+        "domains": [
+          "szlholdings-killinchu.hf.space",
+          "killinchu.a-11-oy.com"
+        ],
+        "domains_stage": "READY"
+      }
+    ],
+    "unresolved": [
+      "energy-hologram_open_drift_105_bytes",
+      "many_publish_paths_document_HF_TOKEN_unset"
+    ]
+  },
+  "cloudflare": {
+    "account_id": "d2d4084c615189c795286ea5eaec2229",
+    "workers": [
+      {
+        "name": "curation-atlas",
+        "routes": [
+          "atlas.a-11-oy.com/*"
+        ],
+        "source": "szl-holdings/curation-atlas",
+        "source_status": "mapped",
+        "observability": true
+      },
+      {
+        "name": "puzzle-frontier",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false,
+        "bindings": "service:puzzle-frontier-api + assets"
+      },
+      {
+        "name": "puzzle-frontier-api",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false,
+        "bindings": "Durable Object PUZZLE_API"
+      },
+      {
+        "name": "szl-a11oy-governed-inference-a2bbe97e2b1e6719",
+        "routes": [
+          "a-11-oy.com/api/v2/*"
+        ],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false
+      },
+      {
+        "name": "szl-a11oy-product-edge-v4-2dde88b4595bd0e1",
+        "routes": [
+          "a-11-oy.com/*",
+          "www.a-11-oy.com/*"
+        ],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false
+      },
+      {
+        "name": "szl-agents-studio-store",
+        "routes": [],
+        "source": "szl-holdings/agents-studio/hosted/edge",
+        "source_status": "mapped",
+        "observability": false,
+        "worker_domain": "agents-store.a-11-oy.com"
+      },
+      {
+        "name": "szl-alert-relay",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": true,
+        "worker_domain": "ntfy.a11oy.net"
+      },
+      {
+        "name": "szl-cram-solver",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": true
+      },
+      {
+        "name": "szl-email-sender",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": true
+      },
+      {
+        "name": "szl-evidence-snapshot",
+        "routes": [
+          "api.a-11-oy.com/v1/evidence-snapshot"
+        ],
+        "source": "szl-holdings/szl-trust/ops/evidence-snapshot-worker/wrangler.jsonc",
+        "source_status": "mapped",
+        "observability": true
+      },
+      {
+        "name": "szl-inference-guard",
+        "routes": [
+          "inference.a-11-oy.com/v1/*",
+          "inference.a-11-oy.com/*"
+        ],
+        "source": null,
+        "source_status": "unverified",
+        "observability": true,
+        "bindings": "Analytics Engine szl_guard_events + service szl-revenue-tracker"
+      },
+      {
+        "name": "szl-mesh",
+        "routes": [],
+        "source": "szl-holdings/szl-mesh",
+        "source_status": "mapped",
+        "observability": false,
+        "bindings": "R2 + queues"
+      },
+      {
+        "name": "szl-outside-monitor",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": true,
+        "bindings": "KV + scheduled trigger"
+      },
+      {
+        "name": "szl-pay-alias",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false,
+        "worker_domain": "pay.a-11-oy.com",
+        "bindings": "service szl-inference-guard"
+      },
+      {
+        "name": "szl-portal-inventory",
+        "routes": [],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false
+      },
+      {
+        "name": "szl-receipt-gateway",
+        "routes": [
+          "a-11-oy.com/api/estate/*"
+        ],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false
+      },
+      {
+        "name": "szl-revenue-tracker",
+        "routes": [
+          "a-11-oy.com/api/a11oy/v1/*",
+          "a-11-oy.com/v1/*"
+        ],
+        "source": null,
+        "source_status": "unverified",
+        "observability": false,
+        "bindings": "Analytics Engine x402_revenue"
+      }
+    ],
+    "zone_status": {
+      "name": "szlholdings.com",
+      "status": "pending",
+      "reason": "ns_delegated_from_provider",
+      "authoritative_nameservers": [
+        "ns-cloud-b1.googledomains.com",
+        "ns-cloud-b2.googledomains.com",
+        "ns-cloud-b3.googledomains.com",
+        "ns-cloud-b4.googledomains.com"
+      ]
+    },
+    "registry_status": "D1 szl-asset-registry schema exists but current cross-platform evidence tables are empty",
+    "ai_gateway_status": "szl-router configured; latest observed logs are stale (no activity after 2026-11-17)"
+  },
+  "pypi": {
+    "packages": [
+      {
+        "name": "szl-gov",
+        "version": "0.1.0",
+        "tag": "v0.1.0",
+        "wheel_sha256": "8007ff5cf6965e796f747c32955cd67955aff97f63c94c49a2e3258d36989de0",
+        "sdist_sha256": "4f1f42096e4ce4253428eaac0bce4a9cd5abe8a6269b21edc8d0fdef484cc993"
+      },
+      {
+        "name": "szl-substrate",
+        "version": "0.1.0",
+        "tag": "v0.1.0",
+        "wheel_sha256": "33f2fb25c0f4816b25d5071a8fb73c69206a2de6ebec8ab82de8fbae52565255",
+        "sdist_sha256": "0ddb116e9b3a571655e1edeeeb0f3ba1bfd3c6e551d72bd8a81addaf975b135b"
+      },
+      {
+        "name": "szl-serve",
+        "version": "0.1.0",
+        "tag": "v0.1.0",
+        "wheel_sha256": "8a8fafd3f29aad0899bfcfe4320c09617f55b5f96dff135f940c920682c7dc1b",
+        "sdist_sha256": "1c900b11f32c4534c1ff59007bbe9ee96d999fce2e2d039a4bf422ceb468db56"
+      }
+    ],
+    "open_followups": [
+      "trusted_publisher_readback",
+      "PEP740_provenance_readback",
+      "tag_artifact_hash_crosscheck"
+    ]
+  },
+  "acceptance": [
+    "complete authenticated GitHub inventory",
+    "map every Worker to repo+commit+route_or_trigger",
+    "cross-check HF runtime SHAs against protected GitHub commits",
+    "classify energy-hologram drift with authenticated reads",
+    "cross-check PyPI hashes and provenance",
+    "populate asset-registry only through a source-controlled, reviewable ingest"
+  ],
+  "source_issue": "https://github.com/szl-holdings/szl-asset-registry/issues/49"
+}
