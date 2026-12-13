@@ -2,6 +2,12 @@
 
 Machine-readable **legacy source-hint** map for Hugging Face assets in the SZLHOLDINGS org. A matching repo name, shared README URL, or curated override is discovery metadata; it does **not** independently establish the GitHub checkout that produced an asset's model weights, dataset, or deployed Space. Source binding requires independently verified immutable revisions and artifact digests. The separate [producer-evidence audit](docs/PRODUCER_PROVENANCE_VS_CARD_LINKS.md) preserves that distinction before any production claim.
 
+## Scope and data boundary
+
+Clinical scope is UNKNOWN. The excerpt does not establish non-clinical operation, a no patient data policy, a no PHI policy, or synthetic-only operation.
+
+The repository provides a machine-readable legacy source-hint map for Hugging Face assets in the SZLHOLDINGS org. Reported counts describe the committed `asset_map.json` snapshot, not a live authenticated Hugging Face census.
+
 ## Status (committed asset_map.json snapshot, reconciled 2026-11-27)
 
 - 397 HF assets censused (134 models, 183 datasets, 80 spaces; includes private; census snapshot data/hf_census_20261127.json)
@@ -135,3 +141,13 @@ stdout with full backlog accounting.
 
 Design consults are recorded in wave-logs (Kimi v480 `e3f63149...`,
 Mistral v480 `c12bd881...`).
+
+
+
+## What this is NOT
+
+- Repository-name matches, README or card links, and curated overrides are discovery metadata, not verified producing-source identities.
+- A legacy repository link does not independently establish the GitHub checkout that produced an asset's model weights, dataset, or deployed Space.
+- Source binding requires independently verified immutable revisions and artifact digests. Neither card-method nor override-method links to `estate-cards` verify a producer.
+- `coverage.mapped` is a historical count of hints, not a release gate, trained-model count, or operational-source-bound count.
+- Unmapped assets are declared UNMAPPED with reasons rather than guessed. The current snapshot reports 41 unmapped assets; the historical November 20 sweep does not describe the current unmapped denominator.
