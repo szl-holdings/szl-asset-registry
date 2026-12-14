@@ -114,7 +114,9 @@ declared backlog entry with one of the reason tokens `no_hub_readme`,
 `card_method_deferred`, `override_method_deferred`, `unmapped_method_deferred`,
 `source_moved_during_measurement`. An asset that is neither pinned nor in the
 backlog is a `missing_backlog_entry` defect. An absent pins file is a reported
-unseeded state (green zero-pin verdict), never a reason to skip the gate in CI.
+unseeded input error (`missing_pins_file`, exit 2). Initialization is not an
+admitted state: create a valid pins document before enforcing CI; there is no
+missing-file exception or green zero-pin shortcut.
 
 **Defect tokens** (machine-stable, byte-stable output): `composite_pin_key_malformed`,
 `pin_key_type_prefix_invalid`, `pin_key_bare_id`, `pin_asset_unknown`,
@@ -123,7 +125,7 @@ unseeded state (green zero-pin verdict), never a reason to skip the gate in CI.
 `revision_sha_mutable_ref`, `revision_sha_invalid`, `readme_sha256_invalid`,
 `evidence_quote_empty`, `pinned_utc_invalid`, `backlog_key_invalid`,
 `backlog_asset_unknown`, `backlog_reason_invalid`, `backlog_entry_conflicts_pin`,
-`missing_backlog_entry`, `duplicate_id_type_pair`.
+`missing_backlog_entry`, `duplicate_id_type_pair`, `missing_pins_file`.
 
 **Pin fields.** `source_repo` (equal to the map row), `revision_sha` (40 lowercase
 hex; mutable refs such as HEAD/main/master rejected), `readme_sha256` (64 hex
@@ -132,8 +134,8 @@ over the Hub README.md bytes), `evidence_quote` (non-empty), `pinned_utc`
 source that moved during measurement defers to `source_moved_during_measurement`,
 never a mixed pin.
 
-**Exit codes.** 0 = valid (or unseeded), 1 = defects, 2 = input error
-(unreadable, malformed JSON, non-standard constants, duplicate asset_map keys,
+**Exit codes.** 0 = valid, 1 = defects, 2 = input error
+(missing pins, unreadable, malformed JSON, non-standard constants, duplicate asset_map keys,
 oversized input, excessive nesting). Verdicts are single-line sorted JSON on
 stdout with full backlog accounting.
 

@@ -8,13 +8,13 @@ are composite "{type}/{id}" with the exact grammar
 
 and every asset must be accounted for: pinned, or in a declared, per-asset
 reasoned backlog. Missing accounting = defect, fail-closed. An absent pins
-file is a reported unseeded state: a green zero-pin verdict, never a skip.
+file is an unseeded input error: initialize durable pins before admission.
 
 Implementation doctrine (consult v480, Mistral resp c12bd881...): fullmatch
 parsing (no `$` newline landmine), fixed defect ordering, byte-stable
 verdict output, verify-after-read is the seeder's job, not the gate's.
 
-Exit contract: 0 = valid (or unseeded), 1 = defects, 2 = input error.
+Exit contract: 0 = valid, 1 = defects, 2 = input error (including missing pins).
 """
 
 import argparse
@@ -78,6 +78,7 @@ REASON_RANK = {
             "backlog_entry_conflicts_pin",
             "missing_backlog_entry",
             "duplicate_id_type_pair",
+            "missing_pins_file",
         )
     )
 }
@@ -314,7 +315,10 @@ def evaluate(asset_map_path, pins_path):
         )
 
     if not pins_path.exists():
-        return 0, _verdict(asset_total, 0, 0, 0, [], [])
+        return 2, _verdict(
+            asset_total, 0, 0, 0, [],
+            [_defect("", "source_pins", "missing_pins_file")],
+        )
 
     try:
         pins_doc, duplicate_keys = _load_pins_pairs(_read_bounded(pins_path))

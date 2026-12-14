@@ -520,15 +520,16 @@ class DriftGateTests(unittest.TestCase):
 
     # ------------------------------------------------------- exit states
 
-    def test_absent_pins_file_green_zero_pin_verdict(self):
+    def test_absent_pins_file_fails_closed(self):
         exit_code, verdict = self.run_gate(pins_absent=True)
-        self.assertEqual(exit_code, 0)
+        self.assertEqual(exit_code, 2)
         self.assertEqual(verdict["asset_total"], 7)
         self.assertEqual(verdict["pins_total"], 0)
         self.assertEqual(verdict["pins_valid"], 0)
         self.assertEqual(verdict["backlog_total"], 0)
         self.assertEqual(verdict["backlog"], [])
-        self.assertEqual(verdict["defects"], [])
+        self.assertEqual(len(verdict["defects"]), 1)
+        self.assert_has_defect(verdict, "", "source_pins", "missing_pins_file")
 
     def test_empty_pins_full_accounting_defects(self):
         exit_code, verdict = self.run_gate(
