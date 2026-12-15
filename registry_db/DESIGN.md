@@ -94,7 +94,7 @@ Read-only, paced (`INGEST_MIN_INTERVAL`, default 0.25s; PyPI 1s), honours 429 / 
 → `pypi_ingest` → `cf_ingest` (GET only; endpoints the token cannot read are recorded as gaps) → `gh_compare` → `build_snapshot` (deterministic JSON, sha256 = idempotency key) → `loader` (one transaction).
 Private repos: metadata and file *names* only; file contents are read for public repos only and never copied into the snapshot.
 PyPI note: `pypi.org/robots.txt` disallows `/pypi/*/json` for crawlers and the HTML pages sit behind a bot challenge (not bypassed). The job issues a bounded list of single-project JSON API lookups (names from our own repos, ≈170 requests at 1/s). It can be turned off; discovery by maintainer page is not possible without that challenge.
-Secrets: tokens are read from the environment (`GITHUB_TOKEN`, `HF_TOKEN_SZL`/`HF_TOKEN`, `CF_API_TOKEN_SZL`/`CLOUDFLARE_API_TOKEN`) and never written to disk or logs; the snapshot contains no credentials.
+Secrets: tokens are read from the environment (`GITHUB_TOKEN`, `HF_TOKEN_SZL`/`HF_TOKEN`, `CLOUDFLARE_API_TOKEN`) and never written to disk or logs; the snapshot contains no credentials.
 
 ## 8. Restore drill (defined before anything goes remote) — `registry_db/restore_drill.py`
 Local, executable, tested: backup (SQLite online backup) → restore into a **new** file → `integrity_check`, `foreign_key_check`, migration `verify`, receipt chain verifies and **head hash equals the source head**, per-table row count + content digest equal.
