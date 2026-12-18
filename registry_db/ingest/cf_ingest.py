@@ -1,8 +1,8 @@
-"""Step 5: Cloudflare read-only inventory (GET only). Token via env CF_API_TOKEN_SZL/CLOUDFLARE_API_TOKEN (never logged).
+"""Step 5: Cloudflare read-only inventory (GET only). Token via env CLOUDFLARE_API_TOKEN (never logged).
 Endpoints the token cannot read are recorded as visibility gaps, never silently dropped."""
 import os, sys, json
 from .common import *
-TOK = os.environ.get("CF_API_TOKEN_SZL") or os.environ["CLOUDFLARE_API_TOKEN"]
+TOK = os.environ["CLOUDFLARE_API_TOKEN"]
 RAW = os.path.join(RAW_ROOT, "cloudflare")
 API = "https://api.cloudflare.com/client/v4"
 
