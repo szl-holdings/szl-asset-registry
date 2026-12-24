@@ -11,6 +11,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.parse import urlencode
@@ -19,11 +20,59 @@ from urllib.request import Request, urlopen
 ORG = "SZLHOLDINGS"
 MAX_MODELS = 1000
 WEIGHT_SUFFIXES = (".safetensors", ".gguf", ".bin", ".pt", ".pth", ".onnx")
+ARRAY_SUFFIXES = (".npz", ".npy")
+SOURCE_SUFFIXES = (".py", ".rs", ".lean", ".v", ".c", ".cc", ".cpp", ".h", ".hpp", ".cu", ".cuh", ".js", ".jsx", ".ts", ".tsx", ".sh", ".ipynb")
+DOC_SUFFIXES = (".md", ".rst", ".txt", ".pdf")
+FILE_FAMILIES = ("documentation_like", "source_like", "array_container_like", "tensor_like", "other")
 URL = "https://huggingface.co/api/models?" + urlencode(
     {"author": ORG, "limit": MAX_MODELS, "full": "true"}
 )
 SOFTWARE_TAGS = {"software", "kernels", "kernel", "not-weights", "test-fixture", "reference"}
 CANDIDATE_TAGS = {"proposal-only", "not-promotable", "research-only", "experimental"}
+
+
+def observe_files(siblings: list[dict], filenames: list[str], revision: object) -> dict:
+    """Classify returned filenames only; never load payloads or infer role."""
+    families = {family: [] for family in FILE_FAMILIES}
+    details = {item["rfilename"]: item for item in siblings}
+    observations = []
+    for name in filenames:
+        lower = name.lower()
+        if lower.endswith(ARRAY_SUFFIXES):
+            family = "array_container_like"
+        elif lower.endswith(WEIGHT_SUFFIXES):
+            family = "tensor_like"
+        elif lower.endswith(SOURCE_SUFFIXES):
+            family = "source_like"
+        elif lower.endswith(DOC_SUFFIXES) or lower.rsplit("/", 1)[-1] in {"license", "notice", "readme"}:
+            family = "documentation_like"
+        else:
+            family = "other"
+        families[family].append(name)
+        item = details[name]
+        blob = item.get("blobId")
+        lfs = item.get("lfs")
+        sha256 = lfs.get("sha256") if isinstance(lfs, dict) else None
+        size = item.get("size")
+        observations.append({
+            "path": name,
+            "family": family,
+            "reported_git_blob_id": blob if isinstance(blob, str) and re.fullmatch(r"[0-9a-f]{40}", blob) else None,
+            "reported_lfs_sha256": sha256 if isinstance(sha256, str) and re.fullmatch(r"[0-9a-f]{64}", sha256) else None,
+            "reported_size": size if type(size) is int and size >= 0 else None,
+        })
+    pinned = isinstance(revision, str) and re.fullmatch(r"[0-9a-f]{40}", revision) is not None
+    return {
+        "revision_state": "REPORTED_COMMIT_SHA" if pinned else "UNPINNED",
+        "listing_state": "RETURNED_FILE_LIST_ONLY" if filenames else "EMPTY_RETURNED_LIST_NOT_PROOF",
+        "listed_file_count": len(filenames),
+        "families": families,
+        "files": observations,
+        "documentation_like_only_in_returned_list": bool(filenames) and len(families["documentation_like"]) == len(filenames),
+        "role_verified": False,
+        "loader_verified": False,
+        "bytes_verified": False,
+    }
 
 
 def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api") -> dict:
@@ -47,7 +96,7 @@ def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api
             raise ValueError("Missing file inventory for " + repo + "; coverage unavailable")
         filenames = sorted({
             s["rfilename"] for s in siblings
-            if isinstance(s, dict) and isinstance(s.get("rfilename"), str)
+            if isinstance(s, dict) and isinstance(s.get("rfilename"), str) and s["rfilename"]
         })
         if len(filenames) != len(siblings):
             raise ValueError("Incomplete/duplicate file paths for " + repo)
@@ -55,7 +104,9 @@ def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api
             name for name in filenames
             if name.lower().endswith(WEIGHT_SUFFIXES)
         ]
-        tags = set(t.lower() for t in obj.get("tags", []) if isinstance(t, str))
+        raw_tags = [t for t in obj.get("tags", []) if isinstance(t, str)]
+        tags = set(t.lower() for t in raw_tags)
+        file_observation = observe_files(siblings, filenames, obj.get("sha"))
         # Presence of README/card and a declared license tag is observable
         # metadata, not an audit of the card's truth, rights, or quality.
         model_card_readme_present = "README.md" in filenames
@@ -90,6 +141,9 @@ def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api
         ]
         rows.append({
             "repo": repo,
+            "kind": "model",
+            "provider_classification_tags": sorted({t for t in raw_tags if t.lower().startswith("szl-kind:")}),
+            "file_observation": file_observation,
             "sha": obj.get("sha"),
             "last_modified": obj.get("lastModified"),
             "pipeline_tag": obj.get("pipeline_tag"),
@@ -128,6 +182,9 @@ def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api
         "scope": scope,
         "coverage": {"status": coverage_state, "models": len(rows)},
         "counts": {
+            "model_rows_with_array_container_like_files": sum(bool(r["file_observation"]["families"]["array_container_like"]) for r in rows),
+            "model_rows_with_source_like_files": sum(bool(r["file_observation"]["families"]["source_like"]) for r in rows),
+            "model_rows_with_documentation_like_only_list": sum(r["file_observation"]["documentation_like_only_in_returned_list"] for r in rows),
             "declared_private_model_rows": private_rows,
             "declared_public_model_rows": public_rows,
             "visibility_unspecified_rows": unknown_visibility_rows,
@@ -145,6 +202,7 @@ def audit(models: list[dict], *, observed_at: str, input_kind: str = "public_api
             "Non-tensor trained models (e.g. JSON/NumPy) may be valid despite absence of listed tensor files.",
             "Checkpoint filename and receipt-artifact presence do not prove training, weights identity, evaluations, runtime, or release.",
             "README presence and a declared license tag are only metadata; neither validates usage rights, documentation accuracy, training provenance or card quality.",
+            "File families and digests are returned metadata only, not exhaustive tree, loader or payload verification; array containers are not counted as tensor-like filenames.",
             "No file contents or cryptographic weight-to-receipt bindings were independently verified.",
         ],
         "mutation_performed": False,
