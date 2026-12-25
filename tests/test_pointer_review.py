@@ -2,6 +2,8 @@ import copy
 import importlib.util
 from pathlib import Path
 import unittest
+import tempfile
+import json
 
 path = Path(__file__).resolve().parents[1] / "tools" / "validate_pointer_review.py"
 spec = importlib.util.spec_from_file_location("validate_pointer_review", path)
@@ -109,6 +111,28 @@ class PointerReview(unittest.TestCase):
             module.validate(plan)
         with self.assertRaises(module.InvalidPlan):
             module.reject_constant("NaN")
+
+    def test_bounded_loader_invalid_metadata(self):
+        plan = fixture()
+        plan["as_of"] = "2026-02-30"
+        with self.assertRaises(module.InvalidPlan):
+            module.validate(plan)
+        plan = fixture()
+        plan["records"][0]["visibility"] = "maybe"
+        with self.assertRaises(module.InvalidPlan):
+            module.validate(plan)
+        with self.assertRaises(module.InvalidPlan):
+            module.bounded_int("1" * 13)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.json"
+            path.write_text(json.dumps(fixture()))
+            self.assertEqual(module.validate(module.load_plan(path))["rows"], 1)
+            path.write_bytes(b" " * (module.MAX_BYTES + 1))
+            with self.assertRaises(module.InvalidPlan):
+                module.load_plan(path)
+            path.write_text('{"value":1e999}')
+            with self.assertRaises(module.InvalidPlan):
+                module.load_plan(path)
 
     def test_dataset_separate_and_unresolved_hold(self):
         plan = fixture()
