@@ -24,6 +24,7 @@ Creating the D1 database and any remote migration need Stephen's separate yes. N
 `0002_facts_bindings` `asset_facts` (+ append-only `asset_fact_history` via trigger), `asset_revisions`, `source_bindings`, `asset_alignment`, `coverage_reports`
 `0003_receipts_proposals` hash-chained `receipts`, `proposals`, delete guard, views
 `0004_chakana_alignment_lifecycle` (additive; 0001–0003 files are unchanged) adds `cf_pages_project`, uppercase alignment including `DRIFTED`, lifecycle `PRESENT|ABSENT|COVERAGE_GAP`, visibility token `UNKNOWN`, `source_binding_json` + `pep740_attestation` binding kinds, and `pin_*` columns on `source_bindings`.
+`0005_release_admission` adds public signed release records, append-only admission decisions, and rollback replay observations. It leaves the existing registry and receipt tables unchanged; private records stay outside the public release tables. See `docs/RELEASE_ADMISSION.md`.
 
 **Stable ids.** `asset_id = "<asset_type>:<namespace>/<name>"` (`github_repo:szl-holdings/a11oy`, `hf_space:SZLHOLDINGS/killinchu`,
 `pypi_project:pypi/szl-guardrail-receipt`, `cf_worker:cloudflare/szl-alert-relay`). `external_id` keeps the provider id (GitHub databaseId, HF `_id`, CF uuid) so a rename is detectable.
@@ -75,7 +76,7 @@ For D1, `wrangler d1 migrations apply` records its own `d1_migrations`; the same
 `entry_hash = sha256(canonical JSON of the entry incl. prev_hash)` (pattern from szl-safe-stack `ledger.py`). SQL triggers enforce
 contiguous `seq`, `prev_hash == previous entry_hash` (genesis = 64 zeros), no UPDATE, no DELETE. D1 has no `sha256()`, so the Python verifier recomputes every hash
 (`registry_db.receipts.verify_chain`) and catches tampering even if triggers were dropped. **What a receipt proves:** order and non-alteration of recorded entries since genesis.
-**What it does not prove:** that the claim was true, or who held the key (no signature yet; signing needs Stephen's approval per the mandate).
+**What it does not prove:** that the claim was true, or who held the key. The database receipt chain itself remains unsigned; release-manifest cosign signatures and their separate receipt envelopes are documented in `docs/RELEASE_ADMISSION.md` and do not silently sign the database chain.
 
 Actions: `ingest.run`, `proposal.create|accept|reject`, `asset.tombstone`, `asset.delete`, `chain.verify`.
 **Never delete without a receipt:** `DELETE FROM assets` aborts unless the newest receipt is `asset.delete` for exactly that asset (trigger). Normal disappearance = `lifecycle='ABSENT'` (or `COVERAGE_GAP` if the listing was not authoritative).
