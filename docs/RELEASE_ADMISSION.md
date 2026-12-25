@@ -108,9 +108,11 @@ private-record envelopes and sensitive fields after normalizing camelCase,
 spaces, dots, and other key separators (including envelope member names).
 Complete normalized components, prefixes, and compact forms also cover
 plural, prefixed, separator-free, and all-caps variants such as `apiKeys`,
-`apikeys`, `APIKeys`, `tokenValue`, `tokenvalue`, and `DBPasswords`; public
-validation rejects tokens, credentials, tenant data, raw secrets, and key-like
-fields under those spellings. Test fixtures use only
+`apikeys`, `APIKeys`, `tokenValue`, `tokenvalue`, `DBPasswords`, and compact
+`authorizationheader`/`AUTHORIZATIONHEADER` forms; public validation rejects
+tokens, credentials, tenant data, raw secrets, and key-like fields under those
+spellings. Non-ASCII envelope keys are excluded before unwrapping so they cannot
+be normalized into a public member. Test fixtures use only
 synthetic signatures and `.invalid` references, not real evidence.
 
 ## Admission and statuses
@@ -194,7 +196,9 @@ migration is performed by this PR.
   and rollback tables have append-only triggers; `verify_database` recomputes
   decision hashes/links, cross-binds every decision's `manifest_sha256` to its
   referenced manifest row, rejects orphan decisions (including null-digest
-  rows), and can authenticate every signed record.
+  rows), validates the eight-check `admit` formula and all qualification
+  invariants (including readback/publication state), and can authenticate every
+  signed record. Rehashed rows cannot forge an approved decision.
 - `replay_rollback` verifies the current and target signed records, the exact
   approved target digest/deployment binding, the original registry receipt
   chain, migration guard, and decision chain. With supplied signed evidence it

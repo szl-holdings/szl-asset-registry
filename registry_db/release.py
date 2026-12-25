@@ -86,6 +86,7 @@ _SENSITIVE_KEY_PREFIXES = (
     "secret_", "token_", "password_", "credential_", "tenant_", "private_",
     "key_", "keys_", "api_key_", "api_keys_", "access_key_", "access_keys_",
 )
+_SENSITIVE_COMPACT_PREFIXES = ("authorizationheader", "authheader")
 
 _PROOF_FIELDS = {
     "source_verified": frozenset({"github_repo", "source_commit", "receipt_sha256", "reason"}),
@@ -182,6 +183,8 @@ def _is_sensitive_key(key):
     # This is deliberately conservative for key-like names; release schemas do
     # not use those ambiguous names for public metadata.
     compact = normalized.replace("_", "")
+    if compact.startswith(_SENSITIVE_COMPACT_PREFIXES):
+        return True
     if any(part in compact for part in _SENSITIVE_KEY_PARTS):
         return True
     return normalized.endswith(("_key", "_keys")) or normalized.startswith(_SENSITIVE_KEY_PREFIXES)
@@ -591,6 +594,10 @@ def public_projection(record):
     # leak the sibling private payload into the projection.
     envelope_keys = {}
     for key in record:
+        # Never let a non-ASCII or non-string key normalize into an envelope
+        # member before the sensitive-key guard has a chance to drop it.
+        if not isinstance(key, str) or not key.isascii():
+            continue
         normalized = _normalize_key(key)
         if normalized in {"public", "private_records", "record", "signature"}:
             if normalized in envelope_keys:

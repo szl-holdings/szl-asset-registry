@@ -37,6 +37,51 @@ def _decision_hash(decision):
     return release.sha256_json(body)
 
 
+def _validate_decision_semantics(decision):
+    """Reject rehashed rows whose flags do not describe a valid decision."""
+    checks = decision.get("checks")
+    if checks is None:
+        if decision["qualified"]:
+            raise release.ReleaseError(
+                "INVALID_DECISION", "qualified decision lacks admission checks",
+            )
+        return
+    if not isinstance(checks, dict) or set(checks) != set(release.ADMISSION_CHECKS):
+        raise release.ReleaseError("INVALID_DECISION", "stored decision checks are incomplete")
+    if any(not (value is True or value is False or value == "UNKNOWN") for value in checks.values()):
+        raise release.ReleaseError("INVALID_DECISION", "stored decision has invalid check values")
+    if decision["admit"] != release.admission_formula(checks):
+        raise release.ReleaseError("INVALID_DECISION", "stored admit flag violates the eight-check formula")
+
+    semantic_fields = (
+        "status", "failure_latched", "hf_readback", "rollback_replay",
+        "publication_status", "release_identity_readback_verified",
+        "exact_byte_readback_verified",
+    )
+    if any(field not in decision for field in semantic_fields):
+        if decision["qualified"]:
+            raise release.ReleaseError(
+                "INVALID_DECISION", "qualified decision lacks semantic evidence fields",
+            )
+        return
+    if not isinstance(decision["failure_latched"], bool):
+        raise release.ReleaseError("INVALID_DECISION", "stored failure latch is not boolean")
+    expected_qualified = (
+        decision["status"] == release.PRODUCTION_READY
+        and decision["admit"] is True
+        and decision["failure_latched"] is False
+        and decision["hf_readback"] is True
+        and decision["rollback_replay"] is True
+        and decision["publication_status"] == "EXACT"
+        and decision["release_identity_readback_verified"] is True
+        and decision["exact_byte_readback_verified"] is True
+    )
+    if decision["qualified"] != expected_qualified:
+        raise release.ReleaseError(
+            "INVALID_DECISION", "stored qualification flags violate decision semantics",
+        )
+
+
 def _decode_decision(row):
     if row is None:
         return None
@@ -58,6 +103,7 @@ def _decode_decision(row):
     )
     if not valid:
         raise release.ReleaseError("INVALID_DECISION", "stored decision row/JSON mismatch")
+    _validate_decision_semantics(decision)
     return decision
 
 

@@ -92,7 +92,8 @@ class ReleaseSchemaTests(unittest.TestCase):
                 "tokenValue": "x", "secretKeys": ["x"], "dbPasswords": ["x"],
                 "tenantInfo": "x", "privateRecordList": ["x"],
                 "apikeys": ["x"], "APIKeys": ["x"], "tokenvalue": "x",
-                "DBPasswords": ["x"],
+                "DBPasswords": ["x"], "authorizationheader": "x",
+                "AUTHORIZATIONHEADER": "x", "authorizationHeaders": "x",
             },
             "private records": {"token": "x"},
         }
@@ -105,13 +106,18 @@ class ReleaseSchemaTests(unittest.TestCase):
             '{"tenantInfo":"x"}', '{"privateRecordList":["x"]}',
             '{"apikeys":["x"]}', '{"APIKeys":["x"]}',
             '{"tokenvalue":"x"}', '{"DBPasswords":["x"]}',
-            '{"tökén":"x"}',
+            '{"tökén":"x"}', '{"authorizationheader":"Bearer x"}',
+            '{"AUTHORIZATIONHEADER":"Bearer x"}', '{"authorizationHeaders":"Bearer x"}',
         ):
             with self.assertRaises(release.ReleaseError) as caught:
                 release.load_json(raw)
             self.assertEqual(caught.exception.code, "SENSITIVE_FIELD")
             parsed = release.load_json(raw, allow_sensitive=True)
             self.assertEqual(release.public_projection(parsed), {})
+        parsed = release.load_json(
+            '{"recordé":"private","signature":"sig"}', allow_sensitive=True,
+        )
+        self.assertEqual(release.public_projection(parsed), {"signature": "sig"})
 
     def test_duplicate_artifact_path_is_rejected_even_with_new_digest(self):
         manifest = fixtures.base_manifest()
@@ -822,11 +828,14 @@ class ReleaseStoreTests(unittest.TestCase):
                 (row_a, digest_b, release.canonical_json(signed_b),
                  release.canonical_json(prepared_b), fixtures.NOW),
             )
-            decision = {
-                "release_id": row_a, "manifest_sha256": digest_b,
-                "status": release.PRODUCTION_READY, "admit": True, "qualified": True,
-            }
-            decision["decision_sha256"] = release.sha256_json(decision)
+            # Start with a semantically valid approval so the test isolates
+            # the row-key/signed-identity binding rather than decision flags.
+            decision = fixtures.verify(fixtures.make_pair())
+            decision["release_id"] = row_a
+            decision["manifest_sha256"] = digest_b
+            decision["decision_sha256"] = release.sha256_json({
+                key: value for key, value in decision.items() if key != "decision_sha256"
+            })
             conn.execute(
                 "INSERT INTO release_decisions (decision_sha256,release_id,previous_decision_sha256,decision_json,status,admitted,qualified,created_at) "
                 "VALUES (?,?,?,?,?,?,?,?)",
@@ -845,6 +854,41 @@ class ReleaseStoreTests(unittest.TestCase):
                 self.assertEqual(caught.exception.code, "RELEASE_ID_MISMATCH")
         finally:
             conn.close()
+
+    def test_database_rejects_semantically_forged_approval(self):
+        _prior, _current, _prior_id, current_id = self._make_approved_pair()
+        row = self.conn.execute(
+            "SELECT * FROM release_decisions WHERE release_id=?", (current_id,),
+        ).fetchone()
+        decision = json.loads(row["decision_json"])
+        decision["checks"] = {name: False for name in release.ADMISSION_CHECKS}
+        decision["admit"] = False
+        decision["qualified"] = True
+        decision["status"] = release.DENIED
+        decision["failure_latched"] = True
+        decision["hf_readback"] = False
+        decision["rollback_replay"] = False
+        decision["publication_status"] = "UNKNOWN"
+        decision["release_identity_readback_verified"] = False
+        decision["exact_byte_readback_verified"] = False
+        decision["decision_sha256"] = release.sha256_json({
+            key: value for key, value in decision.items() if key != "decision_sha256"
+        })
+        self.conn.execute("DROP TRIGGER release_decisions_no_update")
+        self.conn.execute(
+            "UPDATE release_decisions SET decision_json=?, decision_sha256=?, status=?, admitted=?, qualified=? WHERE release_id=?",
+            (release.canonical_json(decision), decision["decision_sha256"], release.DENIED,
+             0, 1, current_id),
+        )
+        operations = (
+            lambda: release_store.verify_database(self.conn, fixtures.verifier, require_authentication=True),
+            lambda: release_store.get_approved_manifest(self.conn, current_id, fixtures.verifier),
+            lambda: release_store._approved_targets(self.conn, fixtures.verifier),
+        )
+        for operation in operations:
+            with self.assertRaises(release.ReleaseError) as caught:
+                operation()
+            self.assertEqual(caught.exception.code, "INVALID_DECISION")
 
     def test_replay_does_not_commit_caller_transaction(self):
         _prior, _current, _prior_id, current_id = self._make_approved_pair()
