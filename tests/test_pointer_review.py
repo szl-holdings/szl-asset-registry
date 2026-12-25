@@ -41,7 +41,8 @@ class PointerReview(unittest.TestCase):
     def test_row_defects_are_rejected(self):
         for key, value in (
             ("github_id", "0123"), ("github_repo", "other/synthetic-example"),
-            ("head", "bad"), ("tree_sha", None), ("archived", True),
+            ("head", "bad"), ("head", "0" * 40), ("tree_sha", None), ("tree_sha", "0" * 40), ("archived", True),
+            ("github_repo", "szl-holdings/.."), ("unexpected", "unknown"),
             ("README_role", "APP_SPACE_DECLARED"), ("file_count", True),
             ("file_count", 2), ("role_counts", {"source": 1}),
             ("role_counts", {"documentation": True}),
@@ -56,7 +57,9 @@ class PointerReview(unittest.TestCase):
     def test_target_defects_are_rejected(self):
         for key, value in (
             ("type", "dataset"), ("id", "OTHER/synthetic-example"),
-            ("id", "SZLHOLDINGS/other"), ("revision_20261224", "main"),
+            ("id", "SZLHOLDINGS/other"), ("id", "SZLHOLDINGS/Synthetic-example"),
+            ("id", "SZLHOLDINGS/.."), ("revision_20261224", "main"), ("revision_20261224", "0" * 40),
+            ("unexpected", 1),
             ("producer_verified", True), ("operational_readiness", "PRODUCTION_VERIFIED"),
             ("public_projection_eligible", True),
         ):
@@ -87,6 +90,25 @@ class PointerReview(unittest.TestCase):
             module.validate(plan)
         with self.assertRaises(module.InvalidPlan):
             module.unique_object([("key", 1), ("key", 2)])
+
+    def test_unrelated_roles_counts_and_nonfinite_rejected(self):
+        plan = fixture()
+        plan["counts"] = {"REVIEW_MODEL_POINTER_FIRST": 1}
+        with self.assertRaises(module.InvalidPlan):
+            module.validate(plan)
+        plan = fixture()
+        row = plan["records"][0]
+        row.update(recommendation="KEEP_DISTINCT", target=None, README_role="OTHER_SOURCE_REVIEW")
+        self.assertEqual(module.validate(plan)["rows"], 1)
+        row["role_counts"] = {"source": 2}
+        with self.assertRaises(module.InvalidPlan):
+            module.validate(plan)
+        plan = fixture()
+        plan["outside_schema"] = 1
+        with self.assertRaises(module.InvalidPlan):
+            module.validate(plan)
+        with self.assertRaises(module.InvalidPlan):
+            module.reject_constant("NaN")
 
     def test_dataset_separate_and_unresolved_hold(self):
         plan = fixture()
