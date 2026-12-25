@@ -2,7 +2,7 @@
 
 Use the existing asset registry as the typed catalog, not a new GitHub source repository for every model or dataset. A pointer-only repository is not a producing checkout. Keep its history and existing references until a separately approved, dependency-checked migration. No model or dataset is deleted by this process.
 
-The offline structural review gate consumes an owner-supplied JSON review plan with schema szl.pointer-consolidation-review/v1. It checks unique stable repository IDs, typed target identities, pinned SHA syntax, declared single-document source role, archive state, non-promotion flags, and recomputed counts. It does not prove that input assertions are true. A valid plan is a review queue, never an archive approval. No network, provider API, credentials, database mutations, output identifiers, or publication authority are used.
+The offline structural review gate consumes an owner-supplied JSON review plan with schema szl.pointer-consolidation-review/v1. It checks unique stable repository IDs, typed target identities, nonzero immutable SHA syntax, exact-case typed target names, strict declared file-role counts and recommendation-role compatibility, archive state, non-promotion flags, and one recomputed count form. Unknown schema fields, duplicate JSON keys and nonfinite JSON constants are rejected. It does not prove that input assertions are true. A valid plan is a review queue, never an archive approval. No network, provider API, credentials, database mutations, output identifiers, or publication authority are used.
 
 Run the tool with an owner-controlled local plan (never commit that input to this public repository):
 
