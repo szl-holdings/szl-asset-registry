@@ -5,9 +5,12 @@ Only aggregate review counts are printed; no record identities are emitted.
 """
 import argparse
 import collections
+import datetime
 import json
 import re
 
+MAX_BYTES = 10 * 1024 * 1024
+MAX_ROWS = 10000
 SHA = re.compile(r"[0-9a-f]{40}")
 GH = re.compile(r"szl-holdings/[A-Za-z0-9_.-]+")
 HF = re.compile(r"SZLHOLDINGS/[A-Za-z0-9_.-]+")
@@ -77,9 +80,25 @@ def optional_strings(record, fields):
     return all(k not in record or record[k] is None or isinstance(record[k], str) for k in fields)
 
 
+def optional_enum(record, name, allowed):
+    return name not in record or record[name] is None or (
+        isinstance(record[name], str) and record[name] in allowed
+    )
+
+
+def valid_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return False
+    try:
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def validate(plan):
     require(isinstance(plan, dict) and set(plan) <= PLAN_FIELDS, "PLAN_FIELDS")
-    require(optional_strings(plan, {"as_of"}), "PLAN_METADATA")
+    require("as_of" not in plan or valid_date(plan["as_of"]), "PLAN_METADATA")
     if "scope" in plan:
         require(isinstance(plan["scope"], dict)
                 and all(isinstance(k, str) and isinstance(v, str) for k, v in plan["scope"].items()), "SCOPE_METADATA")
@@ -87,12 +106,14 @@ def validate(plan):
     require(plan.get("schema") == "szl.pointer-consolidation-review/v1", "SCHEMA")
     require(plan.get("audience") == "OWNER_ONLY_CONTAINS_PRIVATE_METADATA", "AUDIENCE")
     rows = plan.get("records")
-    require(isinstance(rows, list) and bool(rows), "ROWS")
+    require(isinstance(rows, list) and 0 < len(rows) <= MAX_ROWS, "ROWS")
     ids, names, targets = set(), set(), set()
     counts = collections.Counter()
     for row in rows:
         require(isinstance(row, dict) and set(row) <= ROW_FIELDS, "ROW_FIELDS")
-        require(optional_strings(row, {"visibility", "tree_audit_state", "historical_decision_same_readme"}), "ROW_METADATA")
+        require(optional_enum(row, "visibility", {"public", "private", "internal", "UNKNOWN"})
+                and optional_enum(row, "tree_audit_state", {"PASS", "WARN", "FAIL", "UNKNOWN"})
+                and optional_strings(row, {"historical_decision_same_readme"}), "ROW_METADATA")
         rid, repo = row.get("github_id"), row.get("github_repo")
         require(isinstance(rid, str) and rid.isascii() and rid.isdigit()
                 and 0 < len(rid) <= 20 and int(rid) > 0 and str(int(rid)) == rid, "GITHUB_ID")
@@ -124,8 +145,9 @@ def validate(plan):
                     and row.get("role_counts") == {"documentation": 1}
                     and type(row["role_counts"]["documentation"]) is int, "NOT_DOCUMENTATION_ONLY")
             require(isinstance(target, dict) and set(target) <= TARGET_FIELDS, "TARGET_FIELDS")
-            require(optional_strings(target, {"visibility_20261224", "current_visibility_20261225",
-                    "artifact_filename_class_20261225", "candidate_match_basis", "producer_source_hint_legacy"}), "TARGET_METADATA")
+            require(optional_enum(target, "visibility_20261224", {"public", "private", "UNKNOWN"})
+                    and optional_enum(target, "current_visibility_20261225", {"public", "private_side_observed", "RECHECK_REQUIRED"})
+                    and optional_strings(target, {"artifact_filename_class_20261225", "candidate_match_basis", "producer_source_hint_legacy"}), "TARGET_METADATA")
             typed_id = target.get("id")
             require(target.get("type") == POINTER_ACTIONS[action] and valid_repo(HF, typed_id), "TYPED_TARGET")
             require(repo.split("/")[1] == typed_id.split("/")[1], "NAME_MISMATCH")
@@ -174,14 +196,27 @@ def reject_constant(_value):
     raise InvalidPlan("NONFINITE_JSON")
 
 
+def bounded_int(value):
+    require(len(value.lstrip("-")) <= 12, "JSON_INTEGER_LIMIT")
+    return int(value)
+
+
+def load_plan(path):
+    with open(path, "rb") as file:
+        data = file.read(MAX_BYTES + 1)
+    require(len(data) <= MAX_BYTES, "JSON_SIZE_LIMIT")
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
+                      parse_constant=reject_constant, parse_float=reject_constant,
+                      parse_int=bounded_int)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("review_plan")
     args = parser.parse_args()
     try:
-        with open(args.review_plan, encoding="utf-8") as file:
-            result = validate(json.load(file, object_pairs_hook=unique_object, parse_constant=reject_constant))
-    except (InvalidPlan, OSError, UnicodeError, json.JSONDecodeError):
+        result = validate(load_plan(args.review_plan))
+    except (ValueError, OSError, UnicodeError, RecursionError):
         # Do not leak private record values or file paths through error output.
         print("INVALID_REVIEW_PLAN")
         return 1
