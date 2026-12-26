@@ -1,0 +1,37 @@
+name: Pointer review structural contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - tools/validate_pointer_review.py
+      - tests/test_pointer_review.py
+      - docs/POINTER_CONSOLIDATION_REVIEW.md
+      - .github/workflows/pointer-review.yml
+  push:
+    branches: [main]
+    paths:
+      - tools/validate_pointer_review.py
+      - tests/test_pointer_review.py
+      - docs/POINTER_CONSOLIDATION_REVIEW.md
+      - .github/workflows/pointer-review.yml
+permissions:
+  contents: read
+jobs:
+  structural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Synthetic review contract (normal and optimized)
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python -m unittest discover -s tests -p test_pointer_review.py
+          python -O -m unittest discover -s tests -p test_pointer_review.py
