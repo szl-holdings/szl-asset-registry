@@ -6,6 +6,7 @@ a repo is private. Log aggregate counts only, including on malformed data.
 from collections import Counter
 import json
 import re
+import secrets
 import subprocess
 import sys
 from urllib.error import HTTPError, URLError
@@ -47,7 +48,12 @@ class NoRedirect(HTTPRedirectHandler):
 def check_one(key, opener):
     kind, ident = key
     url = f"https://huggingface.co/api/{kind}/{ident}?expand=private"
-    req = Request(url, headers={"Accept": "application/json", "User-Agent": "szl-registry-visibility/1"})
+    # A cached HTTP 200 can outlive a visibility change. Request a fresh
+    # representation for each observation, including repeated checks of a key.
+    url += "&ts=" + secrets.token_hex(12)
+    req = Request(url, headers={"Accept": "application/json",
+                                "Cache-Control": "no-cache, no-store",
+                                "User-Agent": "szl-registry-visibility/1"})
     try:
         with opener.open(req, timeout=10) as response:
             if response.status != 200 or response.geturl() != url:
