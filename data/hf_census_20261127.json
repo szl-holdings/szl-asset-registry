@@ -121,6 +121,11 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/commander-bridge",
+   "lastModified": "",
+   "private": true
+  },
+  {
    "id": "SZLHOLDINGS/cookie-dpo-v1",
    "lastModified": "",
    "private": false
@@ -581,12 +586,22 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/szl-energy-mcp",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/szl-estate-graph",
    "lastModified": "",
    "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-evidence",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-formulas",
    "lastModified": "",
    "private": false
   },
@@ -612,6 +627,11 @@
   },
   {
    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v4",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-govsign",
    "lastModified": "",
    "private": false
   },
@@ -643,7 +663,7 @@
   {
    "id": "SZLHOLDINGS/szl-private-fleet-curricula",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-quant-abstention-sft-v1",
@@ -658,7 +678,7 @@
   {
    "id": "SZLHOLDINGS/szl-runs",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-science-forum-corpus",
@@ -682,6 +702,11 @@
   },
   {
    "id": "SZLHOLDINGS/szl-skills-ci-evidence",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-train-receipts",
    "lastModified": "",
    "private": false
   },
@@ -773,7 +798,7 @@
   {
    "id": "SZLHOLDINGS/wave-logs",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/why-we-lead",
@@ -813,19 +838,44 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/ChaskaLLM",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/Chaski-Qwen35-0.8B-ou30",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/Chaski5050-Qwen35-0.8B-ou30",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/ChaskiR2-Qwen35-0.8B-ou30",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/ChaskiR4-Qwen35-0.8B-ou30",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/KHIPU-R2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/KHIPU-R2-estate-sft-v1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/Khipu-Nano-v2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/MiniEmbed-Nano",
@@ -840,7 +890,7 @@
   {
    "id": "SZLHOLDINGS/Nemotron-Mini-4B-Instruct-st",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Nano",
@@ -850,22 +900,32 @@
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Nano-v2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3-GGUF",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3c",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/START-HERE",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Acoustic-Governance-1.7B",
@@ -885,17 +945,22 @@
   {
    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-GGUF",
@@ -910,12 +975,12 @@
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-estate-sft-v1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-sft-v2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Lean-Invariants-1.7B",
@@ -940,12 +1005,12 @@
   {
    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Doctrine-v1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
@@ -983,6 +1048,11 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/SZLHOLDINGS",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/TinyKhipu-Nano",
    "lastModified": "",
    "private": false
@@ -990,12 +1060,17 @@
   {
    "id": "SZLHOLDINGS/WILLAY",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/WILLAY-estate-sft-v1",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/Willay-Qwen25-0.5B-ou30",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/YARQA-ATTN",
@@ -1023,14 +1098,24 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/anatomy-tutor-r1",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/brain-navigator-r2",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/brain-navigator-r2-GGUF",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/chakana-r1-candidate",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/chaski",
@@ -1043,7 +1128,22 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/chaski-5050-GGUF",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/chaski-GGUF",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/chaski-r2",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/chaski-r2-GGUF",
    "lastModified": "",
    "private": false
   },
@@ -1080,27 +1180,27 @@
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y2-sft-localonly",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y3-sft-localonly",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y4-sft-localonly",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y5-sft-localonly",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y6-sft-localonly",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2",
@@ -1108,7 +1208,17 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/khipu-r3",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/khipu-r3-GGUF",
    "lastModified": "",
    "private": false
   },
@@ -1133,79 +1243,104 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/oac-ops-health-v2",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/salad-axiom-invariants-r2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-best-khipu-r4",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-4b-narrow1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-4b-op1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-narrow1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc2",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r11",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r12",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r13",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r14",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r15",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r16",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke2",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r3",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-chaski-r4-mix1",
@@ -1218,74 +1353,84 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/salad-flagship55-v2",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-khipu-scholar-4b-v2",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/salad-patternagent-qwen35-0.8b-m1",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l12",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l13b",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l15",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l16",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l17",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l18",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-serve-gemma1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-serve-llama1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-serve-mistral1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-v2",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-ring-v3",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/salad-x402-frontier-v1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/sentra-r1",
@@ -1313,6 +1458,11 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/szl-energy-mcp",
+   "lastModified": "",
+   "private": true
+  },
+  {
    "id": "SZLHOLDINGS/szl-formulas",
    "lastModified": "",
    "private": false
@@ -1320,7 +1470,7 @@
   {
    "id": "SZLHOLDINGS/szl-governed-grounded-0p8b-p1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-governed-norm",
@@ -1368,12 +1518,37 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/szl-ou30-seed-qw35b-r1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-ra-v2-r1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-ra-v2m-r1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-ra-v3-r1",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/szl-ouroboros",
    "lastModified": "",
    "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-provctl",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-qlora-smoke-7b-v1",
    "lastModified": "",
    "private": false
   },
@@ -1393,14 +1568,29 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-salad-r1",
    "lastModified": "",
    "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-scratch-frontier-canary-r4",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora",
@@ -1415,12 +1605,12 @@
   {
    "id": "SZLHOLDINGS/szl1-experimental-estate-sft-v1",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl1-experimental-massed-20261104",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/terra-r1",
@@ -1433,7 +1623,32 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/w27z-egress-probe-m1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/w27z-heavy-boot-canary-m1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/w27z-heavy-boot-canary-m2",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/wave-logs",
+   "lastModified": "",
+   "private": true
+  },
+  {
    "id": "SZLHOLDINGS/willay-r1",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/willay-r1-GGUF",
    "lastModified": "",
    "private": false
   }
@@ -1455,7 +1670,17 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/abstention-receipt-wall",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/agents-studio",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/amaru",
    "lastModified": "",
    "private": false
   },
@@ -1466,6 +1691,11 @@
   },
   {
    "id": "SZLHOLDINGS/ayllu",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/commander-bridge",
    "lastModified": "",
    "private": false
   },
@@ -1496,6 +1726,16 @@
   },
   {
    "id": "SZLHOLDINGS/estate-holo",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/estate-ops-dashboard",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/estate-release-heatmap",
    "lastModified": "",
    "private": false
   },
@@ -1547,12 +1787,12 @@
   {
    "id": "SZLHOLDINGS/immune",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/immune-lattice",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/khipu-hologram",
@@ -1576,6 +1816,11 @@
   },
   {
    "id": "SZLHOLDINGS/killinchu",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/leanproof-heatmap",
    "lastModified": "",
    "private": false
   },
@@ -1625,6 +1870,16 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/receiptagent-v3-gguf-demo",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/rosie",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/sentra",
    "lastModified": "",
    "private": false
@@ -1667,7 +1922,17 @@
   {
    "id": "SZLHOLDINGS/szl-constellation-staging",
    "lastModified": "",
-   "private": true
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-cosmos",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/szl-cosmos-holo",
+   "lastModified": "",
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-cram-demo",
@@ -1745,6 +2010,11 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/szl-pref-arena-private",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/szl-provenance-pitch",
    "lastModified": "",
    "private": false
@@ -1772,7 +2042,7 @@
   {
    "id": "SZLHOLDINGS/szl-safe-stack",
    "lastModified": "",
-   "private": true
+   "private": false
   },
   {
    "id": "SZLHOLDINGS/szl-science-gate-studio",
@@ -1815,6 +2085,11 @@
    "private": false
   },
   {
+   "id": "SZLHOLDINGS/trace-receipts",
+   "lastModified": "",
+   "private": false
+  },
+  {
    "id": "SZLHOLDINGS/training-ledger-explorer",
    "lastModified": "",
    "private": false
@@ -1836,6 +2111,11 @@
   },
   {
    "id": "SZLHOLDINGS/yarqa",
+   "lastModified": "",
+   "private": false
+  },
+  {
+   "id": "SZLHOLDINGS/yarqa-argo-receipts",
    "lastModified": "",
    "private": false
   }

@@ -1,20 +1,20 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-12-26",
  "stats": {
-  "name": 60,
-  "card": 138,
+  "name": 68,
+  "card": 147,
   "override": 134,
-  "unmapped": 35
+  "unmapped": 74
  },
  "coverage": {
-  "total": 367,
-  "mapped": 332,
-  "unmapped": 35
+  "total": 423,
+  "mapped": 349,
+  "unmapped": 74
  },
  "unmapped_family_counts": {
-  "corpus-benchmark": 3,
-  "other": 30,
-  "run-artifact-store": 2
+  "corpus-benchmark": 4,
+  "other": 59,
+  "run-artifact-store": 11
  },
  "assets": [
   {
@@ -44,7 +44,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "name",
    "family": "other"
@@ -116,7 +116,7 @@
   {
    "id": "SZLHOLDINGS/brain-navigator-r2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "card",
    "family": "other"
@@ -156,7 +156,7 @@
   {
    "id": "SZLHOLDINGS/salad-x402-frontier-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-billing",
    "method": "override",
    "family": "other"
@@ -164,7 +164,7 @@
   {
    "id": "SZLHOLDINGS/salad-axiom-invariants-r2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-invariants",
    "method": "override",
    "family": "other"
@@ -172,7 +172,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -180,7 +180,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-serve-gemma1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -188,7 +188,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-serve-llama1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -196,7 +196,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-serve-mistral1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -212,7 +212,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-v3",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -220,7 +220,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l12",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -228,7 +228,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l15",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -236,7 +236,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l16",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -244,7 +244,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l17",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -252,7 +252,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l18",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -268,7 +268,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-4b-op1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -276,7 +276,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -284,7 +284,7 @@
   {
    "id": "SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gov",
    "method": "override",
    "family": "other"
@@ -292,7 +292,7 @@
   {
    "id": "SZLHOLDINGS/salad-ring-ouro-l13b",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -300,7 +300,7 @@
   {
    "id": "SZLHOLDINGS/szl-scratch-frontier-canary-r4",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -308,7 +308,7 @@
   {
    "id": "SZLHOLDINGS/salad-khipu-scholar-4b-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu-scholar",
    "method": "override",
    "family": "other"
@@ -316,7 +316,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -324,7 +324,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -332,7 +332,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r3",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -340,7 +340,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r11",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -348,7 +348,7 @@
   {
    "id": "SZLHOLDINGS/salad-best-khipu-r4",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "override",
    "family": "other"
@@ -356,7 +356,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r12",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -364,7 +364,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-4b-narrow1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -372,7 +372,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-narrow1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -388,7 +388,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r13",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -444,7 +444,7 @@
   {
    "id": "SZLHOLDINGS/szl-governed-grounded-0p8b-p1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gov",
    "method": "override",
    "family": "other"
@@ -556,7 +556,7 @@
   {
    "id": "SZLHOLDINGS/KHIPU-R2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "override",
    "family": "other"
@@ -596,7 +596,7 @@
   {
    "id": "SZLHOLDINGS/WILLAY",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "estate-cards",
    "method": "override",
    "family": "other"
@@ -772,7 +772,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r14",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -836,7 +836,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r15",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -844,7 +844,7 @@
   {
    "id": "SZLHOLDINGS/chakana-r1-candidate",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "candidate-eval-20261104"
@@ -852,7 +852,7 @@
   {
    "id": "SZLHOLDINGS/KHIPU-R2-estate-sft-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "override",
    "family": "other"
@@ -860,7 +860,7 @@
   {
    "id": "SZLHOLDINGS/Nemotron-Mini-4B-Instruct-st",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-nemo",
    "method": "override",
    "family": "other"
@@ -868,7 +868,7 @@
   {
    "id": "SZLHOLDINGS/szl1-experimental-estate-sft-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "other"
@@ -876,7 +876,7 @@
   {
    "id": "SZLHOLDINGS/szl1-experimental-massed-20261104",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "candidate-eval-20261104"
@@ -884,7 +884,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "run-artifact-store"
@@ -892,7 +892,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-estate-sft-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "override",
    "family": "other"
@@ -900,7 +900,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-sft-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "override",
    "family": "other"
@@ -908,7 +908,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Doctrine-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-nemo",
    "method": "override",
    "family": "corpus-benchmark"
@@ -916,7 +916,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-nemo",
    "method": "override",
    "family": "other"
@@ -924,7 +924,7 @@
   {
    "id": "SZLHOLDINGS/WILLAY-estate-sft-v1",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "estate-cards",
    "method": "override",
    "family": "other"
@@ -940,7 +940,7 @@
   {
    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r16",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "override",
    "family": "other"
@@ -948,7 +948,7 @@
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Nano-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-receipt",
    "method": "card",
    "family": "run-artifact-store"
@@ -956,7 +956,7 @@
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y2-sft-localonly",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "other"
@@ -964,7 +964,7 @@
   {
    "id": "SZLHOLDINGS/Khipu-Nano-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-khipu",
    "method": "card",
    "family": "other"
@@ -972,7 +972,7 @@
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-receipt",
    "method": "card",
    "family": "run-artifact-store"
@@ -980,7 +980,7 @@
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-receipt",
    "method": "card",
    "family": "run-artifact-store"
@@ -988,7 +988,7 @@
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y4-sft-localonly",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "other"
@@ -996,7 +996,7 @@
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y5-sft-localonly",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "other"
@@ -1004,7 +1004,7 @@
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y6-sft-localonly",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "other"
@@ -1012,7 +1012,7 @@
   {
    "id": "SZLHOLDINGS/hamutaq-0p8b-y3-sft-localonly",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "other"
@@ -1020,10 +1020,314 @@
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3c",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-receipt",
    "method": "card",
    "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/ChaskaLLM",
+   "type": "models",
+   "private": false,
+   "source_repo": "ChaskaLLM",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/Chaski-Qwen35-0.8B-ou30",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/Chaski5050-Qwen35-0.8B-ou30",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/ChaskiR2-Qwen35-0.8B-ou30",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/ChaskiR4-Qwen35-0.8B-ou30",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/START-HERE",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/SZLHOLDINGS",
+   "type": "models",
+   "private": false,
+   "source_repo": "szlholdings.com",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/Willay-Qwen25-0.5B-ou30",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/anatomy-tutor-r1",
+   "type": "models",
+   "private": false,
+   "source_repo": "anatomy",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/brain-navigator-r2-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/chaski-5050-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/chaski-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/chaski-r2-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/khipu-r3-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/oac-ops-health-v2",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc2",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke2",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/salad-flagship55-v2",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/salad-patternagent-qwen35-0.8b-m1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-energy-mcp",
+   "type": "models",
+   "private": true,
+   "source_repo": "szl-energy-mcp",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-qw35b-r1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-ra-v2-r1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-ra-v2m-r1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-ou30-seed-ra-v3-r1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-qlora-smoke-7b-v1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": "szl-forge",
+   "method": "card",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-salad-r1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/w27z-egress-probe-m1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/w27z-heavy-boot-canary-m1",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/w27z-heavy-boot-canary-m2",
+   "type": "models",
+   "private": false,
+   "source_repo": "ChaskaLLM",
+   "method": "card",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/wave-logs",
+   "type": "models",
+   "private": true,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/willay-r1-GGUF",
+   "type": "models",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
   },
   {
    "id": "SZLHOLDINGS/thesis-v18-formal-verification",
@@ -1412,7 +1716,7 @@
   {
    "id": "SZLHOLDINGS/wave-logs",
    "type": "datasets",
-   "private": true,
+   "private": false,
    "source_repo": "szl-gpu-bridge",
    "method": "card",
    "family": "run-artifact-store"
@@ -2300,7 +2604,7 @@
   {
    "id": "SZLHOLDINGS/szl-runs",
    "type": "datasets",
-   "private": true,
+   "private": false,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
@@ -2308,10 +2612,50 @@
   {
    "id": "SZLHOLDINGS/szl-private-fleet-curricula",
    "type": "datasets",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/commander-bridge",
+   "type": "datasets",
    "private": true,
    "source_repo": null,
    "method": "unmapped",
    "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-energy-mcp",
+   "type": "datasets",
+   "private": false,
+   "source_repo": "szl-energy-mcp",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-formulas",
+   "type": "datasets",
+   "private": false,
+   "source_repo": "szl-formulas",
+   "method": "name",
+   "family": "corpus-benchmark"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-govsign",
+   "type": "datasets",
+   "private": false,
+   "source_repo": "szl-govsign",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-train-receipts",
+   "type": "datasets",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
   },
   {
    "id": "SZLHOLDINGS/README",
@@ -2460,7 +2804,7 @@
   {
    "id": "SZLHOLDINGS/immune-lattice",
    "type": "spaces",
-   "private": true,
+   "private": false,
    "source_repo": "immune-lattice",
    "method": "name",
    "family": "other"
@@ -2468,7 +2812,7 @@
   {
    "id": "SZLHOLDINGS/immune",
    "type": "spaces",
-   "private": true,
+   "private": false,
    "source_repo": "immune",
    "method": "name",
    "family": "other"
@@ -2532,7 +2876,7 @@
   {
    "id": "SZLHOLDINGS/szl-safe-stack",
    "type": "spaces",
-   "private": true,
+   "private": false,
    "source_repo": "szl-safe-stack",
    "method": "name",
    "family": "other"
@@ -2540,7 +2884,7 @@
   {
    "id": "SZLHOLDINGS/szl-constellation-staging",
    "type": "spaces",
-   "private": true,
+   "private": false,
    "source_repo": "szl-constellation",
    "method": "card",
    "family": "other"
@@ -2947,6 +3291,110 @@
   },
   {
    "id": "SZLHOLDINGS/szl-receipt-constellation",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/abstention-receipt-wall",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/amaru",
+   "type": "spaces",
+   "private": false,
+   "source_repo": "amaru",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/commander-bridge",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/estate-ops-dashboard",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/estate-release-heatmap",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/leanproof-heatmap",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "corpus-benchmark"
+  },
+  {
+   "id": "SZLHOLDINGS/receiptagent-v3-gguf-demo",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/rosie",
+   "type": "spaces",
+   "private": false,
+   "source_repo": "rosie",
+   "method": "name",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-cosmos",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-cosmos-holo",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/szl-pref-arena-private",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "other"
+  },
+  {
+   "id": "SZLHOLDINGS/trace-receipts",
+   "type": "spaces",
+   "private": false,
+   "source_repo": null,
+   "method": "unmapped",
+   "family": "run-artifact-store"
+  },
+  {
+   "id": "SZLHOLDINGS/yarqa-argo-receipts",
    "type": "spaces",
    "private": false,
    "source_repo": null,
