@@ -36,7 +36,7 @@ class VisibilityTests(unittest.TestCase):
         op = MagicMock()
         response = op.open.return_value.__enter__.return_value
         response.status = 200
-        response.geturl.return_value = "https://huggingface.co/api/models/" + FIXTURE["id"]
+        response.geturl.return_value = "https://huggingface.co/api/models/" + FIXTURE["id"] + "?expand=private"
         for data in (FIXTURE, {}, [], {**FIXTURE, "id": "SZLHOLDINGS/elsewhere"},
                      {**FIXTURE, "private": 0}, {**FIXTURE, "private": True}):
             response.read.return_value = json.dumps(data).encode()

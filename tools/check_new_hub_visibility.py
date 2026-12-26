@@ -46,7 +46,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def check_one(key, opener):
     kind, ident = key
-    url = f"https://huggingface.co/api/{kind}/{ident}"
+    url = f"https://huggingface.co/api/{kind}/{ident}?expand=private"
     req = Request(url, headers={"Accept": "application/json", "User-Agent": "szl-registry-visibility/1"})
     try:
         with opener.open(req, timeout=10) as response:
