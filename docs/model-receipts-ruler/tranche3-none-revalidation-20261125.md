@@ -17,7 +17,7 @@ Lap-1 pinned markers (tranche3_absence_table.tsv, tranche3_none_revalidation.jso
    11-22 Lap-1 pin (100% drift in this class; these are the estate's live
    Salad/frontier artifacts, actively managed by sibling lanes).
 2. **13/16 absence markers CONFIRMED**: no receipt-like content exists yet
-   (salad-ring-v1, v1b, serve-gemma1, serve-llama1, serve-mistral1,
+   ([redacted-private], v1b, serve-gemma1, serve-llama1, serve-mistral1,
    ouro-l12, l15, l16, l17, l18, l13b, chaski-preflight, khipu-scholar-4b-v2).
    These stay T0 CLASSIFIED_INCOMPLETE, honestly closed, exactly as the ruler
    requires: absence is recorded, never rounded up to a fake receipt.

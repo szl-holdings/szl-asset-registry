@@ -129,30 +129,6 @@
       "type": "models"
     },
     {
-      "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
-      "legacy_method": "override",
-      "legacy_source_hint": "szl-receipt",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
-      "legacy_method": "override",
-      "legacy_source_hint": "szl-receipt",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
-      "legacy_method": "override",
-      "legacy_source_hint": "szl-receipt",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
       "id": "SZLHOLDINGS/a11oy-code-r1-candidate",
       "legacy_method": "override",
       "legacy_source_hint": "a11oy",
@@ -172,22 +148,6 @@
       "id": "SZLHOLDINGS/salad-axiom-invariants-r2",
       "legacy_method": "override",
       "legacy_source_hint": "szl-invariants",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
-      "id": "SZLHOLDINGS/salad-ring-v1",
-      "legacy_method": "override",
-      "legacy_source_hint": "a11oy",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
-      "id": "SZLHOLDINGS/salad-ring-v1b",
-      "legacy_method": "override",
-      "legacy_source_hint": "a11oy",
       "producer_proof_state": "NOT_ESTABLISHED",
       "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
       "type": "models"
@@ -937,23 +897,7 @@
       "type": "models"
     },
     {
-      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
-      "legacy_method": "override",
-      "legacy_source_hint": "szl-nemo",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
       "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
-      "legacy_method": "override",
-      "legacy_source_hint": "szl-nemo",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "models"
-    },
-    {
-      "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
       "legacy_method": "override",
       "legacy_source_hint": "szl-nemo",
       "producer_proof_state": "NOT_ESTABLISHED",
@@ -1018,14 +962,6 @@
     },
     {
       "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2",
-      "legacy_method": "card",
-      "legacy_source_hint": "szl-receipt",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "CARD_LINK_NOT_PRODUCER_PROOF",
-      "type": "models"
-    },
-    {
-      "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2-merged",
       "legacy_method": "card",
       "legacy_source_hint": "szl-receipt",
       "producer_proof_state": "NOT_ESTABLISHED",
@@ -1161,14 +1097,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/rag-corpus-v1",
-      "legacy_method": "card",
-      "legacy_source_hint": ".github",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "CARD_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/lean-proofs-v1",
       "legacy_method": "card",
       "legacy_source_hint": "governed-receipt-spec",
@@ -1217,14 +1145,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/uds-bundles-v1",
-      "legacy_method": "name",
-      "legacy_source_hint": "uds-bundles",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NAME_SIMILARITY_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/readiness-runs",
       "legacy_method": "card",
       "legacy_source_hint": "governed-receipt-spec",
@@ -1254,14 +1174,6 @@
       "legacy_source_hint": "killinchu",
       "producer_proof_state": "NOT_ESTABLISHED",
       "reason": "CARD_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/legacy-archive",
-      "legacy_method": "card",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "SHOWCASE_LINK_NOT_PRODUCER_PROOF",
       "type": "datasets"
     },
     {
@@ -1441,14 +1353,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/a11oy-state",
-      "legacy_method": "override",
-      "legacy_source_hint": "a11oy",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/szl-seismic-review-state",
       "legacy_method": "card",
       "legacy_source_hint": "estate-cards",
@@ -1569,14 +1473,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
-      "legacy_method": "card",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "SHOWCASE_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/free-energy-reasoning-sft-v1",
       "legacy_method": "card",
       "legacy_source_hint": "estate-cards",
@@ -1602,30 +1498,6 @@
     },
     {
       "id": "SZLHOLDINGS/governed-distill-sft-v1",
-      "legacy_method": "card",
-      "legacy_source_hint": "szl-gpu-bridge",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "CARD_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
-      "legacy_method": "card",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "SHOWCASE_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/governed-distill-4b-sft-v1",
-      "legacy_method": "card",
-      "legacy_source_hint": "szl-gpu-bridge",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "CARD_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/governed-distill-4b-sft-v2",
       "legacy_method": "card",
       "legacy_source_hint": "szl-gpu-bridge",
       "producer_proof_state": "NOT_ESTABLISHED",
@@ -1913,14 +1785,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
-      "legacy_method": "card",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "SHOWCASE_LINK_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/clinical-abstention-sft-api-v2",
       "legacy_method": "card",
       "legacy_source_hint": "estate-cards",
@@ -2017,23 +1881,7 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/unified-corpus-v1",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/vgl-repro-ga-20261116",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
       "legacy_method": "override",
       "legacy_source_hint": "estate-cards",
       "producer_proof_state": "NOT_ESTABLISHED",
@@ -2049,23 +1897,7 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/lean-math-sft-v2",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-distill-abstention-v1",
       "legacy_method": "override",
       "legacy_source_hint": "estate-cards",
       "producer_proof_state": "NOT_ESTABLISHED",
@@ -2089,14 +1921,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/ring-curriculum-v1",
       "legacy_method": "override",
       "legacy_source_hint": "estate-cards",
@@ -2110,14 +1934,6 @@
       "legacy_source_hint": "wink-observatory",
       "producer_proof_state": "NOT_ESTABLISHED",
       "reason": "NAME_SIMILARITY_NOT_PRODUCER_PROOF",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/ring-curriculum-v2",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
       "type": "datasets"
     },
     {
@@ -2321,14 +2137,6 @@
       "type": "datasets"
     },
     {
-      "id": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
-      "legacy_method": "override",
-      "legacy_source_hint": "estate-cards",
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION",
-      "type": "datasets"
-    },
-    {
       "id": "SZLHOLDINGS/materials-frontier-sft-v1",
       "legacy_method": "override",
       "legacy_source_hint": "estate-cards",
@@ -2482,54 +2290,6 @@
     },
     {
       "id": "SZLHOLDINGS/szl-private-fleet-curricula",
-      "legacy_method": "unmapped",
-      "legacy_source_hint": null,
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NO_SOURCE_HINT",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-chaski-heldout-private",
-      "legacy_method": "unmapped",
-      "legacy_source_hint": null,
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NO_SOURCE_HINT",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-chaski-heldout-results-private",
-      "legacy_method": "unmapped",
-      "legacy_source_hint": null,
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NO_SOURCE_HINT",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/szl-heldout-rotation-private",
-      "legacy_method": "unmapped",
-      "legacy_source_hint": null,
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NO_SOURCE_HINT",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private",
-      "legacy_method": "unmapped",
-      "legacy_source_hint": null,
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NO_SOURCE_HINT",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/rikchaq-embed-pairs-v1-private",
-      "legacy_method": "unmapped",
-      "legacy_source_hint": null,
-      "producer_proof_state": "NOT_ESTABLISHED",
-      "reason": "NO_SOURCE_HINT",
-      "type": "datasets"
-    },
-    {
-      "id": "SZLHOLDINGS/nan-navigator-sft-v1-private",
       "legacy_method": "unmapped",
       "legacy_source_hint": null,
       "producer_proof_state": "NOT_ESTABLISHED",
@@ -3178,27 +2938,27 @@
     }
   ],
   "coverage": {
-    "legacy_mapped_hints": 356,
+    "legacy_mapped_hints": 332,
     "producer_proven_by_input": 0,
-    "showcase_link_hints": 55,
-    "total": 397,
-    "unmapped_without_hint": 41
+    "showcase_link_hints": 51,
+    "total": 367,
+    "unmapped_without_hint": 35
   },
   "method_counts": {
-    "card": 146,
-    "name": 61,
-    "override": 149,
-    "unmapped": 41
+    "card": 138,
+    "name": 60,
+    "override": 134,
+    "unmapped": 35
   },
   "reason_counts": {
-    "CARD_LINK_NOT_PRODUCER_PROOF": 91,
-    "NAME_SIMILARITY_NOT_PRODUCER_PROOF": 61,
-    "NO_SOURCE_HINT": 41,
-    "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION": 149,
-    "SHOWCASE_LINK_NOT_PRODUCER_PROOF": 55
+    "CARD_LINK_NOT_PRODUCER_PROOF": 87,
+    "NAME_SIMILARITY_NOT_PRODUCER_PROOF": 60,
+    "NO_SOURCE_HINT": 35,
+    "OVERRIDE_WITHOUT_VERIFIED_ATTESTATION": 134,
+    "SHOWCASE_LINK_NOT_PRODUCER_PROOF": 51
   },
   "receipt_signature": "UNSIGNED_LOCAL",
   "schema": "szl.source-binding-shadow/v1",
   "semantics": "source hints are NOT verified producing-source attestations",
-  "source_map_sha256": "018000f44f5ecaab31068c7bac3195b9abd7658fc62dae7338454465918bbceb"
+  "source_map_sha256": "ec83ae2e0abfee9ed96a041afcdbb07cdac89d03774a4c930bfe1fb2075d732a"
 }

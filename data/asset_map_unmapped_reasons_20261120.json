@@ -73,20 +73,6 @@
    "identity_verified": false,
    "reason_code": "NO_MATCH"
   },
-  "SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private": {
-   "candidates": {},
-   "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/a11oy-state": {
-   "candidates": {
-    "szl-holdings/a11oy": "docs/adr/ADR-0001-a11oy-state-store.md (dedicated private dataset); a11oy_state_store.py; AGENTS.md"
-   },
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 1 candidate source repo found in org code index (a11oy ADR-0001 state store, governance state dataset); override adjudication pending",
-   "identity_verified": false,
-   "reason_code": "EXACT"
-  },
   "SZLHOLDINGS/absrl-doubt-claude-v1": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
@@ -309,12 +295,6 @@
    "identity_verified": false,
    "reason_code": "NO_MATCH"
   },
-  "SZLHOLDINGS/nan-navigator-sft-v1-private": {
-   "candidates": {},
-   "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
   "SZLHOLDINGS/newton-trust-upgrade": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
@@ -333,19 +313,7 @@
    "identity_verified": false,
    "reason_code": "NO_MATCH"
   },
-  "SZLHOLDINGS/rikchaq-embed-pairs-v1-private": {
-   "candidates": {},
-   "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
   "SZLHOLDINGS/ring-curriculum-v1": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/ring-curriculum-v2": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
    "identity_verified": false,
@@ -434,22 +402,6 @@
    "identity_verified": false,
    "reason_code": "NO_MATCH"
   },
-  "SZLHOLDINGS/salad-ring-v1": {
-   "candidates": {
-    "szl-holdings/a11oy": "mesh/MESH_RING_SPEC.md (lap 1 first attempt fail-closed crash); mesh/curriculum_registry.json (adapter_out note)"
-   },
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 1 candidate source repo found in org code index (a11oy mesh lane, ring-v1 broken-attempt record); override adjudication pending",
-   "identity_verified": false,
-   "reason_code": "EXACT"
-  },
-  "SZLHOLDINGS/salad-ring-v1b": {
-   "candidates": {
-    "szl-holdings/a11oy": "mesh/MESH_RING_SPEC.md (trained 200/200, adapter published, ring-v1-lap-1-receipt.json); mesh/curriculum_registry.json"
-   },
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 1 candidate source repo found in org code index (a11oy mesh lane, genesis ring receipts); override adjudication pending",
-   "identity_verified": false,
-   "reason_code": "EXACT"
-  },
   "SZLHOLDINGS/salad-ring-v2": {
    "candidates": {},
    "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
@@ -469,36 +421,6 @@
    "reason_code": "NO_MATCH"
   },
   "SZLHOLDINGS/szl-agentic-reflex-v1": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/szl-chaski-heldout-private": {
-   "candidates": {},
-   "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/szl-chaski-heldout-results-private": {
-   "candidates": {},
-   "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/szl-distill-abstention-v1": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/szl-distill-abstention-v1-sft": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/szl-distill-abstention-v2-sft": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
    "identity_verified": false,
@@ -531,12 +453,6 @@
   "SZLHOLDINGS/szl-frontier-openprob-mix-v1": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/szl-heldout-rotation-private": {
-   "candidates": {},
-   "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
    "identity_verified": false,
    "reason_code": "NO_MATCH"
   },
@@ -612,12 +528,6 @@
    "identity_verified": false,
    "reason_code": "NO_MATCH"
   },
-  "SZLHOLDINGS/unified-corpus-v1": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
   "SZLHOLDINGS/unified-corpus-v2": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
@@ -637,18 +547,6 @@
    "reason_code": "NO_MATCH"
   },
   "SZLHOLDINGS/vgl-sft-certified-puzzles-v1": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/vgl-sweep-cd-20261116": {
-   "candidates": {},
-   "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
-   "identity_verified": false,
-   "reason_code": "NO_MATCH"
-  },
-  "SZLHOLDINGS/vgl-sweep-ga-20261116": {
    "candidates": {},
    "evidence": "gh search code org:szl-holdings provenance sweep 2026-11-20 (infra repos excluded); 0 candidate source repos found in org code index",
    "identity_verified": false,
@@ -681,8 +579,8 @@
  },
  "sweep_counts": {
   "ambiguous": 2,
-  "exact": 3,
-  "nomatch": 105,
-  "total": 110
+  "exact": 0,
+  "nomatch": 92,
+  "total": 94
  }
 }

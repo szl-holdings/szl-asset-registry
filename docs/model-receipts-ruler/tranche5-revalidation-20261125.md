@@ -8,7 +8,7 @@ Per repo: live HEAD sha, sibling-file list, receipt-substring filename scan (`re
 
 ## Findings
 
-- **Drift:** 258/265 repos drifted HEAD sha since 2026-11-22. 7 unmoved: ChaskaLLM, a11oy-v19-substrate, governed-inference-meter, oac-clinical-transport-health-v1, oac-ops-health-v2, oac-system-health-v1, oac-system-health-v3-candidate. The universal drift shape established in tranches 2-4 continues.
+- **Drift:** 258/265 repos drifted HEAD sha since 2026-11-22. 7 unmoved: ChaskaLLM, a11oy-v19-substrate, governed-inference-meter, oac-clinical-transport-health-v1, oac-ops-health-v2, [redacted-private], oac-system-health-v3-candidate. The universal drift shape established in tranches 2-4 continues.
 - **Receipt appearance (1):** `szl-scratch-r4-upload-validation` had zero receipt-substring hits at Lap-1 and now carries `results/receipt.json` (+1 file, NEW_RECEIPT_FILE). ROUTE: sibling scratch/upload-validation author; ou30 card-bar candidate observation; UNSIGNED, no trust upgrade; class stays OTHER_NAMED (no `receipts/` directory).
 - **Keyword-count growth (4, substring caveat — baseline stored counts only, not filename sets):**
   - A11OY-MINI: 5 hits → 8, +2 files (ADDITION); includes conversion_receipt.json, gguf_gate_receipt.json, hub_put_receipt.json. Observation only.

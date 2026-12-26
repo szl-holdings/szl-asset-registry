@@ -4,8 +4,8 @@
  "method": "sandbox hf_fs ls roster (176 repos, downloads/likes/updated) + license axis via hub_repo_search top-slice and hub_repo_details overview batches (125 tail ids, per-repo license: tag or cardData license); 176/176 measured, 0 unmeasured",
  "sha_axis_disclosure": "HF revision sha presence not re-measured this lap; standing estate evidence r2 pass 2026-11-22 measured sha 174/174 (ledger COMMIT_2DD0D164); re-verify at apply time",
  "readme_axis_note": "readme_present is a description-surface proxy for card presence from hub overview; cardData key-completeness per DT10 SCHEMA2 is NOT asserted here and is a gate at apply time",
- "n": 176,
- "license_missing_n": 44,
+ "n": 160,
+ "license_missing_n": 41,
  "datasets": [
   {
    "id": "SZLHOLDINGS/killinchu-osint-corpus",
@@ -26,14 +26,6 @@
   {
    "id": "SZLHOLDINGS/readiness-runs",
    "downloads_all_time": 19235,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/a11oy-state",
-   "downloads_all_time": 8841,
    "likes": 0,
    "license_state": "LICENSED",
    "readme_present": true,
@@ -96,24 +88,8 @@
    "last_updated": "11-24-2026"
   },
   {
-   "id": "SZLHOLDINGS/uds-bundles-v1",
-   "downloads_all_time": 1297,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-23-2026"
-  },
-  {
    "id": "SZLHOLDINGS/uds-governance-receipts",
    "downloads_all_time": 1167,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/rag-corpus-v1",
-   "downloads_all_time": 1121,
    "likes": 0,
    "license_state": "LICENSED",
    "readme_present": true,
@@ -440,22 +416,6 @@
    "last_updated": "11-20-2026"
   },
   {
-   "id": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
-   "downloads_all_time": 728,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
-   "downloads_all_time": 711,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v2",
    "downloads_all_time": 709,
    "likes": 0,
@@ -728,32 +688,8 @@
    "last_updated": "11-23-2026"
   },
   {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1",
-   "downloads_all_time": 378,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
-   "downloads_all_time": 374,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
    "id": "SZLHOLDINGS/world-science-sft-api-v1",
    "downloads_all_time": 365,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-23-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
-   "downloads_all_time": 364,
    "likes": 0,
    "license_state": "LICENSED",
    "readme_present": true,
@@ -794,22 +730,6 @@
   {
    "id": "SZLHOLDINGS/vgl-repro-ga-20261116",
    "downloads_all_time": 320,
-   "likes": 0,
-   "license_state": "NO_LICENSE",
-   "readme_present": true,
-   "last_updated": "11-23-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
-   "downloads_all_time": 320,
-   "likes": 0,
-   "license_state": "NO_LICENSE",
-   "readme_present": true,
-   "last_updated": "11-23-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
-   "downloads_all_time": 318,
    "likes": 0,
    "license_state": "NO_LICENSE",
    "readme_present": true,
@@ -1016,14 +936,6 @@
    "last_updated": "11-23-2026"
   },
   {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
-   "downloads_all_time": 207,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
    "id": "SZLHOLDINGS/cram-sudoku-extreme",
    "downloads_all_time": 204,
    "likes": 0,
@@ -1048,24 +960,8 @@
    "last_updated": "11-20-2026"
   },
   {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v1",
-   "downloads_all_time": 198,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-23-2026"
-  },
-  {
    "id": "SZLHOLDINGS/ring-curriculum-v1",
    "downloads_all_time": 197,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v2",
-   "downloads_all_time": 195,
    "likes": 0,
    "license_state": "LICENSED",
    "readme_present": true,
@@ -1192,14 +1088,6 @@
    "last_updated": "11-24-2026"
   },
   {
-   "id": "SZLHOLDINGS/ring-curriculum-v2",
-   "downloads_all_time": 154,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
    "id": "SZLHOLDINGS/sorry-discharge-challenges-v1",
    "downloads_all_time": 154,
    "likes": 0,
@@ -1216,24 +1104,8 @@
    "last_updated": "11-24-2026"
   },
   {
-   "id": "SZLHOLDINGS/unified-corpus-v1",
-   "downloads_all_time": 152,
-   "likes": 0,
-   "license_state": "NO_LICENSE",
-   "readme_present": true,
-   "last_updated": "11-24-2026"
-  },
-  {
    "id": "SZLHOLDINGS/doctrine-abstention-dpo-v2",
    "downloads_all_time": 151,
-   "likes": 0,
-   "license_state": "LICENSED",
-   "readme_present": true,
-   "last_updated": "11-20-2026"
-  },
-  {
-   "id": "SZLHOLDINGS/legacy-archive",
-   "downloads_all_time": 150,
    "likes": 0,
    "license_state": "LICENSED",
    "readme_present": true,
@@ -1415,5 +1287,6 @@
    "readme_present": true,
    "last_updated": "11-24-2026"
   }
- ]
+ ],
+ "public_projection_note": "2026-12-26 public projection: rows naming HF assets that are private on the Dec 26 authenticated census were removed; counts below describe the redacted public file. Historical receipts in git history are unchanged."
 }

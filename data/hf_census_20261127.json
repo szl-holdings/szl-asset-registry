@@ -11,16 +11,6 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private",
-   "lastModified": "",
-   "private": true
-  },
-  {
-   "id": "SZLHOLDINGS/a11oy-state",
-   "lastModified": "",
-   "private": true
-  },
-  {
    "id": "SZLHOLDINGS/a11oy-verifiable-corpus",
    "lastModified": "",
    "private": false
@@ -122,11 +112,6 @@
   },
   {
    "id": "SZLHOLDINGS/clinical-abstention-corpus-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
    "lastModified": "",
    "private": false
   },
@@ -267,16 +252,6 @@
   },
   {
    "id": "SZLHOLDINGS/governed-agent-bench",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v2",
    "lastModified": "",
    "private": false
   },
@@ -431,11 +406,6 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/legacy-archive",
-   "lastModified": "",
-   "private": false
-  },
-  {
    "id": "SZLHOLDINGS/lutar-axioms-sft-v1",
    "lastModified": "",
    "private": false
@@ -474,11 +444,6 @@
    "id": "SZLHOLDINGS/muhu-methodology-sft-v3",
    "lastModified": "",
    "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/nan-navigator-sft-v1-private",
-   "lastModified": "",
-   "private": true
   },
   {
    "id": "SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
@@ -536,22 +501,12 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/rag-corpus-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
    "id": "SZLHOLDINGS/rag-corpus-v2",
    "lastModified": "",
    "private": false
   },
   {
    "id": "SZLHOLDINGS/readiness-runs",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
    "lastModified": "",
    "private": false
   },
@@ -571,17 +526,7 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/rikchaq-embed-pairs-v1-private",
-   "lastModified": "",
-   "private": true
-  },
-  {
    "id": "SZLHOLDINGS/ring-curriculum-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/ring-curriculum-v2",
    "lastModified": "",
    "private": false
   },
@@ -626,31 +571,6 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/szl-chaski-heldout-private",
-   "lastModified": "",
-   "private": true
-  },
-  {
-   "id": "SZLHOLDINGS/szl-chaski-heldout-results-private",
-   "lastModified": "",
-   "private": true
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
-   "lastModified": "",
-   "private": false
-  },
-  {
    "id": "SZLHOLDINGS/szl-distill-abstention-v3-calib",
    "lastModified": "",
    "private": false
@@ -691,19 +611,9 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
-   "lastModified": "",
-   "private": false
-  },
-  {
    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v4",
    "lastModified": "",
    "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/szl-heldout-rotation-private",
-   "lastModified": "",
-   "private": true
   },
   {
    "id": "SZLHOLDINGS/szl-lake",
@@ -811,22 +721,12 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/uds-bundles-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
    "id": "SZLHOLDINGS/uds-governance-receipts",
    "lastModified": "",
    "private": false
   },
   {
    "id": "SZLHOLDINGS/uds-spans-receipts",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/unified-corpus-v1",
    "lastModified": "",
    "private": false
   },
@@ -857,16 +757,6 @@
   },
   {
    "id": "SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
    "lastModified": "",
    "private": false
   },
@@ -968,11 +858,6 @@
    "private": true
   },
   {
-   "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2-merged",
-   "lastModified": "",
-   "private": true
-  },
-  {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3",
    "lastModified": "",
    "private": true
@@ -1058,19 +943,9 @@
    "private": true
   },
   {
-   "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
-   "lastModified": "",
-   "private": true
-  },
-  {
    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
    "lastModified": "",
    "private": true
-  },
-  {
-   "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
-   "lastModified": "",
-   "private": false
   },
   {
    "id": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
@@ -1398,16 +1273,6 @@
    "private": true
   },
   {
-   "id": "SZLHOLDINGS/salad-ring-v1",
-   "lastModified": "",
-   "private": true
-  },
-  {
-   "id": "SZLHOLDINGS/salad-ring-v1b",
-   "lastModified": "",
-   "private": true
-  },
-  {
    "id": "SZLHOLDINGS/salad-ring-v2",
    "lastModified": "",
    "private": true
@@ -1518,11 +1383,6 @@
    "private": false
   },
   {
-   "id": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
-   "lastModified": "",
-   "private": false
-  },
-  {
    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2",
    "lastModified": "",
    "private": false
@@ -1534,16 +1394,6 @@
   },
   {
    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
-   "lastModified": "",
-   "private": false
-  },
-  {
-   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
    "lastModified": "",
    "private": false
   },

@@ -4,10 +4,10 @@
  "date": "2026-11-24",
  "action": "designate ESTATE FLAGSHIP",
  "subject": {
-  "hub_repo": "SZLHOLDINGS/salad-flagship54-v1",
+  "hub_repo": "SZLHOLDINGS/[redacted-private]",
   "adapter_dir": "final",
   "final_adapter_sha256": "b3040123b7f9609979ef9c940a9d6733f7dfa6e2aab2d4bc96cca8698b76535e",
-  "base": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
+  "base": "SZLHOLDINGS/[redacted-private]",
   "base_revision": "272514fd62729db94dc4fb66052753c7ab6397d7",
   "canonical_source": "szl-holdings/szl-frontier"
  },

@@ -16,7 +16,7 @@ Scope: the 6 signed-receipt outlier repos routed in tranches 4-5. Method: authen
 1. **SZL-Khipu-1.5B and SZL-Khipu-1.5B-GGUF carry byte-identical signed receipts** (same signatureBase64 `Ob30FniG…` / `K7RyjcWz…`): copied signed files on a derivative repo. The `-abstain` sibling has its own distinct signatures under the same key (2026-09-08, adapter `bd5a1a92…` vs `fceba8b3…`).
 2. **KEY_B spans two receipt families**: it signs the frontier-family receipts (`szl-frontier-*`, qwen35-0.8b-v2) *and* the forge-family root receipts (SZL-Forge-1.5B). Cross-family single key — flagged against the single-purpose-key doctrine.
 3. **qwen25-experimental is forge-family** (schemaFingerprint `68b41b9f…`, identical dataset digests to Forge-root) **but signed by KEY_C**, not KEY_B.
-4. **Correction of the tranche-4 report:** `receipts/publication_receipt.signed.json` does NOT exist in szl-receiptagent-qwen25-1.5b-experimental-20261104 (HF_FS_NOT_FOUND). Total signed receipt files across the 6 repos: **13, not 14**.
+4. **Correction of the tranche-4 report:** `receipts/publication_receipt.signed.json` does NOT exist in [redacted-private] (HF_FS_NOT_FOUND). Total signed receipt files across the 6 repos: **13, not 14**.
 5. **Every payload date predates the Nov-2026 OB2 signature-era doctrine** (Jul 13, Jul 14, Jul 29, Sep 8, Nov 4). These keys are not the OB2 mint (which postdates them); most likely a pre-OB2 legacy convention. This is the owner's call, not this lane's.
 6. In-payload claims observed, NOT verified: `evidence.signatureChainValid=true`, `autonomyEligible=false`, state `MEASURED_HF_READBACK_VERIFIED`, `keyId` self-declarations.
 
