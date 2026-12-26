@@ -8,6 +8,7 @@ No network. No remote writes: the target is a local SQLite file.
 """
 import hashlib, json, sqlite3, sys
 from . import migrate, receipts, alignment, __version__
+from .source_binding import snapshot_binding_grade
 
 def canon(v): return json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
@@ -85,10 +86,18 @@ def load(db_path, snapshot, *, actor="ingest:registry_db.loader", reason=None, s
         # bindings + classification
         conn.execute("DELETE FROM source_bindings")      # derived table: rebuilt from the snapshot each run
         by_asset = {}
+        rejected_source_assets = set()
         for b in snapshot["bindings"]:
+            grade = b["grade"]
+            if b["kind"] == "source_binding_json":
+                grade = snapshot_binding_grade(b)
+                if grade is None:
+                    rejected_source_assets.add(b["asset_id"])
+                    continue
             pin = b["pinned_ref"]
             cmpv = "no_pin" if not pin else None
-            cs = b.get("compare_status")
+            cs = (None if b["kind"] == "source_binding_json" and grade != "verified_pin"
+                  else b.get("compare_status"))
             if pin and b["kind"] == "pyproject_in_repo":
                 cmpv = alignment.compare_versions(pin, (cs or "version:").split("version:")[-1])
             elif pin and cs is not None:
@@ -96,19 +105,24 @@ def load(db_path, snapshot, *, actor="ingest:registry_db.loader", reason=None, s
             elif pin:
                 cmpv = "not_compared"
             pin_found = not (cs == "not_found")
-            state, reason = alignment.classify_binding(b["grade"], pin if b["kind"] != "pyproject_in_repo" else None, b["upstream_head"], cmpv, pin_found)
+            state, reason = alignment.classify_binding(grade, pin if b["kind"] != "pyproject_in_repo" else None, b["upstream_head"], cmpv, pin_found)
             if b["kind"] == "pyproject_in_repo":
                 state, reason = "UNKNOWN", f"declared via pyproject name in repo; version pin {pin} vs PyPI latest: {cmpv}"
             pin_digests = b.get("pin_asset_digests")
             pin_digests_json = canon(pin_digests) if pin_digests is not None else None
             conn.execute("""INSERT INTO source_bindings (asset_id, upstream_asset_id, binding_kind, binding_grade, pinned_ref, upstream_head, pin_comparison, alignment_state, alignment_reason, observed_at, evidence_path, run_id, pin_repository, pin_revision, pin_asset_digests, pin_target)
                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                         (b["asset_id"], b["upstream_asset_id"], b["kind"], b["grade"], pin, b["upstream_head"], cmpv, state, reason, b["observed_at"], b["evidence_path"], run_id,
+                         (b["asset_id"], b["upstream_asset_id"], b["kind"], grade, pin, b["upstream_head"], cmpv, state, reason, b["observed_at"], b["evidence_path"], run_id,
                           b.get("pin_repository"), b.get("pin_revision") or pin, pin_digests_json, b.get("pin_target")))
-            by_asset.setdefault(b["asset_id"], []).append({"grade": b["grade"], "alignment_state": state, "alignment_reason": reason, "upstream_asset_id": b["upstream_asset_id"]})
+            by_asset.setdefault(b["asset_id"], []).append({"grade": grade, "alignment_state": state, "alignment_reason": reason, "upstream_asset_id": b["upstream_asset_id"]})
         counts = {}
         for a in snapshot["assets"]:
             state, reason, best = alignment.classify_asset(a["asset_type"], by_asset.get(a["asset_id"], []), lifecycle=alignment.norm_lifecycle(a.get("lifecycle") or "PRESENT"))
+            validation = a["facts"].get("source_binding_validation")
+            unresolved = isinstance(validation, dict) and validation.get("state") == "UNKNOWN"
+            if state == "UNTRACEABLE" and not by_asset.get(a["asset_id"]) and (
+                    a["asset_id"] in rejected_source_assets or unresolved):
+                state, reason, best = "UNKNOWN", "source-binding observation could not establish a valid upstream identity", None
             conn.execute("""INSERT INTO asset_alignment (asset_id, alignment_state, alignment_reason, best_upstream_id, observed_at, evidence_path, run_id) VALUES (?,?,?,?,?,?,?)
                             ON CONFLICT(asset_id) DO UPDATE SET alignment_state=excluded.alignment_state, alignment_reason=excluded.alignment_reason, best_upstream_id=excluded.best_upstream_id,
                               observed_at=excluded.observed_at, evidence_path=excluded.evidence_path, run_id=excluded.run_id""",
