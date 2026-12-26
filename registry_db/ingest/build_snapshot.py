@@ -3,7 +3,7 @@ Pure function of the raw files (no network). snapshot sha256 is the idempotency 
 import os, sys, json, hashlib, glob
 from .common import utcnow, RAW_ROOT
 from ..alignment import norm_visibility, pep503_name
-from ..source_binding import parse as parse_source_binding
+from ..source_binding import parse as parse_source_binding, typed_hf_id
 RAW = RAW_ROOT
 TOOL_VERSION = "0.1.0"
 ORG, HFORG = "szl-holdings", "SZLHOLDINGS"
@@ -119,29 +119,40 @@ def main(out_path, quiet=False):
                                  "compare_status": None, "observed_at": hf_obs, "evidence_path": f"github/asset_map_szl-asset-registry.json#assets[{am['type']}:{hid}](method={am.get('method')})"})
 
     for key, rec in (sbinds or {}).items():
-        parsed = parse_source_binding(rec.get("doc") or rec)
-        if not parsed:
+        # The observed Hub key must itself carry the exact typed identity.
+        # Never coerce an unknown type or foreign namespace into a local model.
+        if not isinstance(key, str) or ":" not in key:
             continue
-        hid = key.split(":", 1)[1] if ":" in key else key
-        name = hid.split("/", 1)[1] if "/" in hid else hid
-        kind = key.split(":", 1)[0] if ":" in key else "model"
-        atype = HF_TYPE.get(kind, "hf_model")
-        aid = f"{atype}:{HFORG}/{name}"
-        if aid not in assets:
+        kind, hid = key.split(":", 1)
+        aid = typed_hf_id(kind, hid)
+        if aid is None or aid not in assets:
+            continue
+        evidence = f"hf/hf_source_bindings.json#items.{key}"
+        rec = rec if isinstance(rec, dict) else {}
+        parsed = parse_source_binding(rec["doc"] if "doc" in rec else rec,
+                                      expected_kind=kind, expected_repo_id=hid)
+        if not parsed or parsed["upstream_repo"] not in heads:
+            # There is a source-binding observation, but it cannot safely name
+            # an upstream asset. Record UNKNOWN, not a fabricated edge.
+            assets[aid]["facts"]["source_binding_validation"] = {
+                "state": "UNKNOWN", "reason": "SOURCE_IDENTITY_UNRESOLVED",
+                "evidence_path": evidence}
             continue
         up = parsed["upstream_repo"]
-        if up not in heads:
-            continue
         head = heads[up]
         pin = parsed["pin_revision"]
         cmp_key = f"{up}@{pin}...{head}"
-        status = "identical" if pin == head else (cmp_.get(cmp_key) or {}).get("status")
+        status = ("identical" if pin == head else (cmp_.get(cmp_key) or {}).get("status")) if parsed["grade"] == "verified_pin" else None
+        assets[aid]["facts"]["source_binding_validation"] = {
+            "state": "TYPED_PIN_ACCEPTED" if parsed["grade"] == "verified_pin" else "UNKNOWN",
+            "reason": "SOURCE_COMPARISON_ONLY" if parsed["grade"] == "verified_pin" else "DECLARATION_NOT_VERIFIED",
+            "evidence_path": evidence}
         bindings.append({"asset_id": aid, "upstream_asset_id": f"github_repo:{ORG}/{up}", "kind": "source_binding_json", "grade": parsed["grade"],
                          "pinned_ref": pin, "upstream_head": head, "compare_status": status,
                          "pin_repository": parsed["pin_repository"], "pin_revision": pin,
                          "pin_asset_digests": parsed["pin_asset_digests"], "pin_target": parsed["pin_target"],
-                         "observed_at": rec.get("observed_at") or hf_obs,
-                         "evidence_path": rec.get("evidence_path") or f"hf/hf_source_bindings.json#items.{key}"})
+                         "pin_schema": parsed["schema"], "pin_target_type": parsed["pin_target_type"],
+                         "observed_at": rec.get("observed_at") or hf_obs, "evidence_path": evidence})
 
     # --- PyPI
     # Leave out anatomy, ollm and the-grid (exist, not org-linked, no SZL attestation).
