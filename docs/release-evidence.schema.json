@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "szl/release-evidence-bundle/1.0",
+  "title": "SZL signed release evidence bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "manifest_sha256", "observed_at", "checks"],
+  "properties": {
+    "schema": {"const": "szl.release-evidence-bundle/v1"},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "observed_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "proof", "proof_sha256"],
+        "properties": {
+          "name": {"enum": [
+            "source_verified", "build_attested", "tests_passed", "policy_authorized",
+            "artifacts_match", "deployment_matches", "runtime_healthy", "evidence_fresh",
+            "hf_readback"
+          ]},
+          "status": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+          "proof": {
+            "type": "object",
+            "description": "Public, self-hashed proof fields allowed by registry_db.release._PROOF_FIELDS; receipt references require an explicit verifier; no credentials or tenant payloads."
+          },
+          "proof_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

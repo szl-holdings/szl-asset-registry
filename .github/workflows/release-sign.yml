@@ -41,33 +41,51 @@ jobs:
         with:
           cosign-release: v2.6.6
 
-      - name: Generate release manifest
+      - name: Generate canonical release manifest
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json
           import os
           from datetime import datetime, timezone
           from pathlib import Path
+          from registry_db import release
 
+          generated_at = (
+              datetime.now(timezone.utc)
+              .isoformat(timespec='seconds')
+              .replace('+00:00', 'Z')
+          )
+          # The tag workflow knows the GitHub identity only.  Unknown build,
+          # artifact, deployment, and authorization fields stay null: signing
+          # this metadata must never manufacture release-admission evidence.
           manifest = {
-              'schema': 'szl.release-manifest/v1',
-              'repo': os.environ['GITHUB_REPOSITORY'],
+              'schema': release.MANIFEST_SCHEMA,
               'tag': os.environ['GITHUB_REF_NAME'],
-              'head_sha': os.environ['GITHUB_SHA'],
-              'generated_at_utc': (
-                  datetime.now(timezone.utc)
-                  .isoformat(timespec='seconds')
-                  .replace('+00:00', 'Z')
-              ),
+              'source': {
+                  'github_repo': os.environ['GITHUB_REPOSITORY'],
+                  'source_commit': os.environ['GITHUB_SHA'],
+                  'build_workflow': None,
+                  'build_workflow_run_id': None,
+                  'artifact_sha256': None,
+              },
+              'pypi': None,
+              'hf_repos': [],
+              'model_lineage': None,
+              'deployment': None,
+              'evidence': {
+                  'tests': [],
+                  'provenance': 'https://github.com/%s/commit/%s' % (
+                      os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_SHA']),
+                  'license': None,
+                  'authorization': None,
+              },
+              'issued_at': generated_at,
+              'expires_at': None,
+              'verifier_version': release.VERIFIER_VERSION,
+              'rollback_target': None,
           }
-          text = json.dumps(
-              manifest,
-              ensure_ascii=False,
-              indent=2,
-              sort_keys=False,
-          ) + '\n'
-          Path('release-manifest.json').write_bytes(text.encode('utf-8'))
+          manifest = release.prepare_manifest(manifest)
+          Path('release-manifest.json').write_bytes(release.canonical_bytes(manifest))
           PY
 
       - name: Prepare release and select signing source
@@ -97,7 +115,6 @@ jobs:
               --target "$head_sha" \
               --title "Release ${tag} at ${head_sha}" \
               --notes "Release ${tag} at commit ${head_sha}."
-            printf '%s\n' 'SIGN_UPLOAD_MODE=append' >> "$GITHUB_ENV"
             exit 0
           fi
 
@@ -108,33 +125,71 @@ jobs:
           manifest_present=false
           signature_present=false
           certificate_present=false
+          receipt_present=false
           if asset_present release-manifest.json; then manifest_present=true; fi
           if asset_present release-manifest.json.sig; then signature_present=true; fi
           if asset_present release-manifest.json.crt; then certificate_present=true; fi
+          if asset_present release-manifest.receipt.json; then receipt_present=true; fi
 
-          case "${manifest_present}:${signature_present}:${certificate_present}" in
-            false:false:false)
+          case "${manifest_present}:${signature_present}:${certificate_present}:${receipt_present}" in
+            false:false:false:false)
               gh release upload "$tag" release-manifest.json
-              printf '%s\n' 'SIGN_UPLOAD_MODE=append' >> "$GITHUB_ENV"
               ;;
-            true:false:false)
+            true:false:false:false)
               reuse_existing_manifest
-              printf '%s\n' 'SIGN_UPLOAD_MODE=append' >> "$GITHUB_ENV"
               ;;
-            true:true:true)
+            true:true:true:true)
+              # Never trust an old signature/certificate/receipt set.  Reuse
+              # only the bound manifest bytes and replace the complete set.
               reuse_existing_manifest
-              printf '%s\n' 'SIGN_UPLOAD_MODE=complete' >> "$GITHUB_ENV"
               ;;
             *)
               printf '%s\n' 'Partial signing assets detected; regenerating the complete asset set.'
-              printf '%s\n' 'SIGN_UPLOAD_MODE=replace' >> "$GITHUB_ENV"
               ;;
           esac
 
-      - name: Sign manifest with keyless cosign
+      - name: Canonicalize new or reused manifest bytes
         run: |
           set -euo pipefail
-          cosign sign-blob --yes --output-signature release-manifest.json.sig --output-certificate release-manifest.json.crt release-manifest.json
+          python3 tools/release_manifest.py canonicalize \
+            release-manifest.json release-manifest.canonical.json
+          mv release-manifest.canonical.json release-manifest.json
+
+      - name: Bind manifest to current tag
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          manifest = json.loads(Path('release-manifest.json').read_text(encoding='utf-8'))
+          source = manifest.get('source') or {}
+          repo = source.get('github_repo') or manifest.get('repo')
+          commit = source.get('source_commit') or manifest.get('head_sha')
+          expected = (os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_SHA'], os.environ['GITHUB_REF_NAME'])
+          actual = (repo, commit, manifest.get('tag'))
+          if actual != expected:
+              raise SystemExit('Reused release manifest does not match the current tag/repository/commit')
+          PY
+
+      - name: Prepare canonical record and receipt signing payload
+        run: |
+          set -euo pipefail
+          python3 tools/release_manifest.py signing-payload \
+            release-manifest.json release-manifest.signing-payload.json --actor release-sign
+
+      - name: Sign canonical record and receipt payload with keyless cosign
+        run: |
+          set -euo pipefail
+          cosign sign-blob --yes --output-signature release-manifest.json.sig --output-certificate release-manifest.json.crt release-manifest.signing-payload.json
+
+      - name: Bind canonical manifest to receipt envelope
+        run: |
+          set -euo pipefail
+          python3 tools/release_manifest.py seal \
+            release-manifest.json release-manifest.json.sig \
+            release-manifest.receipt.json --actor release-sign
 
       - name: Upload signing assets
         env:
@@ -142,24 +197,12 @@ jobs:
         run: |
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
-          case "${SIGN_UPLOAD_MODE:?}" in
-            append)
-              gh release upload "$tag" \
-                release-manifest.json.sig \
-                release-manifest.json.crt
-              ;;
-            replace)
-              gh release upload "$tag" \
-                release-manifest.json \
-                release-manifest.json.sig \
-                release-manifest.json.crt \
-                --clobber
-              ;;
-            complete)
-              printf '%s\n' 'All three assets already exist; leaving them unchanged.'
-              ;;
-            *)
-              printf '%s\n' 'Unexpected signing upload mode.' >&2
-              exit 1
-              ;;
-          esac
+          # Always upload the exact canonical manifest that was signed.  In
+          # particular, append-only signature uploads could leave different
+          # bytes stored in the release asset than the bytes covered by cosign.
+          gh release upload "$tag" \
+            release-manifest.json \
+            release-manifest.json.sig \
+            release-manifest.json.crt \
+            release-manifest.receipt.json \
+            --clobber

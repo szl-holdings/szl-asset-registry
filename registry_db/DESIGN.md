@@ -24,6 +24,7 @@ Creating the D1 database and any remote migration need Stephen's separate yes. N
 `0002_facts_bindings` `asset_facts` (+ append-only `asset_fact_history` via trigger), `asset_revisions`, `source_bindings`, `asset_alignment`, `coverage_reports`
 `0003_receipts_proposals` hash-chained `receipts`, `proposals`, delete guard, views
 `0004_chakana_alignment_lifecycle` (additive; 0001–0003 files are unchanged) adds `cf_pages_project`, uppercase alignment including `DRIFTED`, lifecycle `PRESENT|ABSENT|COVERAGE_GAP`, visibility token `UNKNOWN`, `source_binding_json` + `pep740_attestation` binding kinds, and `pin_*` columns on `source_bindings`.
+`0005_release_admission` adds public signed release records, append-only admission decisions, and rollback replay observations. It leaves the existing registry and receipt tables unchanged; private records stay outside the public release tables. See `docs/RELEASE_ADMISSION.md`.
 
 **Stable ids.** `asset_id = "<asset_type>:<namespace>/<name>"` (`github_repo:szl-holdings/a11oy`, `hf_space:SZLHOLDINGS/killinchu`,
 `pypi_project:pypi/szl-guardrail-receipt`, `cf_worker:cloudflare/szl-alert-relay`). `external_id` keeps the provider id (GitHub databaseId, HF `_id`, CF uuid) so a rename is detectable.
@@ -38,8 +39,8 @@ Upserts are `INSERT ... ON CONFLICT DO UPDATE` on those keys; re-ingesting the s
 | Cloudflare Worker | `worker_etag` | deployed etag (ruling (e)) | etag; `external_id` is the immutable script tag (ruling (d)), name stays the script name |
 
 **Downstream → upstream binding (`source_bindings`)**, one row per (asset, upstream repo, kind), with a *grade*:
-- `verified_pin`: HF sync/publish commit title `szl-holdings/<repo>@<40-hex>`; `szl-source-binding.json` with a 40-hex `source.revision` (`binding_kind=source_binding_json`, Chakana fix #1); PEP 740 attested source commit compared to default-branch HEAD (`pep740_attestation`, ruling (c))
-- `declared`: card text pin, `asset_map.json` (this repo), pyproject name in a repo, wrangler `name`/`database_name` in a repo, or a source-binding file whose revision is not 40-hex
+- `verified_pin`: HF sync/publish commit title `szl-holdings/<repo>@<40-hex>`; `szl-source-binding.json` with known schema, exact in-org source, matching typed HF target, nonzero 40-hex source revision and nonempty valid SHA-256 map (`binding_kind=source_binding_json`, structural source comparison only); PEP 740 attested source commit compared to default-branch HEAD (`pep740_attestation`, ruling (c))
+- `declared`: card text pin, `asset_map.json` (this repo), pyproject name in a repo, wrangler `name`/`database_name` in a repo, or a source-binding declaration that cannot meet the typed comparison contract
 - `referenced`: a repo's text mentions the asset
 `pin_comparison` (identical / upstream_ahead / pin_ahead / diverged / not_compared / no_pin) comes from the GitHub compare API (`pin...head`).
 Pin columns from `szl-source-binding.json`: `pin_repository` ← `source.repository`, `pin_revision` ← `source.revision`, `pin_asset_digests` ← `source.assets.*.sha256`, `pin_target` ← `target.repo_id` / `destination.repoId`.
@@ -57,7 +58,7 @@ Pin columns from `szl-source-binding.json`: `pin_repository` ← `source.reposit
 | built artifact (HF model/dataset/space/kernel, PyPI, Worker, Pages) checked and found to have no source anywhere (pin, card, config, reference) | `UNTRACEABLE` (ruling (b)) |
 | bucket, collection, zone, DNS, route, D1, R2, KV, tunnel, Access app, worker domain | `UNKNOWN` ("no source build by design") |
 | `lifecycle=ABSENT` (asset no longer exists) | `UNKNOWN` — cannot be compared (ruling (a)); visibility is the last observed value, never a default |
-Only a machine-verifiable pin can yield `ALIGNED` / `BEHIND` / `DRIFTED`. A card claiming a source does not.
+Only an admissible source comparison pin can yield `ALIGNED` / `BEHIND` / `DRIFTED`. A card claiming a source does not. For source-binding JSON, this is a **typed source-revision comparison**, not independent producer identity, file-byte readback, training, rights, evaluation or deployment proof. Unknown schemas, missing/wrong typed target, malformed or zero revision/digest and unverified legacy snapshot fields remain declarations (`UNKNOWN` on that edge). Foreign/malformed upstream identities are never remapped by basename. Unresolved source-binding observations remain `UNKNOWN` if no separately valid binding exists, rather than constructing an edge. The loader rechecks the typed source-binding fields: previous snapshots without schema/type evidence must be re-ingested to recover this grade. The unrelated sync commit-title and PyPI provenance grading paths are unchanged.
 
 **Lifecycle (Chakana fix #3):** `PRESENT` / `ABSENT` / `COVERAGE_GAP`. `ABSENT` only after a successful authoritative listing of that type (for HF models: listing + direct GET 404). Private/unreadable, or a listing that did not complete, is `COVERAGE_GAP`, never `ABSENT`. Off-org PyPI packages published from `szl-holdings` repos are `COVERAGE_GAP` with `ownership=UNKNOWN` until membership is confirmed. `anatomy`, `ollm` and `the-grid` are excluded (no org membership, no SZL attestation). Visibility token `UNKNOWN` is uppercase when the provider has no flag; `public` / `private` / `internal` stay lowercase.
 
@@ -75,7 +76,7 @@ For D1, `wrangler d1 migrations apply` records its own `d1_migrations`; the same
 `entry_hash = sha256(canonical JSON of the entry incl. prev_hash)` (pattern from szl-safe-stack `ledger.py`). SQL triggers enforce
 contiguous `seq`, `prev_hash == previous entry_hash` (genesis = 64 zeros), no UPDATE, no DELETE. D1 has no `sha256()`, so the Python verifier recomputes every hash
 (`registry_db.receipts.verify_chain`) and catches tampering even if triggers were dropped. **What a receipt proves:** order and non-alteration of recorded entries since genesis.
-**What it does not prove:** that the claim was true, or who held the key (no signature yet; signing needs Stephen's approval per the mandate).
+**What it does not prove:** that the claim was true, or who held the key. The database receipt chain itself remains unsigned; release-manifest cosign signatures and their separate receipt envelopes are documented in `docs/RELEASE_ADMISSION.md` and do not silently sign the database chain.
 
 Actions: `ingest.run`, `proposal.create|accept|reject`, `asset.tombstone`, `asset.delete`, `chain.verify`.
 **Never delete without a receipt:** `DELETE FROM assets` aborts unless the newest receipt is `asset.delete` for exactly that asset (trigger). Normal disappearance = `lifecycle='ABSENT'` (or `COVERAGE_GAP` if the listing was not authoritative).

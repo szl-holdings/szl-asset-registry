@@ -51,6 +51,7 @@ Closing each bucket means either mapping it to the producing repo once that repo
 - `tools/build_asset_map.py` — generator (takes org_audit.json + hf_census.json as inputs)
 - `tools/validate.py` — CI validator (schema + count consistency)
 - `tools/audit_producer_provenance.py` — offline fail-closed audit of producer evidence versus legacy link coverage; does not mutate `asset_map.json`
+- `docs/RELEASE_ADMISSION.md` — canonical v2 release manifests, signed evidence, fail-closed admission, privacy projection, and rollback replay; `tools/release_manifest.py` and `tools/verify_release.py` implement the offline interfaces
 
 ## Regenerate
 
@@ -69,6 +70,10 @@ A read-only, timestamped public Hub model census is available with:
 For offline replay, pass `--snapshot <full-models-response.json>` instead of `--live`.
 A supplied snapshot is labeled `SUPPLIED_SNAPSHOT_ORIGIN_UNVERIFIED`, even if it contains private rows: its declared visibility flags do not establish authenticated provenance or complete coverage. The report separately counts declared private, public, and unspecified-visibility rows. If a supposedly public API input contains private rows, the tool reports `PROVENANCE_CONFLICT` rather than a public coverage certificate. **Keep authenticated private snapshots on authorized private storage; do not commit them to this public repository.**
 The output path is exclusive-create; the tool never changes Hub repository content or visibility.
+
+The additive `file_observation` block separates returned file families from unchanged `provider_classification_tags`. A row's `kind`, `repo`, and reported `sha` identify the model-namespace observation; missing or malformed commit SHAs are marked `UNPINNED`. NumPy `.npz`/`.npy` containers, source-like files, documentation-like files, legacy recognized tensor-like suffixes, and other filenames are distinct observations. Counts may overlap across model rows. A returned listing is not proof of a complete immutable tree, and a missing listing is still rejected; an explicitly empty returned list is not proof of an empty repo. Reported Git blob IDs, LFS SHA-256 values, and sizes are unverified provider metadata, not independently computed digests. No payloads or loaders are run. The legacy weight-count fields retain their original filename-only meaning.
+
+Two public source-card examples are [MiniEmbed-Nano](https://github.com/szl-holdings/szl-khipu/blob/0287737a526df48f5182f8e8a5f5e4bb2fbaea27/hf/MiniEmbed-Nano/README.md), reported as a deterministic 64×12 lookup-table fixture, and [ReceiptAgent-Nano](https://github.com/szl-holdings/szl-khipu/blob/0287737a526df48f5182f8e8a5f5e4bb2fbaea27/hf/ReceiptAgent-Nano/README.md), reported as a synthetic advisory policy-head fixture. Both may carry a card-only provider tag alongside NumPy containers; neither tag nor file family verifies reported role, training, quality, loader, or release admission.
 
 At **2026-11-19T14:46:49Z**, the independent public API read returned **184 models**.
 Of these, **41 lacked recognized tensor-weight filenames**, **nine were explicitly tagged software,
