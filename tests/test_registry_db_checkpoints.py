@@ -66,6 +66,11 @@ class PaeTest(unittest.TestCase):
             b"DSSEv1 44 application/vnd.szl.registry-checkpoint+json 2 {}",
         )
 
+    def test_impossible_or_non_ascii_timestamps_rejected(self):
+        for bad in ("2026-99-99T99:99:99Z", "2026-02-30T00:00:00Z", "٢٠٢٦-12-26T21:00:00Z"):
+            with self.assertRaisesRegex(cp.CheckpointError, "CHECKPOINT_TIMESTAMP_INVALID"):
+                cp.canonical_checkpoint(0, receipts.GENESIS, bad)
+
     def test_canonical_genesis_body(self):
         self.assertEqual(
             cp.canonical_checkpoint(0, receipts.GENESIS, TS),

@@ -31,6 +31,7 @@ private key is handled here.
 from __future__ import annotations
 
 import base64
+import datetime
 import binascii
 import hashlib
 import json
@@ -41,7 +42,7 @@ from registry_db import receipts
 CHECKPOINT_PAYLOAD_TYPE = "application/vnd.szl.registry-checkpoint+json"
 SIG_INPUT = "dsse-pae-v1"
 _HEX64 = re.compile(r"[0-9a-f]{64}\Z")
-_TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\Z")
+_TIMESTAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\Z")
 _BODY_KEYS = {"seq", "head_hash", "timestamp"}
 _ENVELOPE_KEYS = {"payloadType", "payload", "signatures", "sigInput"}
 
@@ -70,6 +71,10 @@ def canonical_checkpoint(seq: int, head_hash: str, timestamp: str) -> bytes:
     if seq == 0 and head_hash != receipts.GENESIS:
         _reject("CHECKPOINT_GENESIS_HEAD_MISMATCH")
     if type(timestamp) is not str or not _TIMESTAMP.fullmatch(timestamp):
+        _reject("CHECKPOINT_TIMESTAMP_INVALID")
+    try:
+        datetime.datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
         _reject("CHECKPOINT_TIMESTAMP_INVALID")
     body = {"seq": seq, "head_hash": head_hash, "timestamp": timestamp}
     return json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
