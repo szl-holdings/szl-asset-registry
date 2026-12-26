@@ -3,7 +3,7 @@
 States (uppercase, never NULL): ALIGNED | BEHIND | DRIFTED | UNTRACEABLE | UNKNOWN
 
 Rules (strict on purpose -- only a machine-verifiable pin may yield ALIGNED / BEHIND / DRIFTED):
-  grade verified_pin  (HF sync/publish commit title, or szl-source-binding.json with a 40-hex revision)
+  grade verified_pin  (HF sync/publish commit title, or admitted typed source-binding JSON; source comparison only)
       pin == upstream head                 -> ALIGNED
       upstream head ahead of pin           -> BEHIND
       pin ahead of head / diverged         -> DRIFTED  (Chakana fix #2)
