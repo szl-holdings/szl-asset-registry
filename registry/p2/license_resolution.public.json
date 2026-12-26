@@ -1,915 +1,1038 @@
 {
-  "by_spdx": {
-    "Apache-2.0": 156,
-    "CC-BY-4.0": 1,
-    "MIT": 1
+ "evidence": {
+  "path": "/var/tmp/des-p2-publish-20261226/enrichment/license_resolution.json (local, includes private rows)",
+  "sha256": "8dfdc9ebba115dda638e100ab1120e8dd83e115dd518dcba03e92d6ff07a0ded"
+ },
+ "public_rows_resolved": 128,
+ "rows": [
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/a11oy-code-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
   },
-  "note": "Three private LICENSE files returned HTTP 404. Their listed git blob oid 12e5dc8713fb57702c93d32d3cb20bb54994d8dd matches the fetched 627-byte Apache-2.0 LICENSE, so the SPDX id is identified by content address. Private asset ids are withheld from this public file.",
-  "private_rows_by_spdx": {
-    "Apache-2.0": 29,
-    "MIT": 1
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/absrl-doubt-claude-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
   },
-  "private_rows_withheld_count": 30,
-  "public_rows": [
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/a11oy-code-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/absrl-doubt-claude-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/absrl-reward-pool-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/absrl-reward-pool-v2-1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/absrl-reward-squad2-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/abstention-curriculum-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/abstention-doctrine-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/acoustic-governance-sft-api-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/alloy-sovereign-eval-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/anatomy-alive-harness",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/ancient-math-reasoning-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/axiom-invariants-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/axiom-invariants-sft-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/canonical-formulas-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "c42ca22fedb11187c1e819cb6279cba83b3454d8",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/certified-puzzles-frontier-bank-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/clinical-abstention-sft-api-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/cookie-dpo-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/cram-sudoku-extreme",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/cram-sudoku-extreme-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/creativity-sft-api-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/creativity-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/distill-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/doctrine-abstention-dpo-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/doctrine-abstention-dpo-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/doctrine-v10-v11",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "c42ca22fedb11187c1e819cb6279cba83b3454d8",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/energy-attested-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/estate-graph",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/estate-receipts-index",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/estate-release-cards",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/estate-telemetry",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/flagship55-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/formula-proving-ground",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/free-energy-reasoning-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/frontier-54-v2-receipts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/frontier-55-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/frontier-mix-v5-all-estates",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/frontier-mix-v6-rebalanced",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/frontier-rewards",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-agent-bench",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-distill-4b-sft-v3",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-distill-4b-sft-v3-topup",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-distill-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-grounded-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-receipts-bench",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/governed-sft-mix-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/k-verify-benchmark-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/kamachikuna",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/kernel-receipt-regression-attn-maskmod-blockkv-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-heritage-eval-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholar-eval-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholar-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholars-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholars-sft-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-eval-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-sft-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-sft-v3",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-v2-abstention-curriculum",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/khipu-yachay-research-v0",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/lean-invariants-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/lean-math-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/lean-math-sft-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/lean-proofs-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "dfb7e381540c8893a2aa82e70a3dccbc275b3636",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/lean-theorem-tree",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/lutar-axioms-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/materials-frontier-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/measurement-honesty-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/mesh-liveness",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/model-bom",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/muhu-methodology-sft-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/muhu-methodology-sft-v3",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "778ab935d42c48187da6200716370995e25df96f",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/papers-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/physics-bench-micro",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/physics-curriculum-train",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/physics-tutor-sft-api-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/prime-principle",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/proving-ground-54h-mesh",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/puriq-market-data",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/receipt-of-doubt-math-unanswerables-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/receipted-unsloth",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/release-assets",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/ring-curriculum-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/ring-curriculum-v3",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/ring-ouro-curriculum-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/sorry-discharge-challenges-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/stack400-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-1-doctrine-sft",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-agentic-reflex-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-artifacts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-distill-abstention-v3-calib",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-distill-v4-calib",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-estate-graph",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-evidence",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-evaluation-receipts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-openprob-mix-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-sft-mix-v2",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-sft-mix-v4",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-marketing-factbase",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-open-problems-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-org-infra",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-quant-abstention-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-quant-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-second-brain-inrepo",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-seismic-review-state",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-skills-ci-evidence",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-training-receipts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/szl-x402-seller-card",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/test-results",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/thesis-corpus-v18",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "c42ca22fedb11187c1e819cb6279cba83b3454d8",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/thesis-formula-index",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/thesis-v18-formal-verification",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/uds-governance-receipts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/uds-spans-receipts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/vault-artifacts",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/verticals-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/vgl-repro-cd-20261116",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/vgl-repro-ga-20261116",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/vgl-triang-20261116",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/w29-runs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/wave-logs",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/why-we-lead",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/world-science-sft-api-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/world-science-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/x402-protocol-sft-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
-      "method": "fetched_license_text",
-      "resolved_spdx": "Apache-2.0"
-    },
-    {
-      "asset_id": "hf_dataset:SZLHOLDINGS/yuyay-v3-axis-labels-v1",
-      "asset_kind": "hf_dataset",
-      "license_file_git_oid": "b757258ee400c33071863f15e6b20940647995aa",
-      "method": "fetched_license_text",
-      "resolved_spdx": "CC-BY-4.0"
-    }
-  ],
-  "resolved": 158,
-  "schema": "szl.p2-license-resolution/v1",
-  "scope": "158 catalog rows with status FILE_PRESENT_ID_UNKNOWN",
-  "still_unknown": 0
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/absrl-reward-pool-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/absrl-reward-pool-v2-1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/absrl-reward-squad2-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/abstention-curriculum-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/abstention-doctrine-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/acoustic-governance-sft-api-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/alloy-sovereign-eval-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/anatomy-alive-harness",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/ancient-math-reasoning-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/axiom-invariants-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/axiom-invariants-sft-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/canonical-formulas-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "c42ca22fedb11187c1e819cb6279cba83b3454d8",
+   "license_file_sha256": "0df0ce02b3a7ad30d16ce8bccef803178b0af8c5c5d2fca5123b747208991893",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/certified-puzzles-frontier-bank-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/clinical-abstention-sft-api-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/cookie-dpo-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/cram-sudoku-extreme",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/cram-sudoku-extreme-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/creativity-sft-api-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/creativity-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/distill-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/doctrine-abstention-dpo-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/doctrine-abstention-dpo-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/doctrine-v10-v11",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "c42ca22fedb11187c1e819cb6279cba83b3454d8",
+   "license_file_sha256": "0df0ce02b3a7ad30d16ce8bccef803178b0af8c5c5d2fca5123b747208991893",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/energy-attested-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/estate-graph",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/estate-receipts-index",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/estate-release-cards",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/estate-telemetry",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/flagship55-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/formula-proving-ground",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/free-energy-reasoning-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/frontier-54-v2-receipts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/frontier-55-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/frontier-mix-v5-all-estates",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/frontier-mix-v6-rebalanced",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/frontier-rewards",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-agent-bench",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "license_file_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-distill-4b-sft-v3",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-distill-4b-sft-v3-topup",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-distill-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-grounded-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-receipts-bench",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/governed-sft-mix-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/k-verify-benchmark-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/kamachikuna",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/kernel-receipt-regression-attn-maskmod-blockkv-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-heritage-eval-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholar-eval-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholar-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholars-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-scholars-sft-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-eval-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-sft-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-structure-sft-v3",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-v2-abstention-curriculum",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/khipu-yachay-research-v0",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/lean-invariants-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/lean-math-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/lean-math-sft-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/lean-proofs-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "dfb7e381540c8893a2aa82e70a3dccbc275b3636",
+   "license_file_sha256": "4925e143ac893972ced5b09a45abd385f06f346312f42aa38ed36a3d55c09aa1",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/lean-theorem-tree",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/lutar-axioms-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/materials-frontier-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/measurement-honesty-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/mesh-liveness",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/model-bom",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/muhu-methodology-sft-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/muhu-methodology-sft-v3",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "778ab935d42c48187da6200716370995e25df96f",
+   "license_file_sha256": "145a78cf10c6cfd87e99b94dd7ede2839a9103ba2293e287ed5fdc1674f81ac6",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/papers-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/physics-bench-micro",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/physics-curriculum-train",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/physics-tutor-sft-api-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/prime-principle",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/proving-ground-54h-mesh",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/puriq-market-data",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/receipt-of-doubt-math-unanswerables-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/receipted-unsloth",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/release-assets",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+   "license_file_sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/ring-curriculum-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/ring-curriculum-v3",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/ring-ouro-curriculum-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/sorry-discharge-challenges-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/stack400-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-1-doctrine-sft",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-agentic-reflex-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-artifacts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-distill-abstention-v3-calib",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-distill-v4-calib",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-estate-graph",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-evidence",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-evaluation-receipts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-openprob-mix-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-sft-mix-v2",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-frontier-sft-mix-v4",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-marketing-factbase",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-open-problems-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-org-infra",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "license_file_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-quant-abstention-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-quant-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-second-brain-inrepo",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-seismic-review-state",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-skills-ci-evidence",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-training-receipts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/szl-x402-seller-card",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/test-results",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/thesis-corpus-v18",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "c42ca22fedb11187c1e819cb6279cba83b3454d8",
+   "license_file_sha256": "0df0ce02b3a7ad30d16ce8bccef803178b0af8c5c5d2fca5123b747208991893",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/thesis-formula-index",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/thesis-v18-formal-verification",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/uds-governance-receipts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/uds-spans-receipts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/vault-artifacts",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "UNKNOWN",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/verticals-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/vgl-repro-cd-20261116",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/vgl-repro-ga-20261116",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/vgl-triang-20261116",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/w29-runs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/wave-logs",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/why-we-lead",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/world-science-sft-api-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/world-science-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/x402-protocol-sft-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "12e5dc8713fb57702c93d32d3cb20bb54994d8dd",
+   "license_file_sha256": "f06454896863e22aed8fe1123bd962272446ecfae96dbb2c0a798e1897048807",
+   "method": "fetched_license_text",
+   "spdx": "Apache-2.0"
+  },
+  {
+   "asset_id": "hf_dataset:SZLHOLDINGS/yuyay-v3-axis-labels-v1",
+   "asset_kind": "hf_dataset",
+   "license_file_git_oid": "b757258ee400c33071863f15e6b20940647995aa",
+   "license_file_sha256": "9af499d65e89f8c60e6339abbcf92d2bac0fe2ff59b2933d7e79ef2c7a909a20",
+   "method": "fetched_license_text",
+   "spdx": "CC-BY-4.0"
+  }
+ ],
+ "spdx_counts_public": {
+  "Apache-2.0": 127,
+  "CC-BY-4.0": 1
+ },
+ "withheld_nonpublic_rows_resolved": 30
 }

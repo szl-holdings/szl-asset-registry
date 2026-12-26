@@ -1,381 +1,219 @@
 {
-  "coverage_all": {
-    "artifact_files_total": 106199,
-    "artifact_files_with_sha256": 4416,
-    "artifacts_listed": 818,
-    "artifacts_unknown": 211,
-    "build_test_known": 257,
-    "build_test_status": {
-      "FAILURE": 14,
-      "PENDING": 3,
-      "SUCCESS": 240,
-      "UNKNOWN": 772
-    },
-    "immutable_github_sha_known": 404,
-    "license_evidence_present": 869,
-    "license_status": {
-      "DECLARED_MULTIPLE": 1,
-      "DECLARED_OTHER": 24,
-      "DETECTED": 684,
-      "DETECTED_NOASSERTION": 2,
-      "FILE_PRESENT_ID_UNKNOWN": 158,
-      "UNKNOWN": 160
-    },
-    "lifecycle_state": {
-      "ARCHIVED": 152,
-      "PRESENT": 877
-    },
-    "producing_source_known": 404,
-    "retirement_inbound_known": 78,
-    "retirement_map_present": 1029,
-    "retirement_outbound_known": 360,
-    "rows": 1029,
-    "rows_with_at_least_one_sha256": 440,
-    "runtime_known": 97,
-    "runtime_state": {
-      "BUILD_ERROR": 1,
-      "RUNNING": 91,
-      "SLEEPING": 5,
-      "UNKNOWN": 932
-    },
-    "typed_hub_id_revision_known": 615,
-    "visibility": {
-      "private": 263,
-      "public": 766
-    }
+ "catalog_version": "p2-v2",
+ "full_local": {
+  "artifact_files_total": 106888,
+  "artifact_files_with_sha256": 6364,
+  "artifact_manifest_sha256_known": 1019,
+  "build_test_status": {
+   "FAILURE": 14,
+   "PENDING": 3,
+   "SUCCESS": 240,
+   "UNKNOWN": 772
   },
-  "coverage_by_kind": {
-    "github_repo": {
-      "artifact_files_total": 823,
-      "artifact_files_with_sha256": 823,
-      "artifacts_listed": 203,
-      "artifacts_unknown": 201,
-      "build_test_known": 257,
-      "build_test_status": {
-        "FAILURE": 14,
-        "PENDING": 3,
-        "SUCCESS": 240,
-        "UNKNOWN": 147
-      },
-      "immutable_github_sha_known": 404,
-      "license_evidence_present": 286,
-      "license_status": {
-        "DETECTED": 284,
-        "DETECTED_NOASSERTION": 2,
-        "UNKNOWN": 118
-      },
-      "lifecycle_state": {
-        "ARCHIVED": 152,
-        "PRESENT": 252
-      },
-      "producing_source_known": 404,
-      "retirement_inbound_known": 78,
-      "retirement_map_present": 404,
-      "retirement_outbound_known": 0,
-      "rows": 404,
-      "rows_with_at_least_one_sha256": 203,
-      "runtime_known": 0,
-      "runtime_state": {
-        "UNKNOWN": 404
-      },
-      "typed_hub_id_revision_known": 0,
-      "visibility": {
-        "private": 52,
-        "public": 352
-      }
-    },
-    "hf_bucket": {
-      "artifact_files_total": 0,
-      "artifact_files_with_sha256": 0,
-      "artifacts_listed": 0,
-      "artifacts_unknown": 10,
-      "build_test_known": 0,
-      "build_test_status": {
-        "UNKNOWN": 10
-      },
-      "immutable_github_sha_known": 0,
-      "license_evidence_present": 0,
-      "license_status": {
-        "UNKNOWN": 10
-      },
-      "lifecycle_state": {
-        "PRESENT": 10
-      },
-      "producing_source_known": 0,
-      "retirement_inbound_known": 0,
-      "retirement_map_present": 10,
-      "retirement_outbound_known": 0,
-      "rows": 10,
-      "rows_with_at_least_one_sha256": 0,
-      "runtime_known": 0,
-      "runtime_state": {
-        "UNKNOWN": 10
-      },
-      "typed_hub_id_revision_known": 0,
-      "visibility": {
-        "private": 9,
-        "public": 1
-      }
-    },
-    "hf_dataset": {
-      "artifact_files_total": 74557,
-      "artifact_files_with_sha256": 605,
-      "artifacts_listed": 216,
-      "artifacts_unknown": 0,
-      "build_test_known": 0,
-      "build_test_status": {
-        "UNKNOWN": 216
-      },
-      "immutable_github_sha_known": 0,
-      "license_evidence_present": 191,
-      "license_status": {
-        "DECLARED_MULTIPLE": 1,
-        "DECLARED_OTHER": 8,
-        "DETECTED": 27,
-        "FILE_PRESENT_ID_UNKNOWN": 155,
-        "UNKNOWN": 25
-      },
-      "lifecycle_state": {
-        "PRESENT": 216
-      },
-      "producing_source_known": 0,
-      "retirement_inbound_known": 0,
-      "retirement_map_present": 216,
-      "retirement_outbound_known": 167,
-      "rows": 216,
-      "rows_with_at_least_one_sha256": 27,
-      "runtime_known": 0,
-      "runtime_state": {
-        "UNKNOWN": 216
-      },
-      "typed_hub_id_revision_known": 216,
-      "visibility": {
-        "private": 51,
-        "public": 165
-      }
-    },
-    "hf_kernel": {
-      "artifact_files_total": 177,
-      "artifact_files_with_sha256": 15,
-      "artifacts_listed": 14,
-      "artifacts_unknown": 0,
-      "build_test_known": 0,
-      "build_test_status": {
-        "UNKNOWN": 14
-      },
-      "immutable_github_sha_known": 0,
-      "license_evidence_present": 14,
-      "license_status": {
-        "DETECTED": 14
-      },
-      "lifecycle_state": {
-        "PRESENT": 14
-      },
-      "producing_source_known": 0,
-      "retirement_inbound_known": 0,
-      "retirement_map_present": 14,
-      "retirement_outbound_known": 14,
-      "rows": 14,
-      "rows_with_at_least_one_sha256": 14,
-      "runtime_known": 0,
-      "runtime_state": {
-        "UNKNOWN": 14
-      },
-      "typed_hub_id_revision_known": 14,
-      "visibility": {
-        "public": 14
-      }
-    },
-    "hf_model": {
-      "artifact_files_total": 23316,
-      "artifact_files_with_sha256": 2936,
-      "artifacts_listed": 288,
-      "artifacts_unknown": 0,
-      "build_test_known": 0,
-      "build_test_status": {
-        "UNKNOWN": 288
-      },
-      "immutable_github_sha_known": 0,
-      "license_evidence_present": 282,
-      "license_status": {
-        "DECLARED_OTHER": 15,
-        "DETECTED": 264,
-        "FILE_PRESENT_ID_UNKNOWN": 3,
-        "UNKNOWN": 6
-      },
-      "lifecycle_state": {
-        "PRESENT": 288
-      },
-      "producing_source_known": 0,
-      "retirement_inbound_known": 0,
-      "retirement_map_present": 288,
-      "retirement_outbound_known": 100,
-      "rows": 288,
-      "rows_with_at_least_one_sha256": 184,
-      "runtime_known": 0,
-      "runtime_state": {
-        "UNKNOWN": 288
-      },
-      "typed_hub_id_revision_known": 288,
-      "visibility": {
-        "private": 140,
-        "public": 148
-      }
-    },
-    "hf_space": {
-      "artifact_files_total": 7326,
-      "artifact_files_with_sha256": 37,
-      "artifacts_listed": 97,
-      "artifacts_unknown": 0,
-      "build_test_known": 0,
-      "build_test_status": {
-        "UNKNOWN": 97
-      },
-      "immutable_github_sha_known": 0,
-      "license_evidence_present": 96,
-      "license_status": {
-        "DECLARED_OTHER": 1,
-        "DETECTED": 95,
-        "UNKNOWN": 1
-      },
-      "lifecycle_state": {
-        "PRESENT": 97
-      },
-      "producing_source_known": 0,
-      "retirement_inbound_known": 0,
-      "retirement_map_present": 97,
-      "retirement_outbound_known": 79,
-      "rows": 97,
-      "rows_with_at_least_one_sha256": 12,
-      "runtime_known": 97,
-      "runtime_state": {
-        "BUILD_ERROR": 1,
-        "RUNNING": 91,
-        "SLEEPING": 5
-      },
-      "typed_hub_id_revision_known": 97,
-      "visibility": {
-        "private": 11,
-        "public": 86
-      }
-    }
+  "by_kind": {
+   "github_repo": 404,
+   "hf_bucket": 10,
+   "hf_dataset": 216,
+   "hf_kernel": 14,
+   "hf_model": 288,
+   "hf_space": 97
   },
-  "evidence_factory_vnext_rollup": {
-    "P0": {
-      "scope": "A11oy governed operator lifecycle & execution evidence",
-      "status_counts": {
-        "UNKNOWN": 1029
-      }
-    },
-    "P1": {
-      "scope": "Release train, merge groups & release barrier",
-      "status_counts": {
-        "UNKNOWN": 1029
-      }
-    },
-    "P2": {
-      "scope": "Estate Registry (authoritative GH + HF catalog)",
-      "status_counts": {
-        "CATALOGED_METADATA_ONLY": 1029
-      }
-    },
-    "P3": {
-      "scope": "Model/Data/Kernel Factory (pinned lineage, frozen evals, kernel ABI/perf gates)",
-      "status_counts": {
-        "UNKNOWN": 1029
-      }
-    },
-    "P4": {
-      "scope": "Full-stack typed API, PG migrations/outbox/fenced jobs, distinct UI states + E2E",
-      "status_counts": {
-        "UNKNOWN": 1029
-      }
-    },
-    "P5": {
-      "scope": "Cloudflare sole ingress/canary/entitlement-settlement ledger + PyPI trusted publishing / PEP 740",
-      "status_counts": {
-        "UNKNOWN": 1029
-      }
-    },
-    "P6": {
-      "scope": "Frontier Research Loop (leader benchmarks, preregistered hypotheses, Quartet roles)",
-      "status_counts": {
-        "UNKNOWN": 1029
-      }
-    }
+  "dependency_review_status": {
+   "NOT_REVIEWED": 1029
   },
-  "generated_at": "2026-12-26T18:04:27+00:00",
-  "github": {
-    "baseline_active": 249,
-    "baseline_total": 401,
-    "live_active_not_archived": 252,
-    "live_archived": 152,
-    "live_private": 52,
-    "live_public": 352,
-    "live_total": 404
+  "digest_kind": {
+   "git_blob_sha1_only_sha256_not_computed": 100524,
+   "github_release_asset_digest": 823,
+   "lfs_sha256": 3593,
+   "sha256_of_fetched_content_git_oid_verified": 1259,
+   "sha256_of_git_blob_content_oid_verified": 689
   },
-  "huggingface": {
-    "baseline_public": {
-      "datasets": 165,
-      "kernels": 14,
-      "models": 161,
-      "spaces": 85,
-      "total": 425
-    },
-    "live_all_visibility": {
-      "hf_bucket": 10,
-      "hf_dataset": 216,
-      "hf_kernel": 14,
-      "hf_model": 288,
-      "hf_space": 97
-    },
-    "live_private": {
-      "hf_bucket": 9,
-      "hf_dataset": 51,
-      "hf_kernel": 0,
-      "hf_model": 140,
-      "hf_space": 11
-    },
-    "live_public_buckets": 1,
-    "live_public_datasets": 165,
-    "live_public_kernels": 14,
-    "live_public_models_endpoint_including_kernels": 162,
-    "live_public_models_excluding_kernels": 148,
-    "live_public_spaces_anonymous_list_endpoint": 85,
-    "live_public_spaces_by_visibility_flag": 86
+  "gh_census_401_csv_matched": 401,
+  "gh_in_49_model_pointer_queue": 49,
+  "gh_inventory_283_csv_matched": 280,
+  "gh_pointer_review_401": {
+   "HOLD_PRIOR_SCOPE_OR_EVIDENCE": 40,
+   "HOLD_PYPI_COMPATIBILITY": 13,
+   "HOLD_SCOPE_OR_SOURCE": 3,
+   "HOLD_UNRESOLVED_POINTER": 1,
+   "KEEP_APP_UNTIL_RUNTIME_AND_WRITER_PARITY": 66,
+   "KEEP_DISTINCT": 69,
+   "KEEP_SHARE_CONTRACT_ONLY": 25,
+   "KEEP_SOURCE_PENDING_DEPENDENCY_REVIEW": 29,
+   "NOT_IN_401_REVIEW": 3,
+   "PRESERVE_ARCHIVE": 30,
+   "REVIEW_DATASET_POINTER_SECOND": 71,
+   "REVIEW_MODEL_POINTER_FIRST": 49,
+   "REVIEW_REDIRECT_NOT_ARCHIVE": 5
   },
-  "non_claim": "Metadata counts and catalog rows are not evidence of training, evaluation, or operation.",
-  "public_projection": {
-    "full_catalog_published": false,
-    "full_catalog_rows": 1029,
-    "public_rows_with_nested_private_hf_id_redacted": 6,
-    "published_public_rows": 766,
-    "reason": "Public registry privacy gate: do not name fully private Hugging Face ids, and do not publish private GitHub or private Hugging Face inventory.",
-    "repository_visibility": "public",
-    "withheld_non_public_rows": 263
+  "gh_role_worklist_280_matched": 280,
+  "github_root_tree_sha1_known": 404,
+  "hf_worklist_514_rows_matched": 471,
+  "immutable_github_sha_known": 404,
+  "license_evidence_present": 869,
+  "license_resolved_from_file_v2": 158,
+  "license_spdx_known": 867,
+  "license_status": {
+   "DECLARED_MULTIPLE": 1,
+   "DECLARED_OTHER": 24,
+   "DETECTED": 842,
+   "DETECTED_NOASSERTION": 2,
+   "UNKNOWN": 160
   },
-  "revision_moved_between_list_and_detail": [
-    "REDACTED_PRIVATE_HF_ID",
-    "SZLHOLDINGS/killinchu-osint-corpus",
-    "SZLHOLDINGS/wink-observatory-data"
-  ],
-  "rows_by_kind": {
-    "github_repo": 404,
-    "hf_bucket": 10,
-    "hf_dataset": 216,
-    "hf_kernel": 14,
-    "hf_model": 288,
-    "hf_space": 97
+  "lifecycle_state": {
+   "ARCHIVED": 152,
+   "PRESENT": 877
   },
-  "rows_total": 1029,
-  "schema": "szl.p2-estate-catalog-summary/v1",
-  "schema_validation": {
-    "errors": 0,
-    "rows_validated": 1029
+  "phases": {
+   "P0": {
+    "UNKNOWN": 1029
+   },
+   "P1": {
+    "UNKNOWN": 1029
+   },
+   "P2": {
+    "CATALOGED_METADATA_ONLY": 1029
+   },
+   "P3": {
+    "UNKNOWN": 1029
+   },
+   "P4": {
+    "UNKNOWN": 1029
+   },
+   "P5": {
+    "UNKNOWN": 1029
+   },
+   "P6": {
+    "UNKNOWN": 1029
+   }
   },
-  "snapshot_observed_at": {
-    "github_detail": "2026-12-26T18:01:41+0000",
-    "github_list": "2026-12-26T17:57:26+0000",
-    "hf_detail": "2026-12-26T18:02:03+0000"
-  }
+  "producing_source_known": 404,
+  "proven_replacement_non_null": 0,
+  "rows": 1029,
+  "rows_with_at_least_one_sha256": 1019,
+  "runtime_state": {
+   "RUNNING": 92,
+   "SLEEPING": 5,
+   "UNKNOWN": 932
+  },
+  "source_binding_grades": {
+   "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY": 8,
+   "NOT_A_HOST_BINDING_TARGET_NAMES_DIFFERENT_ASSET": 2
+  },
+  "source_binding_rows": 10,
+  "spaces_runtime": {
+   "RUNNING": 92,
+   "SLEEPING": 5
+  },
+  "typed_hub_revision_known": 615
+ },
+ "note": "Metadata only. Not evidence of training, evaluation, serving or operation. Unknown remains UNKNOWN.",
+ "public_projection": {
+  "artifact_files_total": 84113,
+  "artifact_files_with_sha256": 3077,
+  "artifact_manifest_sha256_known": 765,
+  "build_test_status": {
+   "FAILURE": 12,
+   "PENDING": 3,
+   "SUCCESS": 211,
+   "UNKNOWN": 540
+  },
+  "by_kind": {
+   "github_repo": 352,
+   "hf_bucket": 1,
+   "hf_dataset": 165,
+   "hf_kernel": 14,
+   "hf_model": 148,
+   "hf_space": 86
+  },
+  "dependency_review_status": {
+   "NOT_REVIEWED": 766
+  },
+  "digest_kind": {
+   "git_blob_sha1_only_sha256_not_computed": 81036,
+   "github_release_asset_digest": 823,
+   "lfs_sha256": 772,
+   "sha256_of_fetched_content_git_oid_verified": 880,
+   "sha256_of_git_blob_content_oid_verified": 602
+  },
+  "gh_census_401_csv_matched": 352,
+  "gh_in_49_model_pointer_queue": 41,
+  "gh_inventory_283_csv_matched": 247,
+  "gh_pointer_review_401": {
+   "HOLD_PRIOR_SCOPE_OR_EVIDENCE": 31,
+   "HOLD_PYPI_COMPATIBILITY": 13,
+   "HOLD_SCOPE_OR_SOURCE": 3,
+   "KEEP_APP_UNTIL_RUNTIME_AND_WRITER_PARITY": 63,
+   "KEEP_DISTINCT": 57,
+   "KEEP_SHARE_CONTRACT_ONLY": 22,
+   "KEEP_SOURCE_PENDING_DEPENDENCY_REVIEW": 23,
+   "PRESERVE_ARCHIVE": 30,
+   "REVIEW_DATASET_POINTER_SECOND": 64,
+   "REVIEW_MODEL_POINTER_FIRST": 41,
+   "REVIEW_REDIRECT_NOT_ARCHIVE": 5
+  },
+  "gh_role_worklist_280_matched": 247,
+  "github_root_tree_sha1_known": 352,
+  "hf_worklist_514_rows_matched": 394,
+  "immutable_github_sha_known": 352,
+  "license_evidence_present": 642,
+  "license_resolved_from_file_v2": 128,
+  "license_spdx_known": 640,
+  "license_status": {
+   "DECLARED_OTHER": 17,
+   "DETECTED": 623,
+   "DETECTED_NOASSERTION": 2,
+   "UNKNOWN": 124
+  },
+  "lifecycle_state": {
+   "ARCHIVED": 148,
+   "PRESENT": 618
+  },
+  "phases": {
+   "P0": {
+    "UNKNOWN": 766
+   },
+   "P1": {
+    "UNKNOWN": 766
+   },
+   "P2": {
+    "CATALOGED_METADATA_ONLY": 766
+   },
+   "P3": {
+    "UNKNOWN": 766
+   },
+   "P4": {
+    "UNKNOWN": 766
+   },
+   "P5": {
+    "UNKNOWN": 766
+   },
+   "P6": {
+    "UNKNOWN": 766
+   }
+  },
+  "producing_source_known": 352,
+  "proven_replacement_non_null": 0,
+  "rows": 766,
+  "rows_with_at_least_one_sha256": 765,
+  "runtime_state": {
+   "RUNNING": 84,
+   "SLEEPING": 2,
+   "UNKNOWN": 680
+  },
+  "source_binding_grades": {
+   "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY": 8,
+   "NOT_A_HOST_BINDING_TARGET_NAMES_DIFFERENT_ASSET": 1
+  },
+  "source_binding_rows": 9,
+  "spaces_runtime": {
+   "RUNNING": 84,
+   "SLEEPING": 2
+  },
+  "typed_hub_revision_known": 413
+ },
+ "visibility_full": {
+  "private": 263,
+  "public": 766
+ }
 }
