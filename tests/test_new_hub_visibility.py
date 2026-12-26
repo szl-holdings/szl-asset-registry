@@ -36,14 +36,31 @@ class VisibilityTests(unittest.TestCase):
         op = MagicMock()
         response = op.open.return_value.__enter__.return_value
         response.status = 200
-        response.geturl.return_value = "https://huggingface.co/api/models/" + FIXTURE["id"] + "?expand=private"
+        response.geturl.side_effect = lambda: op.open.call_args.args[0].full_url
         for data in (FIXTURE, {}, [], {**FIXTURE, "id": "SZLHOLDINGS/elsewhere"},
-                     {**FIXTURE, "private": 0}, {**FIXTURE, "private": True}):
+                     {**FIXTURE, "private": 0}, {**FIXTURE, "private": "false"},
+                     {**FIXTURE, "private": None}, {**FIXTURE, "private": True}):
             response.read.return_value = json.dumps(data).encode()
             counts = verify([], [FIXTURE], op)
             self.assertEqual("confirmed" in counts, data is FIXTURE)
             self.assertNotIn(FIXTURE["id"], str(counts))
             self.assertFalse(op.open.call_args.args[0].has_header("Authorization"))
+
+    def test_recheck_requests_fresh_metadata_and_rejects_replayed_url(self):
+        op = MagicMock()
+        response = op.open.return_value.__enter__.return_value
+        response.status = 200
+        response.read.return_value = json.dumps(FIXTURE).encode()
+        response.geturl.side_effect = lambda: op.open.call_args_list[0].args[0].full_url
+        self.assertEqual(verify([], [FIXTURE], op), {"confirmed": 1})
+        self.assertEqual(verify([], [FIXTURE], op), {"unexpected_response": 1})
+        first, second = (call.args[0] for call in op.open.call_args_list)
+        self.assertNotEqual(first.full_url, second.full_url)
+        for request in (first, second):
+            self.assertEqual(request.get_header("Cache-control"), "no-cache, no-store")
+            self.assertRegex(request.full_url,
+                             r"^https://huggingface\.co/api/models/SZLHOLDINGS/sample"
+                             r"\?expand=private&ts=[0-9a-f]{24}$")
 
     def test_no_retry_on_denial_and_stop_on_throttle(self):
         for code in (401, 403, 404, 429):
