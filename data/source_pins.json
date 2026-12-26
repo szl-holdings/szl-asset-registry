@@ -93,6 +93,10 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "datasets/SZLHOLDINGS/commander-bridge",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "datasets/SZLHOLDINGS/cookie-dpo-v1",
    "reason": "card_method_deferred"
   },
@@ -453,7 +457,15 @@
    "reason": "override_method_deferred"
   },
   {
+   "key": "datasets/SZLHOLDINGS/szl-energy-mcp",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "datasets/SZLHOLDINGS/szl-estate-graph",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "datasets/SZLHOLDINGS/szl-formulas",
    "reason": "card_method_deferred"
   },
   {
@@ -474,6 +486,10 @@
   },
   {
    "key": "datasets/SZLHOLDINGS/szl-frontier-sft-mix-v4",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "datasets/SZLHOLDINGS/szl-govsign",
    "reason": "card_method_deferred"
   },
   {
@@ -523,6 +539,10 @@
   {
    "key": "datasets/SZLHOLDINGS/szl-skills-ci-evidence",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "datasets/SZLHOLDINGS/szl-train-receipts",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "datasets/SZLHOLDINGS/szl-training-receipts",
@@ -621,6 +641,26 @@
    "reason": "no_hub_readme"
   },
   {
+   "key": "models/SZLHOLDINGS/ChaskaLLM",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/Chaski-Qwen35-0.8B-ou30",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/Chaski5050-Qwen35-0.8B-ou30",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/ChaskiR2-Qwen35-0.8B-ou30",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/ChaskiR4-Qwen35-0.8B-ou30",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/KHIPU-R2",
    "reason": "card_method_deferred"
   },
@@ -661,8 +701,16 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3-GGUF",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3c",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/START-HERE",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/SZL-Acoustic-Governance-1.7B",
@@ -679,6 +727,10 @@
   {
    "key": "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
    "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
+   "reason": "card_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
@@ -757,6 +809,10 @@
    "reason": "override_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/SZLHOLDINGS",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/TinyKhipu-Nano",
    "reason": "card_method_deferred"
   },
@@ -767,6 +823,10 @@
   {
    "key": "models/SZLHOLDINGS/WILLAY-estate-sft-v1",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/Willay-Qwen25-0.5B-ou30",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/YARQA-ATTN",
@@ -789,7 +849,15 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/anatomy-tutor-r1",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/brain-navigator-r2",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/brain-navigator-r2-GGUF",
    "reason": "card_method_deferred"
   },
   {
@@ -805,7 +873,19 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/chaski-5050-GGUF",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/chaski-GGUF",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/chaski-r2",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/chaski-r2-GGUF",
    "reason": "card_method_deferred"
   },
   {
@@ -857,8 +937,16 @@
    "reason": "override_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/khipu-r3",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/khipu-r3-GGUF",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/killinchu-r1",
@@ -875,6 +963,10 @@
   {
    "key": "models/SZLHOLDINGS/lyte-r2",
    "reason": "override_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/oac-ops-health-v2",
+   "reason": "card_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/salad-axiom-invariants-r2",
@@ -901,6 +993,14 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc2",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/salad-chaski-frontier-9b-op1-r11",
    "reason": "override_method_deferred"
   },
@@ -925,6 +1025,14 @@
    "reason": "override_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke2",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/salad-chaski-frontier-9b-op1-r2",
    "reason": "override_method_deferred"
   },
@@ -945,12 +1053,20 @@
    "reason": "unmapped_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/salad-flagship55-v2",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
    "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/salad-khipu-scholar-4b-v2",
    "reason": "override_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/salad-patternagent-qwen35-0.8b-m1",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/salad-ring-ouro-l12",
@@ -1021,6 +1137,10 @@
    "reason": "no_hub_readme"
   },
   {
+   "key": "models/SZLHOLDINGS/szl-energy-mcp",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/szl-formulas",
    "reason": "no_hub_readme"
   },
@@ -1065,12 +1185,32 @@
    "reason": "no_hub_readme"
   },
   {
+   "key": "models/SZLHOLDINGS/szl-ou30-seed-qw35b-r1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/szl-ou30-seed-ra-v2-r1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/szl-ou30-seed-ra-v2m-r1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/szl-ou30-seed-ra-v3-r1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/szl-ouroboros",
    "reason": "no_hub_readme"
   },
   {
    "key": "models/SZLHOLDINGS/szl-provctl",
    "reason": "no_hub_readme"
+  },
+  {
+   "key": "models/SZLHOLDINGS/szl-qlora-smoke-7b-v1",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/szl-receipt-attn",
@@ -1085,8 +1225,20 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-salad-r1",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "models/SZLHOLDINGS/szl-scratch-frontier-canary-r4",
@@ -1117,12 +1269,44 @@
    "reason": "override_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/w27z-egress-probe-m1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/w27z-heavy-boot-canary-m1",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/w27z-heavy-boot-canary-m2",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "models/SZLHOLDINGS/wave-logs",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "models/SZLHOLDINGS/willay-r1",
    "reason": "override_method_deferred"
   },
   {
+   "key": "models/SZLHOLDINGS/willay-r1-GGUF",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "spaces/SZLHOLDINGS/README",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/abstention-receipt-wall",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/amaru",
+   "reason": "card_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/commander-bridge",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "spaces/SZLHOLDINGS/counsel-assurance",
@@ -1135,6 +1319,14 @@
   {
    "key": "spaces/SZLHOLDINGS/estate-holo",
    "reason": "override_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/estate-ops-dashboard",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/estate-release-heatmap",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "spaces/SZLHOLDINGS/eternal-auditor",
@@ -1177,6 +1369,10 @@
    "reason": "override_method_deferred"
   },
   {
+   "key": "spaces/SZLHOLDINGS/leanproof-heatmap",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "spaces/SZLHOLDINGS/living-anatomy",
    "reason": "card_method_deferred"
   },
@@ -1209,6 +1405,14 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "spaces/SZLHOLDINGS/receiptagent-v3-gguf-demo",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/rosie",
+   "reason": "card_method_deferred"
+  },
+  {
    "key": "spaces/SZLHOLDINGS/szl-bench-suite",
    "reason": "card_method_deferred"
   },
@@ -1223,6 +1427,14 @@
   {
    "key": "spaces/SZLHOLDINGS/szl-constellation-staging",
    "reason": "card_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/szl-cosmos",
+   "reason": "unmapped_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/szl-cosmos-holo",
+   "reason": "unmapped_method_deferred"
   },
   {
    "key": "spaces/SZLHOLDINGS/szl-cyber-shield",
@@ -1261,6 +1473,10 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "spaces/SZLHOLDINGS/szl-pref-arena-private",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "spaces/SZLHOLDINGS/szl-provenance-pitch",
    "reason": "override_method_deferred"
   },
@@ -1297,15 +1513,23 @@
    "reason": "card_method_deferred"
   },
   {
+   "key": "spaces/SZLHOLDINGS/trace-receipts",
+   "reason": "unmapped_method_deferred"
+  },
+  {
    "key": "spaces/SZLHOLDINGS/training-ledger-explorer",
    "reason": "override_method_deferred"
   },
   {
    "key": "spaces/SZLHOLDINGS/truth-router",
    "reason": "override_method_deferred"
+  },
+  {
+   "key": "spaces/SZLHOLDINGS/yarqa-argo-receipts",
+   "reason": "unmapped_method_deferred"
   }
  ],
- "backlog_total": 326,
+ "backlog_total": 382,
  "generated": "2026-11-27T23:59:00Z",
  "pins": {
   "datasets/SZLHOLDINGS/SZLHOLDINGS": {
