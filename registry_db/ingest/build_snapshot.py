@@ -280,12 +280,22 @@ def main(out_path, quiet=False):
                 bindings.append({"asset_id": aid, "upstream_asset_id": f"github_repo:{ORG}/{r['repo']}", "kind": "wrangler_in_repo", "grade": "declared", "pinned_ref": None, "upstream_head": heads[r["repo"]],
                                  "compare_status": None, "observed_at": gh["repos"][r["repo"]]["observed_at"], "evidence_path": r["evidence_path"]})
     # HF assets referenced from repo text (candidate only)
-    hf_ids = {a["name"].lower(): a["asset_id"] for a in assets.values() if a["asset_type"].startswith("hf_")}
+    # URLs name a Hub kind. Bare identifiers stay in candidate_refs until a kind is known.
+    # Preserve case-insensitive URL matches only when the typed spelling is unambiguous.
+    hf_ids = {}
+    for aid in assets:
+        if aid.startswith("hf_"):
+            folded = aid.casefold()
+            hf_ids[folded] = None if folded in hf_ids else aid
     seen_ref = set()
     for r in refs:
         if r["kind"] == "hf" and f"github_repo:{ORG}/{r['repo']}" in assets:
-            nm = r["target_id"].split("/", 1)[1].lower()
-            aid = hf_ids.get(nm)
+            atype = HF_TYPE.get(r["target_type"])
+            if atype is None:
+                continue
+            aid = f"{atype}:{r['target_id']}"
+            if aid not in assets:
+                aid = hf_ids.get(aid.casefold())
             if aid and (aid, r["repo"]) not in seen_ref:
                 seen_ref.add((aid, r["repo"]))
                 bindings.append({"asset_id": aid, "upstream_asset_id": f"github_repo:{ORG}/{r['repo']}", "kind": "reference_only", "grade": "referenced", "pinned_ref": None, "upstream_head": heads[r["repo"]],
