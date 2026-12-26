@@ -35,3 +35,8 @@ jobs:
           fi
       # Receipt verification: clean-room re-derivation at each pinned revision (unsigned evidence, never grants publication).
       - run: python tools/verify_receipt.py
+      - name: Verify newly public typed assets anonymously
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python tools/check_new_hub_visibility.py "$BASE_SHA"
