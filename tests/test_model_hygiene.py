@@ -164,6 +164,70 @@ class HygieneTest(unittest.TestCase):
         self.assertEqual(report["counts"]["declared_private_model_rows"], 1)
         self.assertFalse(report["models"][0]["training_verified"])
 
+    def test_file_families_do_not_rewrite_provider_tag_or_infer_training(self):
+        item = model("fixture", ["README.md", "weights.NPZ", "array.npy", "src/ref.py",
+                                  "model.safetensors", "receipt.json"], ["szl-kind:card-only"])
+        item["sha"] = "a" * 40
+        item["siblings"][1].update({"blobId": "b" * 40, "lfs": {"sha256": "c" * 64}, "size": 123})
+        row = self.report(item)["models"][0]
+        self.assertEqual((row["kind"], row["repo"], row["sha"]),
+                         ("model", "SZLHOLDINGS/fixture", "a" * 40))
+        self.assertEqual(row["provider_classification_tags"], ["szl-kind:card-only"])
+        self.assertEqual(row["weight_file_count"], 1)
+        obs = row["file_observation"]
+        self.assertEqual(obs["revision_state"], "REPORTED_COMMIT_SHA")
+        self.assertEqual(obs["families"], {
+            "documentation_like": ["README.md"], "source_like": ["src/ref.py"],
+            "array_container_like": ["array.npy", "weights.NPZ"],
+            "tensor_like": ["model.safetensors"], "other": ["receipt.json"],
+        })
+        array = next(f for f in obs["files"] if f["path"] == "weights.NPZ")
+        self.assertEqual(array["reported_git_blob_id"], "b" * 40)
+        self.assertEqual(array["reported_lfs_sha256"], "c" * 64)
+        self.assertEqual(array["reported_size"], 123)
+        self.assertFalse(obs["documentation_like_only_in_returned_list"])
+        self.assertFalse(obs["bytes_verified"])
+        self.assertFalse(obs["loader_verified"])
+        self.assertFalse(obs["role_verified"])
+        self.assertFalse(row["training_verified"])
+        self.assertFalse(row["quality_verified"])
+        self.assertFalse(row["promotion_authorized"])
+
+    def test_array_only_fixture_remains_non_tensor_and_not_docs(self):
+        # Synthetic fixture names inspired by two public card-reported roles:
+        # MiniEmbed-Nano (deterministic table) and ReceiptAgent-Nano (synthetic
+        # advisory policy head); neither role nor loader is verified by this audit.
+        report = self.report(
+            model("table-fixture", ["README.md", "table.npz"], ["szl-kind:card-only"]),
+            model("head-fixture", ["README.md", "head.npz"], ["szl-kind:card-only"]),
+            model("source-fixture", ["source.py"], ["szl-kind:card-only"]),
+            model("docs-fixture", ["README.md", "LICENSE"]),
+            model("empty-fixture", []),
+        )
+        self.assertEqual(report["counts"]["model_rows_with_array_container_like_files"], 2)
+        self.assertEqual(report["counts"]["model_rows_with_source_like_files"], 1)
+        self.assertEqual(report["counts"]["model_rows_with_documentation_like_only_list"], 1)
+        for row in report["models"]:
+            self.assertEqual(row["weight_file_count"], 0)
+            self.assertFalse(row["training_verified"])
+            obs = row["file_observation"]
+            self.assertEqual(obs["revision_state"], "UNPINNED")
+            if row["repo"].endswith("/empty-fixture"):
+                self.assertEqual(obs["listing_state"], "EMPTY_RETURNED_LIST_NOT_PROOF")
+                self.assertFalse(obs["documentation_like_only_in_returned_list"])
+
+    def test_invalid_file_metadata_does_not_become_digest_or_size(self):
+        item = model("invalid-meta", ["README.md"])
+        item["siblings"][0].update({"blobId": "not-sha", "lfs": {"sha256": "bad"}, "size": True})
+        obs = self.report(item)["models"][0]["file_observation"]["files"][0]
+        self.assertIsNone(obs["reported_git_blob_id"])
+        self.assertIsNone(obs["reported_lfs_sha256"])
+        self.assertIsNone(obs["reported_size"])
+        with self.assertRaises(ValueError):
+            self.report(model("invalid-file", [""]))
+        with self.assertRaises(ValueError):
+            self.report({"id": "SZLHOLDINGS/unavailable", "siblings": None})
+
     def test_order_deterministic(self):
         names = [row["repo"] for row in self.report(model("z", []), model("a", []))["models"]]
         self.assertEqual(names, ["SZLHOLDINGS/a", "SZLHOLDINGS/z"])
