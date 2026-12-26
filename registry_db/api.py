@@ -47,6 +47,11 @@ def coverage(conn):
 
 def verify_receipts(conn): return receipts.verify_chain(conn)
 
+def get_release(conn, release_id, signature_verifier=None):
+    """Read-only public release projection; never selects private records."""
+    from . import release_store
+    return release_store.public_release(conn, release_id, signature_verifier)
+
 def list_receipts(conn, limit=50):
     return _rows(conn.execute("SELECT seq, receipt_id, entry_hash, actor, actor_kind, action, target, reason, at FROM receipts ORDER BY seq DESC LIMIT ?", (max(1, min(int(limit), 200)),)))
 

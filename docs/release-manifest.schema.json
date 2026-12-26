@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "szl/release-manifest/2.0",
+  "title": "SZL canonical public release manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "source", "pypi", "hf_repos", "model_lineage", "deployment",
+    "evidence", "issued_at", "expires_at", "verifier_version", "rollback_target"
+  ],
+  "properties": {
+    "schema": {"const": "szl.release-manifest/v2"},
+    "release_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Full SHA256_SZL_RELEASE_IDENTITY_V1 stable-projection identity; optional on input and added by prepare_manifest."
+    },
+    "release_identity_basis": {"const": "SHA256_SZL_RELEASE_IDENTITY_V1_OVER_STABLE_PUBLICATION_PROJECTION"},
+    "tag": {"type": "string", "minLength": 1},
+    "source": {"$ref": "#/definitions/source"},
+    "pypi": {"anyOf": [{"$ref": "#/definitions/pypi"}, {"type": "null"}]},
+    "hf_repos": {"type": "array", "items": {"$ref": "#/definitions/hf_repo"}},
+    "model_lineage": {"anyOf": [{"$ref": "#/definitions/lineage"}, {"type": "null"}]},
+    "deployment": {"anyOf": [{"$ref": "#/definitions/deployment"}, {"type": "null"}]},
+    "evidence": {"$ref": "#/definitions/evidence"},
+    "issued_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+    "expires_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+    "verifier_version": {"anyOf": [{"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"}, {"type": "null"}]},
+    "rollback_target": {"anyOf": [{"$ref": "#/definitions/rollback"}, {"type": "null"}]}
+  },
+  "definitions": {
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "revision": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{40}$"}, {"type": "null"}]},
+    "repo_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["github_repo", "source_commit", "build_workflow", "build_workflow_run_id", "artifact_sha256"],
+      "properties": {
+        "github_repo": {"$ref": "#/definitions/repo_id"},
+        "source_commit": {"$ref": "#/definitions/revision"},
+        "build_workflow": {
+          "anyOf": [
+            {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/\\.github/workflows/[A-Za-z0-9_.-]+\\.ya?ml@[0-9a-f]{40}$"},
+            {"type": "null"}
+          ]
+        },
+        "build_workflow_run_id": {"anyOf": [{"type": "string", "pattern": "^[0-9]+$"}, {"type": "null"}]},
+        "artifact_sha256": {"anyOf": [{"$ref": "#/definitions/digest"}, {"type": "null"}]}
+      }
+    },
+    "pypi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "version", "wheel_filename", "wheel_sha256"],
+      "properties": {
+        "project": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "version": {"type": "string", "pattern": "^[^\\s/]+$"},
+        "wheel_filename": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*\\.whl$"},
+        "wheel_sha256": {"$ref": "#/definitions/digest"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+/-]*$"},
+        "sha256": {"anyOf": [{"$ref": "#/definitions/digest"}, {"type": "null"}]}
+      }
+    },
+    "hf_repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo_type", "repo_id", "revision", "artifacts"],
+      "properties": {
+        "repo_type": {"enum": ["model", "dataset", "space", "kernel", "bucket", "collection"]},
+        "repo_id": {"$ref": "#/definitions/repo_id"},
+        "revision": {"$ref": "#/definitions/revision"},
+        "artifacts": {"type": "array", "items": {"$ref": "#/definitions/artifact"}}
+      }
+    },
+    "lineage_base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo_type", "repo_id", "revision"],
+      "properties": {
+        "repo_type": {"const": "model"},
+        "repo_id": {"$ref": "#/definitions/repo_id"},
+        "revision": {"$ref": "#/definitions/revision"}
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "adapters"],
+      "properties": {
+        "base": {"$ref": "#/definitions/lineage_base"},
+        "adapters": {"type": "array", "items": {"$ref": "#/definitions/lineage_adapter"}}
+      }
+    },
+    "lineage_adapter": {
+      "allOf": [
+        {"$ref": "#/definitions/hf_repo"},
+        {"properties": {"repo_type": {"const": "model"}}}
+      ]
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "deployed_revision", "environment", "config_sha256"],
+      "properties": {
+        "target": {"type": "string", "minLength": 1},
+        "deployed_revision": {"$ref": "#/definitions/revision"},
+        "environment": {"enum": ["development", "staging", "production"]},
+        "config_sha256": {"anyOf": [{"$ref": "#/definitions/digest"}, {"type": "null"}]}
+      }
+    },
+    "test_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256", "provenance"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "sha256": {"anyOf": [{"$ref": "#/definitions/digest"}, {"type": "null"}]},
+        "provenance": {"type": "string", "minLength": 1}
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "reference", "expires_at"],
+      "properties": {
+        "publisher": {"type": "string", "minLength": 1},
+        "reference": {"type": "string", "minLength": 1},
+        "expires_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tests", "provenance", "license", "authorization"],
+      "properties": {
+        "tests": {"anyOf": [{"type": "array", "items": {"$ref": "#/definitions/test_reference"}}, {"type": "null"}]},
+        "provenance": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "license": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "authorization": {"anyOf": [{"$ref": "#/definitions/authorization"}, {"type": "null"}]}
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["release_id", "manifest_sha256", "deployment_target", "deployed_revision"],
+      "properties": {
+        "release_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "manifest_sha256": {"$ref": "#/definitions/digest"},
+        "deployment_target": {"type": "string", "minLength": 1},
+        "deployed_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  }
+}

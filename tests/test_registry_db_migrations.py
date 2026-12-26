@@ -47,12 +47,14 @@ class MigrationGuardTest(unittest.TestCase):
 
     def test_failed_migration_rolls_back_and_leaves_journal_unchanged(self):
         d = self.mig_copy()
-        open(os.path.join(d, "0005_bad.sql"), "w").write("CREATE TABLE ok_t (a INTEGER);\nINSERT INTO nonexistent_table VALUES (1);\n")
+        next_id = max(item["id"] for item in migrate.load_files()) + 1
+        bad_name = "%04d_bad.sql" % next_id
+        open(os.path.join(d, bad_name), "w").write("CREATE TABLE ok_t (a INTEGER);\nINSERT INTO nonexistent_table VALUES (1);\n")
         open(os.path.join(d, "MANIFEST.sha256"), "w").write(migrate.manifest_text(migrate.load_files(d)))
         with self.assertRaises(sqlite3.Error):
             migrate.apply(self.db, mig_dir=d)
         c = sqlite3.connect(self.db)
-        self.assertEqual(c.execute("SELECT MAX(id) FROM registry_migrations").fetchone()[0], 4)
+        self.assertEqual(c.execute("SELECT MAX(id) FROM registry_migrations").fetchone()[0], next_id - 1)
         self.assertIsNone(c.execute("SELECT 1 FROM sqlite_master WHERE name='ok_t'").fetchone())
 
     def test_sql_is_d1_portable(self):
