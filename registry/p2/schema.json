@@ -1,0 +1,583 @@
+{
+  "$defs": {
+    "citation": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "szl.p2-estate-catalog-row/v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One row per estate asset (GitHub repo or typed Hugging Face asset). Reuses stable asset_id form '<asset_type>:<namespace>/<name>' from szl-asset-registry registry_db/DESIGN.md. Unknown values are the string 'UNKNOWN' (null only for proven_replacement). Metadata presence is not evidence of training or operation.",
+  "properties": {
+    "artifact_manifest": {
+      "oneOf": [
+        {
+          "const": "UNKNOWN"
+        },
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "github_default_branch_root_tree",
+                "hf_tree_manifest"
+              ]
+            },
+            "manifest_sha256": {
+              "pattern": "^([0-9a-f]{64}|UNKNOWN)$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "manifest_sha256",
+            "manifest_sha256_method"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "artifacts_and_sha256": {
+      "oneOf": [
+        {
+          "const": "UNKNOWN"
+        },
+        {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "digest_kind": {
+                "type": "string"
+              },
+              "git_oid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^([0-9a-f]{64}|UNKNOWN)$",
+                "type": "string"
+              },
+              "size_bytes": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      ]
+    },
+    "artifacts_note": {
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^(github_repo:szl-holdings/|hf_(model|dataset|space|kernel|bucket):SZLHOLDINGS/).+",
+      "type": "string"
+    },
+    "asset_kind": {
+      "enum": [
+        "github_repo",
+        "hf_model",
+        "hf_dataset",
+        "hf_space",
+        "hf_kernel",
+        "hf_bucket"
+      ]
+    },
+    "build_test_results": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array"
+        },
+        "conclusion": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "source",
+        "run_id",
+        "conclusion",
+        "checked_at"
+      ],
+      "type": "object"
+    },
+    "catalog_version": {
+      "const": "p2-v2"
+    },
+    "consolidation_review": {
+      "properties": {
+        "mutation_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "mutation_allowed",
+        "note"
+      ],
+      "type": "object"
+    },
+    "evidence_factory_vnext": {
+      "properties": {
+        "P0": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "P1": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "P2": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "P3": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "P4": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "P5": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "P6": {
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "definition_source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition_source",
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "type": "object"
+    },
+    "immutable_github_sha": {
+      "pattern": "^([0-9a-f]{40}|UNKNOWN)$",
+      "type": "string"
+    },
+    "license_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "license_file_git_oid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_file_present": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "license_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolution": {
+          "description": "Present when a FILE_PRESENT_ID_UNKNOWN LICENSE file was classified from its content or content-addressed git blob oid.",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/citation"
+            },
+            "fetched_oid_matches_listed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "license_file_sha256": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "type": "string"
+        },
+        "spdx": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "DETECTED",
+            "DETECTED_NOASSERTION",
+            "DECLARED_OTHER",
+            "DECLARED_MULTIPLE",
+            "FILE_PRESENT_ID_UNKNOWN",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "spdx",
+        "source",
+        "status"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string"
+    },
+    "provider_flags": {
+      "type": "object"
+    },
+    "retirement_dependency_map": {
+      "additionalProperties": false,
+      "properties": {
+        "dependency_review_status": {
+          "type": "string"
+        },
+        "inbound_dependents": {
+          "oneOf": [
+            {
+              "const": "UNKNOWN"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "lifecycle_state": {
+          "enum": [
+            "PRESENT",
+            "ARCHIVED",
+            "COVERAGE_GAP",
+            "UNKNOWN"
+          ]
+        },
+        "outbound_dependencies": {
+          "oneOf": [
+            {
+              "const": "UNKNOWN"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "preserve_published_id": {
+          "const": true
+        },
+        "proven_replacement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retirement_gate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lifecycle_state",
+        "preserve_published_id",
+        "proven_replacement",
+        "inbound_dependents",
+        "outbound_dependencies",
+        "retirement_gate"
+      ],
+      "type": "object"
+    },
+    "revision_note": {
+      "type": "string"
+    },
+    "runtime_state": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "hardware": {
+          "type": "string"
+        },
+        "previous_observation": {
+          "type": "object"
+        },
+        "runtime_sha": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "hardware",
+        "endpoint",
+        "checked_at"
+      ],
+      "type": "object"
+    },
+    "source_binding_evidence": {
+      "oneOf": [
+        {
+          "enum": [
+            "NONE_FOUND",
+            "NOT_APPLICABLE_GITHUB_REPO"
+          ]
+        },
+        {
+          "properties": {
+            "grade": {
+              "enum": [
+                "NOT_A_HOST_BINDING_TARGET_NAMES_DIFFERENT_ASSET",
+                "HOST_BINDING_ALL_CLAIMED_FILES_BYTE_MATCH",
+                "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY"
+              ]
+            }
+          },
+          "required": [
+            "binding_path",
+            "binding_file_sha256",
+            "schema",
+            "declared_target",
+            "target_matches_host",
+            "declared_source_repository",
+            "declared_source_revision",
+            "grade",
+            "producing_source_promoted",
+            "verification"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "source_owner": {
+      "additionalProperties": false,
+      "properties": {
+        "legacy_source_hint": {
+          "description": "Legacy asset_map.json hint; discovery metadata only, not producer proof.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "producing_source": {
+          "description": "Verified producing GitHub repo, or UNKNOWN. Legacy hints are never promoted here.",
+          "type": "string"
+        },
+        "producing_source_evidence": {
+          "type": "string"
+        },
+        "provider_owner": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider_owner",
+        "producing_source",
+        "producing_source_evidence"
+      ],
+      "type": "object"
+    },
+    "typed_hub_id_revision": {
+      "pattern": "^((model|dataset|space|kernel|bucket):SZLHOLDINGS/.+@[0-9a-f]{40}|UNKNOWN)$",
+      "type": "string"
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private",
+        "internal",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "required": [
+    "asset_id",
+    "asset_kind",
+    "name",
+    "visibility",
+    "source_owner",
+    "immutable_github_sha",
+    "typed_hub_id_revision",
+    "license_evidence",
+    "artifacts_and_sha256",
+    "build_test_results",
+    "runtime_state",
+    "retirement_dependency_map",
+    "evidence_factory_vnext",
+    "observed_at"
+  ],
+  "title": "SZL P2 v2 authoritative estate asset catalog row",
+  "type": "object"
+}

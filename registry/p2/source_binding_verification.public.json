@@ -1,0 +1,690 @@
+{
+ "grade_counts_public": {
+  "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY": 8,
+  "NOT_A_HOST_BINDING_TARGET_NAMES_DIFFERENT_ASSET": 1
+ },
+ "producing_source_promoted": 0,
+ "promotion_rule": "producing_source is promoted only when the binding target equals the hosting asset, every claimed file byte-matches at the catalogued Hub revision, and the binding covers the asset rather than card files only. Card bindings record authority.weights=false.",
+ "public_binding_rows": 9,
+ "rows": [
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/chaski",
+   "binding_file_sha256": "7a0a0a1420c47978533cf668586536742708bb2493ec159c64271e340237cb9e",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "a7682cd96bf58b51f633011a7219db84ab09606f",
+   "declared_target": "model:SZLHOLDINGS/chaski",
+   "file_checks": [
+    {
+     "claimed_sha256": "9b5359c5956ee933a70e13ab26f021cdb4ba534c41044a05c525b48780156daf",
+     "observed_sha256": "beb693d748ff2c0c808512789c9a1f13e49dfe0c0ac5b5804140d9fd50077ff6",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "094fd8bd2e44cd6701fc40f067c250b7ee5ec231e56d9a9889edb45dc28f9e1b",
+     "observed_sha256": "094fd8bd2e44cd6701fc40f067c250b7ee5ec231e56d9a9889edb45dc28f9e1b",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "532e2dff0e37946bc6ef9bc8f326fcde3cefbdb2",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/chaski-5050",
+   "binding_file_sha256": "133b1d3e155cb98dd2061facd47e1f8bf0f1fdee4e36abf7d6b7ba2cc342e312",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "a7682cd96bf58b51f633011a7219db84ab09606f",
+   "declared_target": "model:SZLHOLDINGS/chaski-5050",
+   "file_checks": [
+    {
+     "claimed_sha256": "178284a0e26a332ed204a4c2780cd082bf16ec22220c3566e6bf4448c8f26493",
+     "observed_sha256": "d3ca91d6f8174c25a96c66f928991cf801dc855fa2b7eecc7d500bb2e13fb0f2",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "4dacdb1896748188d2482f136431a47978337325fb21614bc39d31edd0685308",
+     "observed_sha256": "4dacdb1896748188d2482f136431a47978337325fb21614bc39d31edd0685308",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "e30be3e6fc7fd47d1feafe0998cf0b8286dd3365",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/chaski-r2",
+   "binding_file_sha256": "aa0d11bfc943aee6ea4abc6b0fa3d3c51b685f06b2b3273eea970ff8a930ecb7",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "a7682cd96bf58b51f633011a7219db84ab09606f",
+   "declared_target": "model:SZLHOLDINGS/chaski-r2",
+   "file_checks": [
+    {
+     "claimed_sha256": "3724ed765d6286f90cc996c133be1f3e93ae6eea69b4cbf618531626dcc8a31c",
+     "observed_sha256": "dd8d20bc4eb851333cdc905664c140ec8fb2c5806cf6730776abe42327dceb79",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "8481df61818d15fba189bd3c5c1b6fa70145e4ebb4a767e16d3bd38dc0155c12",
+     "observed_sha256": "8481df61818d15fba189bd3c5c1b6fa70145e4ebb4a767e16d3bd38dc0155c12",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "f78451fb03f74ab58e3a7cad8fb6bad2462645ba",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/chaski-r4",
+   "binding_file_sha256": "3e2252fe654d30db35084f39a491c680573b7edcfc25db124f983addbc6c1bf5",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "a7682cd96bf58b51f633011a7219db84ab09606f",
+   "declared_target": "model:SZLHOLDINGS/chaski-r4",
+   "file_checks": [
+    {
+     "claimed_sha256": "318efe5d9a59a33051843cb1951bb07512e4437d453ae0610512246b2042de81",
+     "observed_sha256": "e84bbb5793d2e4f55c33fee49638496f379a9b76ef38cd921827b94fd7bb020d",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "dcee11fbd179fa69353db7274a222180eaa3f6bdd52254ec0e1831286a1135ce",
+     "observed_sha256": "dcee11fbd179fa69353db7274a222180eaa3f6bdd52254ec0e1831286a1135ce",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "09001ba1e5ac1cf24d5e0351c15844c8565586b6",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2",
+   "binding_file_sha256": "536554f5589814fd5e0a1b3ea97bc34e78cbd5a51c68e83385fa5520d1edd80d",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "2eb236117f5adf686abc50b16e5ca7dcbb6e5b0d",
+   "declared_target": "model:SZLHOLDINGS/KHIPU-R2",
+   "file_checks": [
+    {
+     "claimed_sha256": "15ff55f15e5ce40938fb5b2124620a30576aa7c3f0de9a95da1bed92d6f72415",
+     "observed_sha256": "cf0fea9db059b26e06ffe430ca061baef4bc5c62aa8d1a2874924261b72cc558",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "3834f5d45a759107d68f773ea09844b08706a73fced549afabf5d619e2042b99",
+     "observed_sha256": "3834f5d45a759107d68f773ea09844b08706a73fced549afabf5d619e2042b99",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "NOT_A_HOST_BINDING_TARGET_NAMES_DIFFERENT_ASSET",
+   "hub_revision": "d5a0496fcf450fa43407261376af57c3d86c770e",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": false
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/KHIPU-R2",
+   "binding_file_sha256": "e1649294e5b07dd79ce8bcc324be9a13819ccbc6b9033b5173dd2c07d566c148",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "9a68f749a98b5edfccfab1308c550d3cf9421c00",
+   "declared_target": "model:SZLHOLDINGS/KHIPU-R2",
+   "file_checks": [
+    {
+     "claimed_sha256": "15ff55f15e5ce40938fb5b2124620a30576aa7c3f0de9a95da1bed92d6f72415",
+     "observed_sha256": "4818fb65a96e02a2eeb9cfe50c39e9763aada7ab77d6c632f4e766b357f7f9b8",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "3834f5d45a759107d68f773ea09844b08706a73fced549afabf5d619e2042b99",
+     "observed_sha256": "3834f5d45a759107d68f773ea09844b08706a73fced549afabf5d619e2042b99",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "9c6cca6417ce1bf0fe5b2a791d1ef0f77845dc90",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/SZL-Khipu-1.5B",
+   "binding_file_sha256": "6645cb69c32f85383242ce218502bf9dff5d3513d0a83003f6d75f66fa052bbe",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-forge",
+   "declared_source_revision": "9a68f749a98b5edfccfab1308c550d3cf9421c00",
+   "declared_target": "model:SZLHOLDINGS/SZL-Khipu-1.5B",
+   "file_checks": [
+    {
+     "claimed_sha256": "9c61aa59c5b7d8d1673947da3a6fc48059a48a0a7f6ca6537a10dce8afc9d216",
+     "observed_sha256": "7f78189385bba72c109f6867655830802b43a28f37c68cb1ecb5ce4bf7178d06",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "e00fcd3df75483b509a5064d6fc3ae04754d33b8b18de56fef17fdab1842aac3",
+     "observed_sha256": "e00fcd3df75483b509a5064d6fc3ae04754d33b8b18de56fef17fdab1842aac3",
+     "path": "holo-banner.svg",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "a279ef9bd18ae37420849d68e58f717dc26a5a89",
+   "producing_source_promoted": false,
+   "schema": "szl.hf-card-source-binding/v1",
+   "scope": "CARD_FILES_ONLY",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_space:SZLHOLDINGS/szl-constellation",
+   "binding_file_sha256": "d752d330687aca827b9803a332154407351ed90c82874259a86db14ce8606c5f",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-constellation",
+   "declared_source_revision": "27c82517b2d559c8c9eaaf935f18550b73d7750d",
+   "declared_target": "space:SZLHOLDINGS/szl-constellation",
+   "file_checks": [
+    {
+     "claimed_sha256": "2147299209a3ce7893b7f22160a2e35bdfa8e35b4032533ea9e2e2e49308e835",
+     "observed_sha256": "2147299209a3ce7893b7f22160a2e35bdfa8e35b4032533ea9e2e2e49308e835",
+     "path": ".gitattributes",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "f936d836648a8c17d7f15b218a8adeb70aa093023f2fb0279865ecb9269c82b2",
+     "observed_sha256": "9db4ecee0a83cc02e5221135b50ac48f68263daacb94981b047925091b429ff8",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "fd5943b070a72ac476be8a52b04993a57f73400e90b6d92d060fa9a6238ba134",
+     "observed_sha256": "fd5943b070a72ac476be8a52b04993a57f73400e90b6d92d060fa9a6238ba134",
+     "path": "app.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "887df209e90ff2b6377b42bc8fdf1b12c3a887c58380add61967f8406cd012a6",
+     "observed_sha256": "887df209e90ff2b6377b42bc8fdf1b12c3a887c58380add61967f8406cd012a6",
+     "path": "assets/holo_stats_3d.svg",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "b50d0f5d9452623b545cfd69c5db4582430ce3f43945d9e289aa725bca19efbf",
+     "observed_sha256": "b50d0f5d9452623b545cfd69c5db4582430ce3f43945d9e289aa725bca19efbf",
+     "path": "atlas/atlas.css",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "222e8710126c98c20386b9f2ed4bb7f02b12fbb86672900361e76c10f2e614d8",
+     "observed_sha256": "222e8710126c98c20386b9f2ed4bb7f02b12fbb86672900361e76c10f2e614d8",
+     "path": "atlas/atlas.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "b808234290c383f51a1177cf73ff7522b81b427cbc46b1dd8a7cae290c8e6e59",
+     "observed_sha256": "b808234290c383f51a1177cf73ff7522b81b427cbc46b1dd8a7cae290c8e6e59",
+     "path": "atlas/index.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a747d56dd959510407777f1800792b2b52c0a435980fd6e40caf303d8a674b9e",
+     "observed_sha256": "a747d56dd959510407777f1800792b2b52c0a435980fd6e40caf303d8a674b9e",
+     "path": "atlas/vendor/OrbitControls.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "9796456c8e4caab631d2cca668336bfee6b556918dee7676dc55e5d85461bba6",
+     "observed_sha256": "9796456c8e4caab631d2cca668336bfee6b556918dee7676dc55e5d85461bba6",
+     "path": "atlas/vendor/THIRD_PARTY.md",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+     "observed_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+     "path": "atlas/vendor/THREE-LICENSE.txt",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "fcdea6d43f7af2e57d0c2dee9d9c16b238ae5df75af87d7fa810262773991f21",
+     "observed_sha256": "fcdea6d43f7af2e57d0c2dee9d9c16b238ae5df75af87d7fa810262773991f21",
+     "path": "atlas/vendor/three.core.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+     "observed_sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+     "path": "atlas/vendor/three.module.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "f1078b29124a6f695d3696909257add7bc37558bb82e1f072552caab9b23216e",
+     "observed_sha256": "f1078b29124a6f695d3696909257add7bc37558bb82e1f072552caab9b23216e",
+     "path": "atlas_public.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "943a818d04c675db81faae990b5e05a08c62826b4d1fbecc1c1e9caffbe6b484",
+     "observed_sha256": "943a818d04c675db81faae990b5e05a08c62826b4d1fbecc1c1e9caffbe6b484",
+     "path": "atlas_runtime.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "1d3164510d8b2d197a0265e01fa4a844292155e80acde9253dec275812b7f2d0",
+     "observed_sha256": "1d3164510d8b2d197a0265e01fa4a844292155e80acde9253dec275812b7f2d0",
+     "path": "c2/index.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a38306b6a1bd91b68ff4163a838ff68dadec984f163e655f723f0b342be6f506",
+     "observed_sha256": "a38306b6a1bd91b68ff4163a838ff68dadec984f163e655f723f0b342be6f506",
+     "path": "crosscheck.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "680d62e9d89e634700676d239735d0ed5a9a84493c280210c91fc82cb3e7f9e8",
+     "observed_sha256": "680d62e9d89e634700676d239735d0ed5a9a84493c280210c91fc82cb3e7f9e8",
+     "path": "estates.json",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "37a600321ef7ac56ee8366ee22468cd91d79308e3a6522f2ca8deeffa27b827b",
+     "observed_sha256": "37a600321ef7ac56ee8366ee22468cd91d79308e3a6522f2ca8deeffa27b827b",
+     "path": "holo/banner.svg",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "2e7647cb7961aab5378958312aa74b81b05506cf252757eb3665ed098bc70e61",
+     "observed_sha256": "2e7647cb7961aab5378958312aa74b81b05506cf252757eb3665ed098bc70e61",
+     "path": "holo/chain.svg",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "96c553d1730faff8c1c7d0b49c7d0206eb905ba8fd1f92076227159ff3012d33",
+     "observed_sha256": "96c553d1730faff8c1c7d0b49c7d0206eb905ba8fd1f92076227159ff3012d33",
+     "path": "holo/demo.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "73c9316cad39dbe946f6ffdf40b715d8853b501ae54715dfe99784853e6c0b0a",
+     "observed_sha256": "73c9316cad39dbe946f6ffdf40b715d8853b501ae54715dfe99784853e6c0b0a",
+     "path": "holo/holo-manifest-v1-1.json",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "2e5b4291161d2c9f9f9540436726389a76435ccbae61a7cdf3dc0f02bff57423",
+     "observed_sha256": "2e5b4291161d2c9f9f9540436726389a76435ccbae61a7cdf3dc0f02bff57423",
+     "path": "holo/holo-manifest-v1-1.json.sig",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a00e432875456b3a09f1c2d0b29cffc309b005a0e6682a8abaa55e5a12488e0b",
+     "observed_sha256": "a00e432875456b3a09f1c2d0b29cffc309b005a0e6682a8abaa55e5a12488e0b",
+     "path": "holo/index.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "68d3bd92af49d93b6696d8f3a45629b4ef68b5955ff9b8fc17bb5180eac7ccab",
+     "observed_sha256": "68d3bd92af49d93b6696d8f3a45629b4ef68b5955ff9b8fc17bb5180eac7ccab",
+     "path": "holo/metrics.svg",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "10af37b93f4579a8118904460181a9c3d95ce8c4a252ada373199404fa29b851",
+     "observed_sha256": "10af37b93f4579a8118904460181a9c3d95ce8c4a252ada373199404fa29b851",
+     "path": "holo/receipt-chain-3d-v1-1.svg",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "9efa8884bc6acf11264152d61e73e9992cdf6b05adafdd331f046d75a2354860",
+     "observed_sha256": "9efa8884bc6acf11264152d61e73e9992cdf6b05adafdd331f046d75a2354860",
+     "path": "holo/szl-shader-fabric.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "c2a21f01504f709330945c9d4810991c7de5974c29126b33e6f42aeeeb3c52fd",
+     "observed_sha256": "c2a21f01504f709330945c9d4810991c7de5974c29126b33e6f42aeeeb3c52fd",
+     "path": "presentation.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "dbc9d8b291288760efacb4817a1aac50bc1eeba6f1a2094391dda466f7c77b46",
+     "observed_sha256": "dbc9d8b291288760efacb4817a1aac50bc1eeba6f1a2094391dda466f7c77b46",
+     "path": "presentation/PROJECTION.json",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "33db22e8e7394d0dcffb37c18deb59bdaebdbbc8d80b6a0315eeb1593a57f4c3",
+     "observed_sha256": "33db22e8e7394d0dcffb37c18deb59bdaebdbbc8d80b6a0315eeb1593a57f4c3",
+     "path": "presentation/native.css",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a79a62af28a4c7d95984f3c8586f55f851f672dfe86354946f4064fee135bb79",
+     "observed_sha256": "a79a62af28a4c7d95984f3c8586f55f851f672dfe86354946f4064fee135bb79",
+     "path": "presentation/native.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "6e2b7d72a3af3d9602b79de41df0194ede6496a9661f057108ec224c0efc92e6",
+     "observed_sha256": "6e2b7d72a3af3d9602b79de41df0194ede6496a9661f057108ec224c0efc92e6",
+     "path": "presentation/szl-icon-32.svg",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "94925165c9c80831cc67d6ea405ea468ab2aff57ef8474863b7431ca8391a57a",
+     "observed_sha256": "94925165c9c80831cc67d6ea405ea468ab2aff57ef8474863b7431ca8391a57a",
+     "path": "presentation/szl-tokens.css",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "83b50fb859e2e1f5006f6e93b737b7ebc262502fa0f4a8e85b2b2b379a188a69",
+     "observed_sha256": "83b50fb859e2e1f5006f6e93b737b7ebc262502fa0f4a8e85b2b2b379a188a69",
+     "path": "requirements-test.txt",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "2106b1d15528735c74dc9505573b4b3baa0f8458fe52889d28615b72f3d7b50f",
+     "observed_sha256": "2106b1d15528735c74dc9505573b4b3baa0f8458fe52889d28615b72f3d7b50f",
+     "path": "requirements.txt",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "3d0960df0c4103d77fa5bf89299a33d575d0ad638be1e476985cd780fcc30ad5",
+     "observed_sha256": "3d0960df0c4103d77fa5bf89299a33d575d0ad638be1e476985cd780fcc30ad5",
+     "path": "szl-space-hologram.css",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a38b44f66f51b9c4e359f156809871ac37a6556fb4e2f8b9dfb5af0944657e14",
+     "observed_sha256": "a38b44f66f51b9c4e359f156809871ac37a6556fb4e2f8b9dfb5af0944657e14",
+     "path": "szl-space-hologram.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "757eae55f6fd1978f912a8731242b5ff6e7ccfebfbc8a7ed4bf1b1b8d15698b0",
+     "observed_sha256": "757eae55f6fd1978f912a8731242b5ff6e7ccfebfbc8a7ed4bf1b1b8d15698b0",
+     "path": "szl_holo_space_v2.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "f22f8dc9b4f5802028d3fb6642da58e8f10f200d3693492a58b736f5216a9927",
+     "observed_sha256": "f22f8dc9b4f5802028d3fb6642da58e8f10f200d3693492a58b736f5216a9927",
+     "path": "szl_hologram_assets.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "b580553342b2c7ba014e8fbfba14e0b62142d033029f9edc6514376cd0c0a87a",
+     "observed_sha256": "b580553342b2c7ba014e8fbfba14e0b62142d033029f9edc6514376cd0c0a87a",
+     "path": "test_runtime_contract.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "2181b8983f481b249bb17c8ebd048d9e5cbac3e1019dd1b9bb5ef7a061a30d64",
+     "observed_sha256": "2181b8983f481b249bb17c8ebd048d9e5cbac3e1019dd1b9bb5ef7a061a30d64",
+     "path": "tests/test_app.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "8a4aeb3c55b8af90ac0a956bc17ff363bfb4c0a14cca77765ea5248924c58479",
+     "observed_sha256": "8a4aeb3c55b8af90ac0a956bc17ff363bfb4c0a14cca77765ea5248924c58479",
+     "path": "tests/test_assurance_contract.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "beb32e4a4095591b6a69e395cdabd8caffe9e620aae0f265343f62a3d00b22f1",
+     "observed_sha256": "beb32e4a4095591b6a69e395cdabd8caffe9e620aae0f265343f62a3d00b22f1",
+     "path": "tests/test_atlas_card_references.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "00878eb5db20bf67c6d267f13fdaada668ebe99afa1c6383d38c4a2258f23ec8",
+     "observed_sha256": "00878eb5db20bf67c6d267f13fdaada668ebe99afa1c6383d38c4a2258f23ec8",
+     "path": "tests/test_atlas_public.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a1f9b04b31547af8e384fb6ebbc3a43498ccab7da272566402d63f2d1cff0c6d",
+     "observed_sha256": "a1f9b04b31547af8e384fb6ebbc3a43498ccab7da272566402d63f2d1cff0c6d",
+     "path": "tests/test_atlas_route.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "fd4140c7cf9040529540c1c73257c54d87c26ba2ff0dfb46a9b17130fd9a2aff",
+     "observed_sha256": "fd4140c7cf9040529540c1c73257c54d87c26ba2ff0dfb46a9b17130fd9a2aff",
+     "path": "tests/test_atlas_runtime.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "b9fdadf1e6e02e03555ead58ff8f360c842ac84b2b46ccb1f8fafaff463da427",
+     "observed_sha256": "b9fdadf1e6e02e03555ead58ff8f360c842ac84b2b46ccb1f8fafaff463da427",
+     "path": "tests/test_crosscheck_qualification.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "761244062d1b419fbc455dc3d69767940c0e061b20e29bb1aed6865ee565782e",
+     "observed_sha256": "761244062d1b419fbc455dc3d69767940c0e061b20e29bb1aed6865ee565782e",
+     "path": "tests/test_hub_listing.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "d42a1f92b15b7c4540177e5b9e409eeffcb0cd49514d6b78c83b3449460d01d0",
+     "observed_sha256": "d42a1f92b15b7c4540177e5b9e409eeffcb0cd49514d6b78c83b3449460d01d0",
+     "path": "tests/test_presentation.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "3f1eeffa3e861f76ad2a78c512a85f60224244f5ebc3ba9c2c2f51ad1de7a030",
+     "observed_sha256": "3f1eeffa3e861f76ad2a78c512a85f60224244f5ebc3ba9c2c2f51ad1de7a030",
+     "path": "tests/test_presentation_controller.cjs",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "39b661867af305e1613aa58578520ad93e668b6fc378f81490356bb051d002c8",
+     "observed_sha256": "39b661867af305e1613aa58578520ad93e668b6fc378f81490356bb051d002c8",
+     "path": "tests/test_public_estates.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "cfda85a983f0b394e0b1ca2cf0105f2804fa39173fae746cfc98daa39e3ba9bb",
+     "observed_sha256": "cfda85a983f0b394e0b1ca2cf0105f2804fa39173fae746cfc98daa39e3ba9bb",
+     "path": "tests/test_publisher_source_binding.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a96c1c791da780c9a2e826c26860a56b820b13748aedcf505710add7e659050e",
+     "observed_sha256": "a96c1c791da780c9a2e826c26860a56b820b13748aedcf505710add7e659050e",
+     "path": "tests/test_receipt_parse_detail.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "64ef74c05dd431837157a8731f72ede22d08064e81f7bbe209ebbea62729bc1f",
+     "observed_sha256": "64ef74c05dd431837157a8731f72ede22d08064e81f7bbe209ebbea62729bc1f",
+     "path": "tests/test_science_catalog.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "749f579b18bf80304cb4ef7a0c8349ee7b443ea030892377653fa206d3c362c8",
+     "observed_sha256": "749f579b18bf80304cb4ef7a0c8349ee7b443ea030892377653fa206d3c362c8",
+     "path": "tests/test_space_identity.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "4418055e891c8d81090cff9a57fb2dc0e5751e7e3e1ede544ff15fd0076b49f9",
+     "observed_sha256": "4418055e891c8d81090cff9a57fb2dc0e5751e7e3e1ede544ff15fd0076b49f9",
+     "path": "tests/test_upstream_failure_detail.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "60c0712bb1c3f5279bb3df48b01beec915987478fd8bbcba81a5e0197398277a",
+     "observed_sha256": "60c0712bb1c3f5279bb3df48b01beec915987478fd8bbcba81a5e0197398277a",
+     "path": "verticals.json",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "7aeec45d003b37204d0eb06c6aa35bb949941ecd",
+   "producing_source_promoted": false,
+   "schema": "szl.github-to-huggingface-source/v1",
+   "scope": "MANAGED_PUBLICATION_FILES",
+   "target_matches_host": true
+  },
+  {
+   "asset_id": "hf_space:SZLHOLDINGS/szl-constellation-staging",
+   "binding_file_sha256": "3591600d41f39b03f02f26d8fad40fe2ba5e7f3e46dc6f554ecec16a3a9da050",
+   "binding_path": "szl-source-binding.json",
+   "declared_source_repository": "szl-holdings/szl-constellation",
+   "declared_source_revision": "9fdb2b75f9b17118b9f7ca62b334b9e1fe8db1c5",
+   "declared_target": "space:SZLHOLDINGS/szl-constellation-staging",
+   "file_checks": [
+    {
+     "claimed_sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+     "observed_sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+     "path": ".gitattributes",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "9ad6668c2b7227077b7e205630a2d7981388275c3690553a9e75babb077af4d2",
+     "observed_sha256": "bba6fe75ea1ae7fd9ac93118c3b42247db5ce06acca9d60e24c4b7375b2071b0",
+     "path": "README.md",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "dd4881ddf63a70b36e93044b3782345c4d026a2c1ee126be8fed0f862a68b9f8",
+     "observed_sha256": "dd4881ddf63a70b36e93044b3782345c4d026a2c1ee126be8fed0f862a68b9f8",
+     "path": "app.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "4778112fbfaf1c987b76b5a56eee7838c232b58672963ffda8d39b19b9ef66b0",
+     "observed_sha256": "4778112fbfaf1c987b76b5a56eee7838c232b58672963ffda8d39b19b9ef66b0",
+     "path": "c2/index.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "f371a9635fa298c167cf031fbb6cb0d3bf415bee6d4be153fac8b5c6185230e9",
+     "observed_sha256": "f371a9635fa298c167cf031fbb6cb0d3bf415bee6d4be153fac8b5c6185230e9",
+     "path": "crosscheck.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "4ae55c1aa042ac6193a35e87db6868d1e5902defdf64c96b75de5b5fed61a3ac",
+     "observed_sha256": "4ae55c1aa042ac6193a35e87db6868d1e5902defdf64c96b75de5b5fed61a3ac",
+     "path": "estates.json",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "eb79b1255eec9408090e84e7fc0648b12deea85aff83240eb968afec39b13b3a",
+     "observed_sha256": "eb79b1255eec9408090e84e7fc0648b12deea85aff83240eb968afec39b13b3a",
+     "path": "holo/demo.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "c55d2a4a875dc943738e284a772d37977ceb891c1781bf6945fc3e038ab9a394",
+     "observed_sha256": "c55d2a4a875dc943738e284a772d37977ceb891c1781bf6945fc3e038ab9a394",
+     "path": "holo/index.html",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "9efa8884bc6acf11264152d61e73e9992cdf6b05adafdd331f046d75a2354860",
+     "observed_sha256": "9efa8884bc6acf11264152d61e73e9992cdf6b05adafdd331f046d75a2354860",
+     "path": "holo/szl-shader-fabric.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "83b50fb859e2e1f5006f6e93b737b7ebc262502fa0f4a8e85b2b2b379a188a69",
+     "observed_sha256": "83b50fb859e2e1f5006f6e93b737b7ebc262502fa0f4a8e85b2b2b379a188a69",
+     "path": "requirements-test.txt",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "2106b1d15528735c74dc9505573b4b3baa0f8458fe52889d28615b72f3d7b50f",
+     "observed_sha256": "9c5e9aaa39dc0c93d04198ac984237fc2117ef20eb610e1775e417c5d85ffc9e",
+     "path": "requirements.txt",
+     "result": "MISMATCH"
+    },
+    {
+     "claimed_sha256": "3d0960df0c4103d77fa5bf89299a33d575d0ad638be1e476985cd780fcc30ad5",
+     "observed_sha256": "3d0960df0c4103d77fa5bf89299a33d575d0ad638be1e476985cd780fcc30ad5",
+     "path": "szl-space-hologram.css",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a38b44f66f51b9c4e359f156809871ac37a6556fb4e2f8b9dfb5af0944657e14",
+     "observed_sha256": "a38b44f66f51b9c4e359f156809871ac37a6556fb4e2f8b9dfb5af0944657e14",
+     "path": "szl-space-hologram.js",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "f22f8dc9b4f5802028d3fb6642da58e8f10f200d3693492a58b736f5216a9927",
+     "observed_sha256": "f22f8dc9b4f5802028d3fb6642da58e8f10f200d3693492a58b736f5216a9927",
+     "path": "szl_hologram_assets.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "b580553342b2c7ba014e8fbfba14e0b62142d033029f9edc6514376cd0c0a87a",
+     "observed_sha256": "b580553342b2c7ba014e8fbfba14e0b62142d033029f9edc6514376cd0c0a87a",
+     "path": "test_runtime_contract.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "a1d9c8c0ad60754be227d4397009bf9b5480f41c3eeaaeef2ac1d3ac0478e759",
+     "observed_sha256": "a1d9c8c0ad60754be227d4397009bf9b5480f41c3eeaaeef2ac1d3ac0478e759",
+     "path": "tests/test_app.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "761244062d1b419fbc455dc3d69767940c0e061b20e29bb1aed6865ee565782e",
+     "observed_sha256": "761244062d1b419fbc455dc3d69767940c0e061b20e29bb1aed6865ee565782e",
+     "path": "tests/test_hub_listing.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "749f579b18bf80304cb4ef7a0c8349ee7b443ea030892377653fa206d3c362c8",
+     "observed_sha256": "749f579b18bf80304cb4ef7a0c8349ee7b443ea030892377653fa206d3c362c8",
+     "path": "tests/test_space_identity.py",
+     "result": "MATCH"
+    },
+    {
+     "claimed_sha256": "60c0712bb1c3f5279bb3df48b01beec915987478fd8bbcba81a5e0197398277a",
+     "observed_sha256": "60c0712bb1c3f5279bb3df48b01beec915987478fd8bbcba81a5e0197398277a",
+     "path": "verticals.json",
+     "result": "MATCH"
+    }
+   ],
+   "grade": "HOST_BINDING_PARTIAL_BYTE_MATCH_DECLARED_SOURCE_PIN_ONLY",
+   "hub_revision": "2d116a007efd075e512736d6a187528a6e11108f",
+   "producing_source_promoted": false,
+   "schema": "szl.github-to-huggingface-source/v1",
+   "scope": "MANAGED_PUBLICATION_FILES",
+   "target_matches_host": true
+  }
+ ],
+ "withheld_nonpublic_binding_rows": 1
+}

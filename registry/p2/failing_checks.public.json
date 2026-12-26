@@ -1,0 +1,205 @@
+{
+  "catalog_failing_default_branch_heads": 14,
+  "public_failing_repos": [
+    {
+      "default_branch_sha": "f56fb383dde35e6dd4a0cb461e81364894368089",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Control-Plane Effect Gate",
+          "name": "Static control-plane effect boundary",
+          "workflow_run_id": 51830027644,
+          "url": "https://github.com/szl-holdings/.github/actions/runs/51830027644"
+        },
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Control-Plane Effect Gate",
+          "name": "Static control-plane effect boundary",
+          "workflow_run_id": 51830470776,
+          "url": "https://github.com/szl-holdings/.github/actions/runs/51830470776"
+        }
+      ],
+      "repo": "szl-holdings/.github"
+    },
+    {
+      "default_branch_sha": "5842ce84fc08907dd28a1857e40c405a3842f138",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "HF Ecosystem manifest drift",
+          "name": "drift",
+          "workflow_run_id": 51985903770,
+          "url": "https://github.com/szl-holdings/a11oy/actions/runs/51985903770"
+        },
+        {
+          "conclusion": "FAILURE",
+          "workflow": "vendor-sync-check",
+          "name": "vendor-sync",
+          "workflow_run_id": 51985903549,
+          "url": "https://github.com/szl-holdings/a11oy/actions/runs/51985903549"
+        },
+        {
+          "conclusion": "FAILURE",
+          "workflow": "HF Ecosystem manifest drift",
+          "name": "Prepare exact-source inventory review branch (never auto-merge)",
+          "workflow_run_id": 51985903770,
+          "url": "https://github.com/szl-holdings/a11oy/actions/runs/51985903770"
+        }
+      ],
+      "repo": "szl-holdings/a11oy"
+    },
+    {
+      "default_branch_sha": "be400834a40632c7e43d09f872415a66ab4db69b",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Sync Living Anatomy to creator profile",
+          "name": "sync",
+          "workflow_run_id": 51594262367,
+          "url": "https://github.com/szl-holdings/anatomy/actions/runs/51594262367"
+        },
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Holographic v7 live witness",
+          "name": "Exact-source creator-profile readback",
+          "workflow_run_id": 51594262310,
+          "url": "https://github.com/szl-holdings/anatomy/actions/runs/51594262310"
+        }
+      ],
+      "repo": "szl-holdings/anatomy"
+    },
+    {
+      "default_branch_sha": "6dd1562b2ea00f53525234bb914a6a59aa52f61d",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "hf-space",
+          "name": "Deploy the Dockerfile COPY set / Deploy derived COPY set, bind source, and attest live state",
+          "workflow_run_id": 51455844155,
+          "url": "https://github.com/szl-holdings/ayllu/actions/runs/51455844155"
+        },
+        {
+          "conclusion": "FAILURE",
+          "workflow": "hf-space",
+          "name": "Read back the Hub and mint the deploy receipt",
+          "workflow_run_id": 51455844155,
+          "url": "https://github.com/szl-holdings/ayllu/actions/runs/51455844155"
+        }
+      ],
+      "repo": "szl-holdings/ayllu"
+    },
+    {
+      "default_branch_sha": "e4d0ff16fd7060cc9bf936efd0824eb0a5be30e9",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Source parity",
+          "name": "verify-source",
+          "workflow_run_id": 50423488198,
+          "url": "https://github.com/szl-holdings/szl-chief-engineer/actions/runs/50423488198"
+        }
+      ],
+      "repo": "szl-holdings/szl-chief-engineer"
+    },
+    {
+      "default_branch_sha": "2335b4dbd8150448b0a362f23be37e7df7ddc99e",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Sync canonical SZL Atlas to Hugging Face Space",
+          "name": "Deploy, source-bind, and attest exact Atlas / Deploy derived COPY set, bind source, and attest live state",
+          "workflow_run_id": 51609763009,
+          "url": "https://github.com/szl-holdings/szl-command-lab/actions/runs/51609763009"
+        }
+      ],
+      "repo": "szl-holdings/szl-command-lab"
+    },
+    {
+      "default_branch_sha": "faf2ea1a60fe3eab297bff4598a16494749bb2b3",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Source parity",
+          "name": "verify-source",
+          "workflow_run_id": 50423478910,
+          "url": "https://github.com/szl-holdings/szl-dream-architect/actions/runs/50423478910"
+        }
+      ],
+      "repo": "szl-holdings/szl-dream-architect"
+    },
+    {
+      "default_branch_sha": "a3051ba51a9487bc0e9ebf84e06c8d3e92e866a6",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "k3d Smoke",
+          "name": "k3d Smoke \u2014 public structural cluster",
+          "workflow_run_id": 51867765121,
+          "url": "https://github.com/szl-holdings/szl-fleet-overlay/actions/runs/51867765121"
+        }
+      ],
+      "repo": "szl-holdings/szl-fleet-overlay"
+    },
+    {
+      "default_branch_sha": "6c48224a8e8a4ddd05b8e1e46b4948a61634ee66",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "hf-space-deploy",
+          "name": "authorize-exact-governed-merge",
+          "workflow_run_id": 32084396250,
+          "url": "https://github.com/szl-holdings/szl-kernels-live/actions/runs/32084396250"
+        }
+      ],
+      "repo": "szl-holdings/szl-kernels-live"
+    },
+    {
+      "default_branch_sha": "029403510ae69048df3b35571ace836b7d2c6ada",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "ci",
+          "name": "kernel",
+          "workflow_run_id": 33230798732,
+          "url": "https://github.com/szl-holdings/szl-organ-integrity/actions/runs/33230798732"
+        },
+        {
+          "conclusion": "FAILURE",
+          "workflow": "pages",
+          "name": "deploy",
+          "workflow_run_id": 33230798725,
+          "url": "https://github.com/szl-holdings/szl-organ-integrity/actions/runs/33230798725"
+        }
+      ],
+      "repo": "szl-holdings/szl-organ-integrity"
+    },
+    {
+      "default_branch_sha": "d9843b8b40788e80b30cc41fc040e6ddfa31fa1a",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Source parity",
+          "name": "verify-source",
+          "workflow_run_id": 51966290204,
+          "url": "https://github.com/szl-holdings/szl-receipts-chain/actions/runs/51966290204"
+        }
+      ],
+      "repo": "szl-holdings/szl-receipts-chain"
+    },
+    {
+      "default_branch_sha": "4d846e7ad91124cf5dde197930f7426010ae1f62",
+      "failing_checks": [
+        {
+          "conclusion": "FAILURE",
+          "workflow": "Deploy SZL Router flagship Space",
+          "name": "Publish, restore, and prove exact router Space",
+          "workflow_run_id": 51673708692,
+          "url": "https://github.com/szl-holdings/szl-router/actions/runs/51673708692"
+        }
+      ],
+      "repo": "szl-holdings/szl-router"
+    }
+  ],
+  "private_failing_repos_withheld": 2,
+  "note": "Root causes are in the staged DES report. This public file lists public repository check names and run URLs only."
+}
