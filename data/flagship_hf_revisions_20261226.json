@@ -1,0 +1,66 @@
+{
+ "schema": "szl.flagship-hf-revisions/v1",
+ "observed_at": "2026-12-26",
+ "observation_window_utc": "2026-12-26T12:48:00Z/2026-12-26T12:51:00Z",
+ "source": "Owner authenticated HF census, read-only. Revision is the immutable Hub revision observed then.",
+ "semantics": "A recorded Hub revision is an observation, not artifact byte verification, rights clearance, training or evaluation proof, serving qualification, or release admission. Filename class is a filename-level hint only. Provider download counters are not users, customers, or revenue. Legacy source hints are discovery metadata, not producer proof. GitHub repositories with the same basename are homonyms, and archived homonyms are preserved.",
+ "models": [
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/SZL-Khipu-1.5B-GGUF",
+   "hub_revision": "16d9e0653d8bc015969f3d14aea2c4807e4e57d3",
+   "hub_visibility_observed": "public",
+   "filename_class": "GGUF",
+   "provider_downloads_observed": 15889,
+   "legacy_source_hint": "szl-khipu",
+   "legacy_source_hint_method": "override",
+   "source_pin_state": "card_method_deferred",
+   "evidence_state": "REVISION_OBSERVED",
+   "qualification": {
+    "byte_verified": "UNKNOWN",
+    "rights_verified": "UNKNOWN",
+    "training_qualified": "UNKNOWN",
+    "eval_qualified": "UNKNOWN",
+    "serving_qualified": "UNKNOWN"
+   },
+   "admission": "HOLD"
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/SZL-Khipu-1.5B-abstain",
+   "hub_revision": "4c2a9d841dcb98da9d951cb1885af850da1c5a64",
+   "hub_visibility_observed": "public",
+   "filename_class": "GGUF",
+   "provider_downloads_observed": 1946,
+   "legacy_source_hint": "szl-khipu",
+   "legacy_source_hint_method": "override",
+   "source_pin_state": "card_method_deferred",
+   "evidence_state": "REVISION_OBSERVED",
+   "qualification": {
+    "byte_verified": "UNKNOWN",
+    "rights_verified": "UNKNOWN",
+    "training_qualified": "UNKNOWN",
+    "eval_qualified": "UNKNOWN",
+    "serving_qualified": "UNKNOWN"
+   },
+   "admission": "HOLD"
+  },
+  {
+   "asset_id": "hf_model:SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
+   "hub_revision": "ef4846e52ee8b9a9e4d2014a1339fb14781e54c8",
+   "hub_visibility_observed": "public",
+   "filename_class": "WEIGHT_CANDIDATE",
+   "provider_downloads_observed": 1627,
+   "legacy_source_hint": "szl-forge",
+   "legacy_source_hint_method": "override",
+   "source_pin_state": "unmapped_method_deferred",
+   "evidence_state": "REVISION_OBSERVED",
+   "qualification": {
+    "byte_verified": "UNKNOWN",
+    "rights_verified": "UNKNOWN",
+    "training_qualified": "UNKNOWN",
+    "eval_qualified": "UNKNOWN",
+    "serving_qualified": "UNKNOWN"
+   },
+   "admission": "HOLD"
+  }
+ ]
+}

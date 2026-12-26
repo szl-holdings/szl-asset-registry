@@ -73,13 +73,6 @@
    "urls": []
   },
   {
-   "id": "SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private",
-   "quotes": [],
-   "reason": "no unique canonical szl-holdings source URL; fail-closed",
-   "type": "datasets",
-   "urls": []
-  },
-  {
    "id": "SZLHOLDINGS/absrl-reward-pool-v2",
    "quotes": [],
    "reason": "no unique canonical szl-holdings source URL; fail-closed",
@@ -122,21 +115,7 @@
    "urls": []
   },
   {
-   "id": "SZLHOLDINGS/nan-navigator-sft-v1-private",
-   "quotes": [],
-   "reason": "no unique canonical szl-holdings source URL; fail-closed",
-   "type": "datasets",
-   "urls": []
-  },
-  {
    "id": "SZLHOLDINGS/proving-ground-54h-mesh",
-   "quotes": [],
-   "reason": "no unique canonical szl-holdings source URL; fail-closed",
-   "type": "datasets",
-   "urls": []
-  },
-  {
-   "id": "SZLHOLDINGS/rikchaq-embed-pairs-v1-private",
    "quotes": [],
    "reason": "no unique canonical szl-holdings source URL; fail-closed",
    "type": "datasets",
@@ -230,27 +209,6 @@
    "id": "SZLHOLDINGS/szl-agentic-reflex-v1",
    "quotes": [],
    "reason": "no card evidence at all (empty or unfetchable README); fail-closed",
-   "type": "datasets",
-   "urls": []
-  },
-  {
-   "id": "SZLHOLDINGS/szl-chaski-heldout-private",
-   "quotes": [],
-   "reason": "no unique canonical szl-holdings source URL; fail-closed",
-   "type": "datasets",
-   "urls": []
-  },
-  {
-   "id": "SZLHOLDINGS/szl-chaski-heldout-results-private",
-   "quotes": [],
-   "reason": "no unique canonical szl-holdings source URL; fail-closed",
-   "type": "datasets",
-   "urls": []
-  },
-  {
-   "id": "SZLHOLDINGS/szl-heldout-rotation-private",
-   "quotes": [],
-   "reason": "no unique canonical szl-holdings source URL; fail-closed",
    "type": "datasets",
    "urls": []
   },

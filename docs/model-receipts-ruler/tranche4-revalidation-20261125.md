@@ -32,7 +32,7 @@ raw scan: tranche4_scan_live.json; baseline: lap1_rd_baseline.json.
    - SZL-Khipu-1.5B: eval_receipt.signed.json + training_receipt.signed.json
    - szl-receiptagent-qwen35-0.8b-v2: receipts/{eval,training,publication}_
      receipt.signed.json (+ salvaged-merge/merge_receipt.json)
-   - szl-receiptagent-qwen25-1.5b-experimental-20261104: same pattern
+   - [redacted-private]: same pattern
    Honest classification: SIGNATURE_EVIDENCE_PRESENT, KEY_PROVENANCE_
    UNADJUDICATED_THIS_LAP. These predate the estate's signature-era doctrine
    (eval receipt dated 2026-11-05 inside one). THIS lane continues producing

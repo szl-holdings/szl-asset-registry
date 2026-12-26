@@ -20,17 +20,6 @@
       "decision": "intake-row; unmapped until adjudicated (fail-closed)"
     },
     {
-      "id": "SZLHOLDINGS/kimi-estate-ops",
-      "type": "models",
-      "private": false,
-      "card_root": true,
-      "card_evidence": "README; Kimi-lineage ops/governance seat model 16B Q4_K_M published 2026-11-24 from the device ollama rail; no-deploy-claims doctrine",
-      "name_match": null,
-      "proposed_source": null,
-      "proposal_reason": "Card cites ollama publish rail only; no canonical szl-holdings repo URL; no trainer/publish kit repo exists in the org",
-      "decision": "intake-row; coding-back gap: needs a pure-Python publish/ops kit repo before mapping"
-    },
-    {
       "id": "SZLHOLDINGS/salad-best-khipu-r4",
       "type": "models",
       "private": true,
@@ -137,7 +126,7 @@
       "card_evidence": "README + adapter + chat_template + tokenizer + training_args present",
       "name_match": null,
       "proposed_source": "szl-khipu-scholar",
-      "proposal_reason": "szl-holdings/szl-khipu-scholar exists and is mapped to HF SZLHOLDINGS/szl-khipu-scholar; lineages likely shared (khipu-scholar) but this is NOT asserted as canonical without owner adjudication (fail-closed)",
+      "proposal_reason": "szl-holdings/szl-khipu-scholar exists and is mapped to a private HF asset [redacted-private]; lineages likely shared (khipu-scholar) but this is NOT asserted as canonical without owner adjudication (fail-closed)",
       "decision": "intake-row; unmapped until adjudicated"
     },
     {

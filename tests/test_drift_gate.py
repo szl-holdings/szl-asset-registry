@@ -561,10 +561,10 @@ class DriftGateTests(unittest.TestCase):
             self.skipTest("real seed not present yet")
         exit_code, verdict = self.run_gate_real()
         self.assertEqual(exit_code, 0)
-        self.assertEqual(verdict["asset_total"], 397)
-        self.assertEqual(verdict["pins_total"], 42)
-        self.assertEqual(verdict["pins_valid"], 42)
-        self.assertEqual(verdict["backlog_total"], 355)
+        self.assertEqual(verdict["asset_total"], 367)
+        self.assertEqual(verdict["pins_total"], 41)
+        self.assertEqual(verdict["pins_valid"], 41)
+        self.assertEqual(verdict["backlog_total"], 326)
         self.assertEqual(verdict["defects"], [])
 
     def test_real_map_all_six_twin_keys_pinnable(self):

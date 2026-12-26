@@ -1,10 +1,10 @@
 | repository | visibility | archived | mapped | unmapped | status |
 | --- | --- | --- | --- | --- | --- |
-| .github | public | false | 12 | 0 | full |
+| .github | public | false | 11 | 0 | full |
 | ChaskaLLM | public | false | 0 | 0 | none |
 | YARQA-ATTN | public | false | 1 | 0 | full |
 | a-11-oy.github.io | public | true | 0 | 0 | none |
-| a11oy | public | false | 17 | 0 | full |
+| a11oy | public | false | 14 | 0 | full |
 | a11oy-factory | public | false | 1 | 0 | full |
 | a11oy-ghsa-hch6-g4gg-wvv2 | private | false | 0 | 0 | none |
 | a11oy-net | public | false | 0 | 0 | none |
@@ -28,7 +28,7 @@
 | developers | public | true | 0 | 0 | none |
 | docs-site | public | true | 0 | 0 | none |
 | energy-attest-holo | public | true | 0 | 0 | none |
-| estate-cards | public | false | 120 | 0 | full |
+| estate-cards | public | false | 109 | 0 | full |
 | evidence-doctrine | public | false | 0 | 0 | none |
 | evidence-studio | public | false | 0 | 0 | none |
 | evidence-typed-formula-governance | public | true | 0 | 0 | none |
@@ -114,7 +114,7 @@
 | szl-gov | public | false | 2 | 0 | full |
 | szl-governed-norm | public | true | 1 | 0 | full |
 | szl-govsign | public | false | 1 | 0 | full |
-| szl-gpu-bridge | public | false | 27 | 0 | full |
+| szl-gpu-bridge | public | false | 25 | 0 | full |
 | szl-guardrail-receipt | public | false | 0 | 0 | none |
 | szl-hf-frontier | public | false | 0 | 0 | none |
 | szl-holdings.github.io | public | false | 0 | 0 | none |
@@ -132,7 +132,7 @@
 | szl-mesh | public | false | 2 | 0 | full |
 | szl-microscopy-pilot | public | false | 0 | 0 | none |
 | szl-muhu-frontier | public | false | 2 | 0 | full |
-| szl-nemo | public | false | 6 | 0 | full |
+| szl-nemo | public | false | 4 | 0 | full |
 | szl-openshell-receipts | public | false | 0 | 0 | none |
 | szl-ops-runbook | public | false | 0 | 0 | none |
 | szl-org-health | public | false | 0 | 0 | none |
@@ -149,7 +149,7 @@
 | szl-quant-bench | public | false | 0 | 0 | none |
 | szl-quant-witness | public | false | 0 | 0 | none |
 | szl-real-estate | public | false | 0 | 0 | none |
-| szl-receipt | public | false | 11 | 0 | full |
+| szl-receipt | public | false | 7 | 0 | full |
 | szl-receipt-attn | public | false | 1 | 0 | full |
 | szl-repo-template | public | false | 0 | 0 | none |
 | szl-retrieval-bench | public | false | 0 | 0 | none |
@@ -175,7 +175,7 @@
 | szl-wave1-report | public | false | 0 | 0 | none |
 | szlholdings.com | public | false | 1 | 0 | full |
 | the-grid | public | false | 1 | 0 | full |
-| uds-bundles | public | false | 1 | 0 | full |
+| uds-bundles | public | false | 0 | 0 | none |
 | vertical-services | public | false | 1 | 0 | full |
 | vgl-cold-replay | public | false | 0 | 0 | none |
 | vsp-otel | public | false | 0 | 0 | none |

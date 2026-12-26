@@ -304,102 +304,6 @@
    "notes": "VGL cohort; all 15 search hits are curriculum/inventory context"
   },
   {
-   "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
-   "finding": "NO_AUTHORITATIVE_UPSTREAM_EVIDENCE",
-   "evidence_class": "adjacent_research_only",
-   "sources": [
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "data/source_pins.json",
-     "sha": "fd1a12eb0c0ddcbff30f45bb562c321501f96ae9",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/data/source_pins.json",
-     "evidence_class": "registry_backlog_unbound",
-     "excerpt": "backlog entry datasets/SZLHOLDINGS/vgl-sweep-ga-20261116 reason=override_method_deferred (verified by direct read of source_pins.json at registry head this pass; pins section: no pin for this id)"
-    },
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "overrides.json",
-     "sha": "a5fdd3d783da6f0a31492ea901fc4561bf2d9c99",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/overrides.json",
-     "evidence_class": "card_issuer_mapping_excluded",
-     "excerpt": "\"SZLHOLDINGS/vgl-sweep-ga-20261116\": \"estate-cards\" (source_repo = card issuer; registry unmapped-reasons contract: card-issuer links are NOT source-identity evidence)"
-    },
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "data/asset_map_unmapped_reasons_20261120.json",
-     "sha": "82d7eea7d0e0223784595fb19ecbba53560baf4e",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/data/asset_map_unmapped_reasons_20261120.json",
-     "evidence_class": "registry_sweep_nomatch",
-     "excerpt": "NO_MATCH reason recorded for SZLHOLDINGS/vgl-sweep-ga-20261116; identity_verified false (2026-11-20 provenance sweep result)"
-    },
-    {
-     "repo": "szl-holdings/a11oy",
-     "path": "mesh/curriculum_registry.json",
-     "sha": "99bbc9a80edf7c55829ee6770b766570963cd9d9",
-     "at_head": "3573895a9171700b15828c72cb390af66dc43474",
-     "url": "https://github.com/szl-holdings/a11oy/blob/3573895a9171700b15828c72cb390af66dc43474/mesh/curriculum_registry.json",
-     "evidence_class": "curriculum_registry_note",
-     "excerpt": "\"repo\": \"SZLHOLDINGS/vgl-sweep-ga-20261116\", (curriculum-registry mention, not a license grant)"
-    }
-   ],
-   "rights_holder": "unknown_by_measurement",
-   "license_or_spdx": "none for the dataset (census NO_LICENSE; HF stub card: License evidence: UNKNOWN - no license tag set at census; owner-gated (HF README stub measured at lap-2 census read))",
-   "coverage": "no express license statement covering the HF dataset artifacts found anywhere in the org code index",
-   "binding_status": "UNBOUND (registry override source=estate-cards; 2026-11-20 sweep NO_MATCH: 0 candidate source repos; identity_verified false)",
-   "notes": "VGL cohort; all 15 search hits are curriculum/inventory context"
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
-   "finding": "NO_AUTHORITATIVE_UPSTREAM_EVIDENCE",
-   "evidence_class": "adjacent_research_only",
-   "sources": [
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "data/source_pins.json",
-     "sha": "fd1a12eb0c0ddcbff30f45bb562c321501f96ae9",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/data/source_pins.json",
-     "evidence_class": "registry_backlog_unbound",
-     "excerpt": "backlog entry datasets/SZLHOLDINGS/vgl-sweep-cd-20261116 reason=override_method_deferred (verified by direct read of source_pins.json at registry head this pass; pins section: no pin for this id)"
-    },
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "overrides.json",
-     "sha": "a5fdd3d783da6f0a31492ea901fc4561bf2d9c99",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/overrides.json",
-     "evidence_class": "card_issuer_mapping_excluded",
-     "excerpt": "\"SZLHOLDINGS/vgl-sweep-cd-20261116\": \"estate-cards\" (source_repo = card issuer; registry unmapped-reasons contract: card-issuer links are NOT source-identity evidence)"
-    },
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "data/asset_map_unmapped_reasons_20261120.json",
-     "sha": "82d7eea7d0e0223784595fb19ecbba53560baf4e",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/data/asset_map_unmapped_reasons_20261120.json",
-     "evidence_class": "registry_sweep_nomatch",
-     "excerpt": "NO_MATCH reason recorded for SZLHOLDINGS/vgl-sweep-cd-20261116; identity_verified false (2026-11-20 provenance sweep result)"
-    },
-    {
-     "repo": "szl-holdings/a11oy",
-     "path": "mesh/curriculum_registry.json",
-     "sha": "99bbc9a80edf7c55829ee6770b766570963cd9d9",
-     "at_head": "3573895a9171700b15828c72cb390af66dc43474",
-     "url": "https://github.com/szl-holdings/a11oy/blob/3573895a9171700b15828c72cb390af66dc43474/mesh/curriculum_registry.json",
-     "evidence_class": "curriculum_registry_note",
-     "excerpt": "\"repo\": \"SZLHOLDINGS/vgl-sweep-cd-20261116\", (curriculum-registry mention, not a license grant)"
-    }
-   ],
-   "rights_holder": "unknown_by_measurement",
-   "license_or_spdx": "none for the dataset (census NO_LICENSE; HF stub card: License evidence: UNKNOWN - no license tag set at census; owner-gated (HF README stub measured at lap-2 census read))",
-   "coverage": "no express license statement covering the HF dataset artifacts found anywhere in the org code index",
-   "binding_status": "UNBOUND (registry override source=estate-cards; 2026-11-20 sweep NO_MATCH: 0 candidate source repos; identity_verified false)",
-   "notes": "VGL cohort; all 15 search hits are curriculum/inventory context"
-  },
-  {
    "id": "SZLHOLDINGS/distill-runs",
    "finding": "NO_AUTHORITATIVE_UPSTREAM_EVIDENCE",
    "evidence_class": "adjacent_research_only",
@@ -1273,63 +1177,6 @@
    "notes": "the szl-eval-harness repo resolves only with authenticated access (404 unauthenticated; evidence fetched via the devices authed gh CLI at its main head); ledger row is a usage reference, not a license grant"
   },
   {
-   "id": "SZLHOLDINGS/unified-corpus-v1",
-   "finding": "NO_AUTHORITATIVE_UPSTREAM_EVIDENCE",
-   "evidence_class": "adjacent_research_only",
-   "sources": [
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "data/source_pins.json",
-     "sha": "fd1a12eb0c0ddcbff30f45bb562c321501f96ae9",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/data/source_pins.json",
-     "evidence_class": "registry_backlog_unbound",
-     "excerpt": "backlog entry datasets/SZLHOLDINGS/unified-corpus-v1 reason=override_method_deferred (verified by direct read of source_pins.json at registry head this pass; pins section: no pin for this id)"
-    },
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "overrides.json",
-     "sha": "a5fdd3d783da6f0a31492ea901fc4561bf2d9c99",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/overrides.json",
-     "evidence_class": "card_issuer_mapping_excluded",
-     "excerpt": "\"SZLHOLDINGS/unified-corpus-v1\": \"estate-cards\" (source_repo = card issuer; registry unmapped-reasons contract: card-issuer links are NOT source-identity evidence)"
-    },
-    {
-     "repo": "szl-holdings/szl-asset-registry",
-     "path": "data/asset_map_unmapped_reasons_20261120.json",
-     "sha": "82d7eea7d0e0223784595fb19ecbba53560baf4e",
-     "at_head": "f7efb7c995cd1efe2f8461759c20d514259b17fd",
-     "url": "https://github.com/szl-holdings/szl-asset-registry/blob/f7efb7c995cd1efe2f8461759c20d514259b17fd/data/asset_map_unmapped_reasons_20261120.json",
-     "evidence_class": "registry_sweep_nomatch",
-     "excerpt": "NO_MATCH reason recorded for SZLHOLDINGS/unified-corpus-v1; identity_verified false (2026-11-20 provenance sweep result)"
-    },
-    {
-     "repo": "szl-holdings/szl-forge",
-     "path": "chaski/frontier-op1/receipts/4b-op1.train_receipt.json",
-     "sha": "0e31baeb9c87b6f3b7004c05929ecd676a8bd4ab",
-     "at_head": "9a65eb54e9314f5de23078f8484588a9eb066f5a",
-     "url": "https://github.com/szl-holdings/szl-forge/blob/9a65eb54e9314f5de23078f8484588a9eb066f5a/chaski/frontier-op1/receipts/4b-op1.train_receipt.json",
-     "evidence_class": "training_lineage_receipt_reference",
-     "excerpt": "\"SZLHOLDINGS/unified-corpus-v1\": 3 (training-receipt provenance-count reference, not a license grant)"
-    },
-    {
-     "repo": "szl-holdings/szl-gpu-bridge",
-     "path": "tests/test_salad_admission_budget_floor.py",
-     "sha": "d7dd0660f755c64f77ec281a32e4129835381cdc",
-     "at_head": "2e9b818c3cbee7bb7236e3dab4cad607dd174543",
-     "url": "https://github.com/szl-holdings/szl-gpu-bridge/blob/2e9b818c3cbee7bb7236e3dab4cad607dd174543/tests/test_salad_admission_budget_floor.py",
-     "evidence_class": "test_usage_reference",
-     "excerpt": "GROUP = \"szl-train-unified-corpus-v1\" (admission-group test references the corpus train group)"
-    }
-   ],
-   "rights_holder": "unknown_by_measurement",
-   "license_or_spdx": "none for the dataset (census NO_LICENSE; HF stub card: License evidence: UNKNOWN - no license tag set at census; owner-gated (HF README stub measured at lap-2 census read))",
-   "coverage": "no express license statement covering the HF dataset artifacts found anywhere in the org code index",
-   "binding_status": "UNBOUND (registry override source=estate-cards; 2026-11-20 sweep NO_MATCH: 0 candidate source repos; identity_verified false)",
-   "notes": "training-lineage + test mentions; usage references, not license grants"
-  },
-  {
    "id": "SZLHOLDINGS/khipu-scholar-eval-v1",
    "finding": "NO_AUTHORITATIVE_UPSTREAM_EVIDENCE",
    "evidence_class": "adjacent_research_only",
@@ -1925,5 +1772,6 @@
   "frontier-55-runs is the strongest binding hypothesis in the remaining-39 cohort (source_pins name-identity pin + dedicated repo + system-of-record README declaration), but its LICENSE is an unfilled Apache-2.0 template and name-match is not a binding (amendment 3 analog); it remains fail-closed",
   "this record asserts NO license for any dataset; it inventories adjacent evidence only; the signature-mint owner gate stands before any license remediation; PR#37 remains DRAFT and unmerged; no pilot-5 artifact, census, packet, or ordering was modified",
   "amendment push (commit after e573fa82, same single file): corrected the frontier-55-runs pin excerpt to the exact registry-stored readme_sha256 (63 hex chars as stored) and filled its notes; added verified backlog reasons (override_method_deferred) as first sources for the 27 override-pattern candidates, all verified by a direct read of source_pins.json at registry head f7efb7c995cd1efe2f8461759c20d514259b17fd during this pass; no findings, verdicts, ordering, or other fields changed"
- ]
+ ],
+ "public_projection_note": "2026-12-26 public projection: rows naming HF assets that are private on the Dec 26 authenticated census were removed; counts below describe the redacted public file. Historical receipts in git history are unchanged. Rows retained: 36."
 }

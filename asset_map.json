@@ -1,19 +1,19 @@
 {
  "generated": "2026-11-27",
  "stats": {
-  "name": 61,
-  "card": 146,
-  "override": 149,
-  "unmapped": 41
+  "name": 60,
+  "card": 138,
+  "override": 134,
+  "unmapped": 35
  },
  "coverage": {
-  "total": 397,
-  "mapped": 356,
-  "unmapped": 41
+  "total": 367,
+  "mapped": 332,
+  "unmapped": 35
  },
  "unmapped_family_counts": {
-  "other": 36,
   "corpus-benchmark": 3,
+  "other": 30,
   "run-artifact-store": 2
  },
  "assets": [
@@ -36,7 +36,7 @@
   {
    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
    "type": "models",
-   "private": true,
+   "private": false,
    "source_repo": "szl-forge",
    "method": "override",
    "family": "run-artifact-store"
@@ -146,30 +146,6 @@
    "family": "other"
   },
   {
-   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
-   "type": "models",
-   "private": false,
-   "source_repo": "szl-receipt",
-   "method": "override",
-   "family": "candidate-eval-20261104"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
-   "type": "models",
-   "private": false,
-   "source_repo": "szl-receipt",
-   "method": "override",
-   "family": "candidate-eval-20261104"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
-   "type": "models",
-   "private": false,
-   "source_repo": "szl-receipt",
-   "method": "override",
-   "family": "candidate-eval-20261104"
-  },
-  {
    "id": "SZLHOLDINGS/a11oy-code-r1-candidate",
    "type": "models",
    "private": false,
@@ -190,22 +166,6 @@
    "type": "models",
    "private": true,
    "source_repo": "szl-invariants",
-   "method": "override",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/salad-ring-v1",
-   "type": "models",
-   "private": true,
-   "source_repo": "a11oy",
-   "method": "override",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/salad-ring-v1b",
-   "type": "models",
-   "private": true,
-   "source_repo": "a11oy",
    "method": "override",
    "family": "other"
   },
@@ -954,25 +914,9 @@
    "family": "corpus-benchmark"
   },
   {
-   "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
-   "type": "models",
-   "private": true,
-   "source_repo": "szl-nemo",
-   "method": "override",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
    "type": "models",
    "private": true,
-   "source_repo": "szl-nemo",
-   "method": "override",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
-   "type": "models",
-   "private": false,
    "source_repo": "szl-nemo",
    "method": "override",
    "family": "other"
@@ -1035,14 +979,6 @@
   },
   {
    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2",
-   "type": "models",
-   "private": true,
-   "source_repo": "szl-receipt",
-   "method": "card",
-   "family": "run-artifact-store"
-  },
-  {
-   "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2-merged",
    "type": "models",
    "private": true,
    "source_repo": "szl-receipt",
@@ -1178,14 +1114,6 @@
    "family": "corpus-benchmark"
   },
   {
-   "id": "SZLHOLDINGS/rag-corpus-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": ".github",
-   "method": "card",
-   "family": "corpus-benchmark"
-  },
-  {
    "id": "SZLHOLDINGS/lean-proofs-v1",
    "type": "datasets",
    "private": false,
@@ -1234,14 +1162,6 @@
    "family": "other"
   },
   {
-   "id": "SZLHOLDINGS/uds-bundles-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "uds-bundles",
-   "method": "name",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/readiness-runs",
    "type": "datasets",
    "private": false,
@@ -1272,14 +1192,6 @@
    "source_repo": "killinchu",
    "method": "card",
    "family": "corpus-benchmark"
-  },
-  {
-   "id": "SZLHOLDINGS/legacy-archive",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "card",
-   "family": "other"
   },
   {
    "id": "SZLHOLDINGS/szl-evidence",
@@ -1458,14 +1370,6 @@
    "family": "candidate-eval-20261104"
   },
   {
-   "id": "SZLHOLDINGS/a11oy-state",
-   "type": "datasets",
-   "private": true,
-   "source_repo": "a11oy",
-   "method": "override",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/szl-seismic-review-state",
    "type": "datasets",
    "private": false,
@@ -1586,14 +1490,6 @@
    "family": "corpus-benchmark"
   },
   {
-   "id": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "card",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/free-energy-reasoning-sft-v1",
    "type": "datasets",
    "private": false,
@@ -1619,30 +1515,6 @@
   },
   {
    "id": "SZLHOLDINGS/governed-distill-sft-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "szl-gpu-bridge",
-   "method": "card",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "card",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "szl-gpu-bridge",
-   "method": "card",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v2",
    "type": "datasets",
    "private": false,
    "source_repo": "szl-gpu-bridge",
@@ -1930,14 +1802,6 @@
    "family": "other"
   },
   {
-   "id": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "card",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/clinical-abstention-sft-api-v2",
    "type": "datasets",
    "private": false,
@@ -2034,23 +1898,7 @@
    "family": "other"
   },
   {
-   "id": "SZLHOLDINGS/unified-corpus-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
-   "family": "corpus-benchmark"
-  },
-  {
    "id": "SZLHOLDINGS/vgl-repro-ga-20261116",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
    "type": "datasets",
    "private": false,
    "source_repo": "estate-cards",
@@ -2066,28 +1914,12 @@
    "family": "other"
   },
   {
-   "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/lean-math-sft-v2",
    "type": "datasets",
    "private": false,
    "source_repo": "estate-cards",
    "method": "override",
    "family": "corpus-benchmark"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
-   "family": "other"
   },
   {
    "id": "SZLHOLDINGS/vgl-triang-20261116",
@@ -2106,14 +1938,6 @@
    "family": "corpus-benchmark"
   },
   {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/ring-curriculum-v1",
    "type": "datasets",
    "private": false,
@@ -2127,14 +1951,6 @@
    "private": false,
    "source_repo": "wink-observatory",
    "method": "name",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/ring-curriculum-v2",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
    "family": "other"
   },
   {
@@ -2338,14 +2154,6 @@
    "family": "run-artifact-store"
   },
   {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
-   "type": "datasets",
-   "private": false,
-   "source_repo": "estate-cards",
-   "method": "override",
-   "family": "other"
-  },
-  {
    "id": "SZLHOLDINGS/materials-frontier-sft-v1",
    "type": "datasets",
    "private": false,
@@ -2499,54 +2307,6 @@
   },
   {
    "id": "SZLHOLDINGS/szl-private-fleet-curricula",
-   "type": "datasets",
-   "private": true,
-   "source_repo": null,
-   "method": "unmapped",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-chaski-heldout-private",
-   "type": "datasets",
-   "private": true,
-   "source_repo": null,
-   "method": "unmapped",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-chaski-heldout-results-private",
-   "type": "datasets",
-   "private": true,
-   "source_repo": null,
-   "method": "unmapped",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-heldout-rotation-private",
-   "type": "datasets",
-   "private": true,
-   "source_repo": null,
-   "method": "unmapped",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private",
-   "type": "datasets",
-   "private": true,
-   "source_repo": null,
-   "method": "unmapped",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/rikchaq-embed-pairs-v1-private",
-   "type": "datasets",
-   "private": true,
-   "source_repo": null,
-   "method": "unmapped",
-   "family": "other"
-  },
-  {
-   "id": "SZLHOLDINGS/nan-navigator-sft-v1-private",
    "type": "datasets",
    "private": true,
    "source_repo": null,

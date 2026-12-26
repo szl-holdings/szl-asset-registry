@@ -146,10 +146,10 @@ class CoverageCheckTest(unittest.TestCase):
         }
         self.assertEqual(asset_map["coverage"], expected_coverage)
         unresolved = json.loads((REAL_ROOT / FILES["unresolved"]).read_text(encoding="utf-8"))
-        self.assertEqual(len(unresolved["unresolved"]), 41)
+        self.assertEqual(len(unresolved["unresolved"]), 35)
         rc, payload = self.captured_main(REAL_ROOT)
         self.assertEqual(rc, 0)
-        self.assertEqual(payload["reconciliation"]["unresolved_inside_unmapped"], 41)
+        self.assertEqual(payload["reconciliation"]["unresolved_inside_unmapped"], 35)
         self.assertEqual(payload["reconciliation"]["unmapped_without_reason"], 0)
 
     def test_cov002_coverage_count_mismatch(self):

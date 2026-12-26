@@ -4,7 +4,7 @@
  "ordering_rule": "downloads_all_time desc, likes desc, id asc (final tiebreaker id asc; disclosed)",
  "workstream": "license_metadata_remediation (DT10 rank 1)",
  "fail_closed_note": "no inferred licenses; unmeasured rows abort; apply requires owner gate",
- "candidate_count": 44,
+ "candidate_count": 41,
  "pilot_top": [
   {
    "id": "SZLHOLDINGS/khipu-scholar-runs",
@@ -176,28 +176,6 @@
   {
    "id": "SZLHOLDINGS/vgl-repro-ga-20261116",
    "downloads_all_time": 320,
-   "likes": 0,
-   "evidence_required": [
-    "authoritative upstream license evidence (named source repo/file + verbatim license text)",
-    "source_sha_recheck at apply time",
-    "license_evidence_receipt",
-    "owner_gate_receipt before any apply"
-   ]
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
-   "downloads_all_time": 320,
-   "likes": 0,
-   "evidence_required": [
-    "authoritative upstream license evidence (named source repo/file + verbatim license text)",
-    "source_sha_recheck at apply time",
-    "license_evidence_receipt",
-    "owner_gate_receipt before any apply"
-   ]
-  },
-  {
-   "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
-   "downloads_all_time": 318,
    "likes": 0,
    "evidence_required": [
     "authoritative upstream license evidence (named source repo/file + verbatim license text)",
@@ -405,17 +383,6 @@
    ]
   },
   {
-   "id": "SZLHOLDINGS/unified-corpus-v1",
-   "downloads_all_time": 152,
-   "likes": 0,
-   "evidence_required": [
-    "authoritative upstream license evidence (named source repo/file + verbatim license text)",
-    "source_sha_recheck at apply time",
-    "license_evidence_receipt",
-    "owner_gate_receipt before any apply"
-   ]
-  },
-  {
    "id": "SZLHOLDINGS/khipu-scholar-eval-v1",
    "downloads_all_time": 149,
    "likes": 0,
@@ -548,15 +515,10 @@
    ]
   }
  ],
- "exclusion_count": 132,
+ "exclusion_count": 119,
  "exclusions_all": [
   {
    "id": "SZLHOLDINGS/a11oy-code-sft-v1",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/a11oy-state",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
   },
@@ -632,11 +594,6 @@
   },
   {
    "id": "SZLHOLDINGS/clinical-abstention-corpus-v1",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
   },
@@ -727,16 +684,6 @@
   },
   {
    "id": "SZLHOLDINGS/governed-agent-bench",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v1",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/governed-distill-4b-sft-v2",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
   },
@@ -841,11 +788,6 @@
    "rule": "not in rank-1 cohort"
   },
   {
-   "id": "SZLHOLDINGS/legacy-archive",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
    "id": "SZLHOLDINGS/lutar-axioms-sft-v1",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
@@ -931,17 +873,7 @@
    "rule": "not in rank-1 cohort"
   },
   {
-   "id": "SZLHOLDINGS/rag-corpus-v1",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
    "id": "SZLHOLDINGS/readiness-runs",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
   },
@@ -966,11 +898,6 @@
    "rule": "not in rank-1 cohort"
   },
   {
-   "id": "SZLHOLDINGS/ring-curriculum-v2",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
    "id": "SZLHOLDINGS/sorry-discharge-challenges-v1",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
@@ -987,21 +914,6 @@
   },
   {
    "id": "SZLHOLDINGS/szl-artifacts",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
   },
@@ -1042,11 +954,6 @@
   },
   {
    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v2",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
-   "id": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
   },
@@ -1151,11 +1058,6 @@
    "rule": "not in rank-1 cohort"
   },
   {
-   "id": "SZLHOLDINGS/uds-bundles-v1",
-   "reason": "LICENSE_PRESENT",
-   "rule": "not in rank-1 cohort"
-  },
-  {
    "id": "SZLHOLDINGS/uds-governance-receipts",
    "reason": "LICENSE_PRESENT",
    "rule": "not in rank-1 cohort"
@@ -1215,5 +1117,6 @@
  "expected_receipts_owed_at_apply": [
   "license_evidence_receipt (per candidate)",
   "owner_gate_receipt (one owner sentence naming the cohort and the apply)"
- ]
+ ],
+ "public_projection_note": "2026-12-26 public projection: rows naming HF assets that are private on the Dec 26 authenticated census were removed; counts below describe the redacted public file. Historical receipts in git history are unchanged."
 }

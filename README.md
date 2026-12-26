@@ -8,17 +8,17 @@ This repository is a machine-readable legacy source-hint map for Hugging Face as
 
 ## Status (committed asset_map.json snapshot, reconciled 2026-11-27)
 
-- 397 HF assets censused (134 models, 183 datasets, 80 spaces; includes private; census snapshot data/hf_census_20261127.json)
-- 356 with **legacy repository-link mappings**, not verified producing-source identities (61 by repo-name match, 146 by GitHub link/card, 149 by override). Of these, 120 point to the `estate-cards` card generator and require producer-specific review.
-- 41 UNMAPPED - declared honestly, never guessed; queue with reasons in data/unresolved_assets.json
+- 367 HF assets in the public projection (126 models, 161 datasets, 80 spaces; census snapshot data/hf_census_20261127.json). On 2026-12-26, 30 rows naming HF assets that are private on the Dec 26 authenticated census were removed from this public repository, and the 2026-11-27 census snapshot was reduced the same way. The original 2026-11-27 snapshot counted 397 assets (134 models, 183 datasets, 80 spaces; included private).
+- 332 with **legacy repository-link mappings**, not verified producing-source identities (60 by repo-name match, 138 by GitHub link/card, 134 by override). Of these, 109 point to the `estate-cards` card generator and require producer-specific review.
+- 35 UNMAPPED - declared honestly, never guessed; queue with reasons in data/unresolved_assets.json
 - Historical 2026-11-20 evidence sweep: 73 backlog assets re-audited against their README cards; 63 case-cards carry an explicit canonical generator URL (github.com/szl-holdings/estate-cards weaver v0.1.0) and were mapped via evidence-cited overrides; 10 remain fail-closed (no unique canonical source URL).
 - 2026-11-27 OUROBOROS pass-1 rebuild: fresh org census (397 assets; 280 repos retired since 2026-11-20 are no longer censused), 149 evidence-cited overrides (75 new), 66 census-gap models wired to canonical source repos; reasons ledger refreshed fail-closed; 2 stale receipts retired with their deleted repos.
 
-**Evidence scope:** These are the counts of the committed metadata file `asset_map.json` (SHA-256 `018000f44f5ecaab31068c7bac3195b9abd7658fc62dae7338454465918bbceb`), not a live authenticated Hugging Face census. Legacy repository links are **not** verified producer lineage. The historical November 20 sweep describes a past intake, not the current unmapped denominator.
+**Evidence scope:** These are the counts of the committed metadata file `asset_map.json` (SHA-256 `ec83ae2e0abfee9ed96a041afcdbb07cdac89d03774a4c930bfe1fb2075d732a`), not a live authenticated Hugging Face census. Legacy repository links are **not** verified producer lineage. The historical November 20 sweep describes a past intake, not the current unmapped denominator.
 
 ## Source-binding evidence qualification (2026-11-20)
 
-The current map has 356 legacy repository hints across 397 typed assets. The source-binding audit classifies 55 card-method links to `estate-cards` as `SHOWCASE_LINK_NOT_PRODUCER_PROOF`. Its 65 override-method links to the same repository are included separately in the producer-evidence audit. Neither class verifies a producer. The [current unsigned shadow receipt](receipts/source-binding-shadow-018000f44f5e.json) binds every classification to the exact map bytes. The [previous receipt](receipts/source-binding-shadow-20261120.json) remains available for its own input digest. The November 20 baseline had 648 hints among 666 assets and 428 card-method links to `estate-cards`.
+The current map has 332 legacy repository hints across 367 typed assets. The source-binding audit classifies 51 card-method links to `estate-cards` as `SHOWCASE_LINK_NOT_PRODUCER_PROOF`. Its 58 override-method links to the same repository are included separately in the producer-evidence audit. Neither class verifies a producer. The [current unsigned shadow receipt](receipts/source-binding-shadow-ec83ae2e0abf.json) binds every classification to the exact map bytes. The [previous receipt](receipts/source-binding-shadow-20261120.json) remains available for its own input digest. The November 20 baseline had 648 hints among 666 assets and 428 card-method links to `estate-cards`.
 
 ```bash
 python tools/source_binding_audit.py --input asset_map.json --output source-binding-replay.json
@@ -32,7 +32,7 @@ The output is exclusive-create and should be retained with the source map commit
 2. Card evidence: the asset's own README.md on the Hub is fetched and scanned for github.com/szl-holdings/ links; a link to an existing repo is accepted.
 3. Otherwise the asset is recorded UNMAPPED with a family tag. This prevents unsupported hint generation; it does not certify a found link as the actual producer.
 
-## Historical unmapped gap ledger (129, prior sweep; superseded by the 41-row current unmapped count)
+## Historical unmapped gap ledger (129, prior sweep; superseded by the 35-row current unmapped count)
 
 | Family | Count | Meaning |
 | --- | --- | --- |

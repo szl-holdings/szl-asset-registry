@@ -5,14 +5,6 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private",
-   "reason": "unmapped_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/a11oy-state",
-   "reason": "unmapped_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/a11oy-verifiable-corpus",
    "reason": "card_method_deferred"
   },
@@ -94,10 +86,6 @@
   },
   {
    "key": "datasets/SZLHOLDINGS/clinical-abstention-corpus-v1",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/clinical-abstention-sft-api-v1",
    "reason": "card_method_deferred"
   },
   {
@@ -202,14 +190,6 @@
   },
   {
    "key": "datasets/SZLHOLDINGS/governed-agent-bench",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/governed-distill-4b-sft-v1",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/governed-distill-4b-sft-v2",
    "reason": "card_method_deferred"
   },
   {
@@ -333,10 +313,6 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/legacy-archive",
-   "reason": "card_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/lutar-axioms-sft-v1",
    "reason": "card_method_deferred"
   },
@@ -367,10 +343,6 @@
   {
    "key": "datasets/SZLHOLDINGS/muhu-methodology-sft-v3",
    "reason": "card_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/nan-navigator-sft-v1-private",
-   "reason": "unmapped_method_deferred"
   },
   {
    "key": "datasets/SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
@@ -417,19 +389,11 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/rag-corpus-v1",
-   "reason": "card_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/rag-corpus-v2",
    "reason": "override_method_deferred"
   },
   {
    "key": "datasets/SZLHOLDINGS/readiness-runs",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/reasoning-puzzles-sft-v1",
    "reason": "card_method_deferred"
   },
   {
@@ -445,15 +409,7 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/rikchaq-embed-pairs-v1-private",
-   "reason": "unmapped_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/ring-curriculum-v1",
-   "reason": "override_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/ring-curriculum-v2",
    "reason": "override_method_deferred"
   },
   {
@@ -489,26 +445,6 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/szl-chaski-heldout-private",
-   "reason": "unmapped_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/szl-chaski-heldout-results-private",
-   "reason": "unmapped_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/szl-distill-abstention-v1",
-   "reason": "override_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/szl-distill-abstention-v1-sft",
-   "reason": "override_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/szl-distill-abstention-v2-sft",
-   "reason": "override_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/szl-distill-abstention-v3-calib",
    "reason": "override_method_deferred"
   },
@@ -537,16 +473,8 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/szl-frontier-sft-mix-v3",
-   "reason": "card_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/szl-frontier-sft-mix-v4",
    "reason": "card_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/szl-heldout-rotation-private",
-   "reason": "unmapped_method_deferred"
   },
   {
    "key": "datasets/SZLHOLDINGS/szl-marketing-factbase",
@@ -633,10 +561,6 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "datasets/SZLHOLDINGS/unified-corpus-v1",
-   "reason": "override_method_deferred"
-  },
-  {
    "key": "datasets/SZLHOLDINGS/unified-corpus-v2",
    "reason": "override_method_deferred"
   },
@@ -658,14 +582,6 @@
   },
   {
    "key": "datasets/SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
-   "reason": "override_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/vgl-sweep-cd-20261116",
-   "reason": "override_method_deferred"
-  },
-  {
-   "key": "datasets/SZLHOLDINGS/vgl-sweep-ga-20261116",
    "reason": "override_method_deferred"
   },
   {
@@ -741,10 +657,6 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "models/SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2-merged",
-   "reason": "card_method_deferred"
-  },
-  {
    "key": "models/SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3",
    "reason": "card_method_deferred"
   },
@@ -813,15 +725,7 @@
    "reason": "card_method_deferred"
   },
   {
-   "key": "models/SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
-   "reason": "card_method_deferred"
-  },
-  {
    "key": "models/SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "models/SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
    "reason": "card_method_deferred"
   },
   {
@@ -1085,14 +989,6 @@
    "reason": "unmapped_method_deferred"
   },
   {
-   "key": "models/SZLHOLDINGS/salad-ring-v1",
-   "reason": "unmapped_method_deferred"
-  },
-  {
-   "key": "models/SZLHOLDINGS/salad-ring-v1b",
-   "reason": "unmapped_method_deferred"
-  },
-  {
    "key": "models/SZLHOLDINGS/salad-ring-v2",
    "reason": "card_method_deferred"
   },
@@ -1181,10 +1077,6 @@
    "reason": "no_hub_readme"
   },
   {
-   "key": "models/SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
-   "reason": "card_method_deferred"
-  },
-  {
    "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2",
    "reason": "card_method_deferred"
   },
@@ -1194,14 +1086,6 @@
   },
   {
    "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
-   "reason": "card_method_deferred"
-  },
-  {
-   "key": "models/SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
    "reason": "card_method_deferred"
   },
   {
@@ -1421,7 +1305,7 @@
    "reason": "override_method_deferred"
   }
  ],
- "backlog_total": 355,
+ "backlog_total": 326,
  "generated": "2026-11-27T23:59:00Z",
  "pins": {
   "datasets/SZLHOLDINGS/SZLHOLDINGS": {
@@ -1465,13 +1349,6 @@
    "readme_sha256": "3edc091a09860e6dd0112fd9d886bfa7c68faecb564687d084c5ae1e03b13ca4",
    "revision_sha": "bec98043b85a68aba1b5c1191f933e32b1fff818",
    "source_repo": "szl-science-forum-corpus"
-  },
-  "datasets/SZLHOLDINGS/uds-bundles-v1": {
-   "evidence_quote": "normalized name identity: asset id == szl-holdings/uds-bundles (normalized asset name == normalized repo name), measured at fetch time",
-   "pinned_utc": "2026-11-20T10:51:40Z",
-   "readme_sha256": "890d841dae54717e86cc8ff3864e789bc1655522e1720ee5bdbe2591c2b5f0d9",
-   "revision_sha": "08d5c07cf4953605c8cdb4428cc5113990660c6b",
-   "source_repo": "uds-bundles"
   },
   "datasets/SZLHOLDINGS/wink-observatory-data": {
    "evidence_quote": "normalized name identity: asset id == szl-holdings/wink-observatory (normalized asset name == normalized repo name), measured at fetch time",
