@@ -119,18 +119,30 @@ def main(out_path, quiet=False):
                                  "compare_status": None, "observed_at": hf_obs, "evidence_path": f"github/asset_map_szl-asset-registry.json#assets[{am['type']}:{hid}](method={am.get('method')})"})
 
     for key, rec in (sbinds or {}).items():
-        parsed = parse_source_binding(rec.get("doc") or rec)
-        if not parsed:
+        # A source pin is stronger evidence than a text reference. Never infer
+        # its type or replace a foreign namespace with the inventory owner.
+        kind, sep, hid = key.partition(":")
+        if not sep or kind not in HF_TYPE:
             continue
-        hid = key.split(":", 1)[1] if ":" in key else key
-        name = hid.split("/", 1)[1] if "/" in hid else hid
-        kind = key.split(":", 1)[0] if ":" in key else "model"
-        atype = HF_TYPE.get(kind, "hf_model")
-        aid = f"{atype}:{HFORG}/{name}"
+        aid = f"{HF_TYPE[kind]}:{hid}"
         if aid not in assets:
             continue
+        doc = rec.get("doc") or rec
+        parsed = parse_source_binding(doc)
+        if not parsed or not parsed["schema_recognised"]:
+            continue
+        target = doc.get("target") or {}
+        destination = doc.get("destination") or {}
+        if any(obj[field] != hid for obj, field in (
+                (target, "repo_id"), (destination, "repoId"), (destination, "repo_id"))
+               if field in obj):
+            continue
+        if any(obj[field] != kind for obj, field in (
+                (target, "repo_type"), (destination, "repoType"), (destination, "repo_type"))
+               if field in obj):
+            continue
         up = parsed["upstream_repo"]
-        if up not in heads:
+        if up not in heads or parsed["pin_repository"].casefold() != f"{ORG}/{up}".casefold():
             continue
         head = heads[up]
         pin = parsed["pin_revision"]
