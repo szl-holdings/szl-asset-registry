@@ -51,6 +51,7 @@ Closing each bucket means either mapping it to the producing repo once that repo
 - `tools/build_asset_map.py` — generator (takes org_audit.json + hf_census.json as inputs)
 - `tools/validate.py` — CI validator (schema + count consistency)
 - `tools/audit_producer_provenance.py` — offline fail-closed audit of producer evidence versus legacy link coverage; does not mutate `asset_map.json`
+- `docs/RELEASE_ADMISSION.md` — canonical v2 release manifests, signed evidence, fail-closed admission, privacy projection, and rollback replay; `tools/release_manifest.py` and `tools/verify_release.py` implement the offline interfaces
 
 ## Regenerate
 
