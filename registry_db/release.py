@@ -312,6 +312,17 @@ def _timestamp(value, path, allow_none=False):
     return parsed
 
 
+def _repo_id(value, path, hub=False):
+    """Reject false slugs that the typed declaration and pointer-review layers already refuse."""
+    _string(value, path, _REPO)
+    owner, slug = value.split("/", 1)
+    for part in (owner, slug):
+        if part in {".", ".."} or part.startswith("-") or part.endswith((".", "-")):
+            _error("INVALID_STRING", "repository slug is not a real Hub or GitHub name", path)
+    if hub and (len(slug) > 96 or slug.startswith(".") or "--" in slug or ".." in slug):
+        _error("INVALID_STRING", "repository slug is not a real Hub name", path)
+
+
 def _path_value(value, path):
     _string(value, path, _PATH)
     if value.startswith("/") or "\\" in value or ".." in value.split("/"):
@@ -322,6 +333,8 @@ def _validate_artifact(artifact, path, allow_missing_digest=True):
     _keys(artifact, ("path", "sha256"), path=path)
     _path_value(artifact["path"], path + "/path")
     _digest(artifact["sha256"], path + "/sha256", allow_none=allow_missing_digest)
+    if artifact["sha256"] == "0" * 64:
+        _error("INVALID_DIGEST", "an all-zero digest is a placeholder, not an artifact identity", path + "/sha256")
 
 
 def _validate_hf_ref(ref, path, require_model=False, with_artifacts=True, allow_role=False):
@@ -336,8 +349,10 @@ def _validate_hf_ref(ref, path, require_model=False, with_artifacts=True, allow_
         _error("WRONG_REPO_TYPE", "unsupported Hugging Face repo type", path + "/repo_type")
     if require_model and ref["repo_type"] != "model":
         _error("WRONG_REPO_TYPE", "model lineage requires a model repo", path + "/repo_type")
-    _string(ref["repo_id"], path + "/repo_id", _REPO)
+    _repo_id(ref["repo_id"], path + "/repo_id", hub=True)
     _revision(ref["revision"], path + "/revision", allow_none=True)
+    if ref["revision"] == "0" * 40:
+        _error("INVALID_REVISION", "an all-zero revision is a placeholder, not a commit identity", path + "/revision")
     if with_artifacts:
         if not isinstance(ref["artifacts"], list):
             _error("INVALID_SCHEMA", "artifacts must be a list", path + "/artifacts")
@@ -355,8 +370,10 @@ def _validate_source(source, path="source"):
         "github_repo", "source_commit", "build_workflow",
         "build_workflow_run_id", "artifact_sha256",
     ), path=path)
-    _string(source["github_repo"], path + "/github_repo", _REPO)
+    _repo_id(source["github_repo"], path + "/github_repo")
     _revision(source["source_commit"], path + "/source_commit", allow_none=True)
+    if source["source_commit"] == "0" * 40:
+        _error("INVALID_REVISION", "an all-zero revision is a placeholder, not a commit identity", path + "/source_commit")
     if source["build_workflow"] is not None:
         _string(source["build_workflow"], path + "/build_workflow", _WORKFLOW)
     if source["build_workflow_run_id"] is not None:
