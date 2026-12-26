@@ -121,10 +121,40 @@ class ReleaseSchemaTests(unittest.TestCase):
 
     def test_duplicate_artifact_path_is_rejected_even_with_new_digest(self):
         manifest = fixtures.base_manifest()
-        manifest["hf_repos"][0]["artifacts"].append({"path": "model.safetensors", "sha256": "0" * 64})
+        manifest["hf_repos"][0]["artifacts"].append({"path": "model.safetensors", "sha256": "d" * 64})
         with self.assertRaises(release.ReleaseError) as caught:
             release.prepare_manifest(manifest)
         self.assertEqual(caught.exception.code, "DUPLICATE_RECORD")
+
+    def test_zero_artifact_digest_and_zero_revision_are_rejected(self):
+        manifest = fixtures.base_manifest()
+        manifest["hf_repos"][0]["artifacts"].append({"path": "placeholder.bin", "sha256": "0" * 64})
+        with self.assertRaises(release.ReleaseError) as caught:
+            release.prepare_manifest(manifest)
+        self.assertEqual(caught.exception.code, "INVALID_DIGEST")
+        manifest = fixtures.base_manifest()
+        manifest["hf_repos"][0]["revision"] = "0" * 40
+        with self.assertRaises(release.ReleaseError) as caught:
+            release.prepare_manifest(manifest)
+        self.assertEqual(caught.exception.code, "INVALID_REVISION")
+        manifest = fixtures.base_manifest()
+        manifest["source"]["source_commit"] = "0" * 40
+        with self.assertRaises(release.ReleaseError) as caught:
+            release.prepare_manifest(manifest)
+        self.assertEqual(caught.exception.code, "INVALID_REVISION")
+
+    def test_false_typed_slugs_are_rejected(self):
+        for slug in ("SZLHOLDINGS/..", "SZLHOLDINGS/.", "SZLHOLDINGS/.hidden", "SZLHOLDINGS/a--b", "../demo"):
+            manifest = fixtures.base_manifest()
+            manifest["hf_repos"][0]["repo_id"] = slug
+            with self.subTest(slug=slug), self.assertRaises(release.ReleaseError) as caught:
+                release.prepare_manifest(manifest)
+            self.assertEqual(caught.exception.code, "INVALID_STRING")
+        manifest = fixtures.base_manifest()
+        manifest["source"]["github_repo"] = "szl-holdings/.."
+        with self.assertRaises(release.ReleaseError) as caught:
+            release.prepare_manifest(manifest)
+        self.assertEqual(caught.exception.code, "INVALID_STRING")
 
     def test_release_workflow_binds_and_replaces_signing_assets(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "release-sign.yml").read_text()
