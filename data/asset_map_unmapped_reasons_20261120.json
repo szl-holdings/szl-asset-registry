@@ -575,12 +575,240 @@
    "evidence": "2026-11-27 OUROBOROS pass-1 registry rebuild: census card scan found no unique canonical szl-holdings source URL; fail-closed",
    "identity_verified": false,
    "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/Willay-Qwen25-0.5B-ou30": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/ChaskiR4-Qwen35-0.8B-ou30": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/Chaski5050-Qwen35-0.8B-ou30": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/ChaskiR2-Qwen35-0.8B-ou30": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-ou30-seed-ra-v3-r1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-ou30-seed-ra-v2-r1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/Chaski-Qwen35-0.8B-ou30": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-ou30-seed-ra-v2m-r1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-ou30-seed-qw35b-r1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/w27z-egress-probe-m1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/w27z-heavy-boot-canary-m1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/willay-r1-GGUF": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/khipu-r3-GGUF": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-salad-r1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/salad-flagship55-v2": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke2": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-qlora-smoke-7b-v1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc2": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/salad-patternagent-qwen35-0.8b-m1": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/wave-logs": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/START-HERE": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3-GGUF": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/commander-bridge": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-train-receipts": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-pref-arena-private": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/abstention-receipt-wall": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-cosmos": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/estate-release-heatmap": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/estate-ops-dashboard": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/leanproof-heatmap": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/trace-receipts": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/szl-cosmos-holo": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/yarqa-argo-receipts": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
+  },
+  "SZLHOLDINGS/receiptagent-v3-gguf-demo": {
+   "candidates": {},
+   "evidence": "2026-12-26 live Hub refresh (authenticated read-only census): no overrides.json entry, no GitHub repo-name match, and no github.com/szl-holdings link to an audited repo in the Hub README card; fail-closed",
+   "identity_verified": false,
+   "reason_code": "NO_MATCH"
   }
  },
  "sweep_counts": {
   "ambiguous": 2,
   "exact": 0,
-  "nomatch": 92,
-  "total": 94
+  "nomatch": 130,
+  "total": 132
  }
 }

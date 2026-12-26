@@ -6,19 +6,19 @@ Machine-readable **legacy source-hint** map for Hugging Face assets in the SZLHO
 
 This repository is a machine-readable legacy source-hint map for Hugging Face assets in the SZLHOLDINGS org. The excerpt does not state whether it is non-clinical, not for clinical use, or synthetic-only, and states no patient-data or PHI policy; those properties are UNKNOWN. Repository-name matches, shared README URLs, and curated overrides are discovery metadata only.
 
-## Status (committed asset_map.json snapshot, reconciled 2026-11-27)
+## Status (committed asset_map.json snapshot, refreshed 2026-12-26 from the live authenticated Hub census)
 
-- 367 HF assets in the public projection (126 models, 161 datasets, 80 spaces; census snapshot data/hf_census_20261127.json). On 2026-12-26, 30 rows naming HF assets that are private on the Dec 26 authenticated census were removed from this public repository, and the 2026-11-27 census snapshot was reduced the same way. The original 2026-11-27 snapshot counted 397 assets (134 models, 183 datasets, 80 spaces; included private).
-- 332 with **legacy repository-link mappings**, not verified producing-source identities (60 by repo-name match, 138 by GitHub link/card, 134 by override). Of these, 109 point to the `estate-cards` card generator and require producer-specific review.
-- 35 UNMAPPED - declared honestly, never guessed; queue with reasons in data/unresolved_assets.json
+- 423 HF assets in the public projection (164 models, 166 datasets, 93 spaces; census snapshot data/hf_census_20261127.json, refreshed to the same public projection). This is the public projection of the live authenticated Hub census of 2026-12-26 (~19:36 UTC): 302 models, 216 datasets, 97 spaces and 14 kernels (629 typed rows). The 14 kernels share their ids with model repos and are already represented by those model rows; the map schema has no kernel type. 192 typed rows whose HF id is private under every observed Hub type are withheld from this public repository under the 2026-12-26 redaction rule (423 + 192 + 14 = 629). 56 public-projection rows were added to the previous 367, and 63 rows previously labeled private are now public on the Hub and are labeled public. On 2026-12-26, 30 rows naming HF assets that were private on the morning Dec 26 authenticated census were removed from this public repository. The original 2026-11-27 snapshot counted 397 assets (134 models, 183 datasets, 80 spaces; included private).
+- 349 with **legacy repository-link mappings**, not verified producing-source identities (68 by repo-name match, 147 by GitHub link/card, 134 by override). Of these, 109 point to the `estate-cards` card generator and require producer-specific review.
+- 74 UNMAPPED - declared honestly, never guessed; reasons in data/asset_map_unmapped_reasons_20261120.json (the unresolved queue in data/unresolved_assets.json still lists the earlier 35)
 - Historical 2026-11-20 evidence sweep: 73 backlog assets re-audited against their README cards; 63 case-cards carry an explicit canonical generator URL (github.com/szl-holdings/estate-cards weaver v0.1.0) and were mapped via evidence-cited overrides; 10 remain fail-closed (no unique canonical source URL).
 - 2026-11-27 OUROBOROS pass-1 rebuild: fresh org census (397 assets; 280 repos retired since 2026-11-20 are no longer censused), 149 evidence-cited overrides (75 new), 66 census-gap models wired to canonical source repos; reasons ledger refreshed fail-closed; 2 stale receipts retired with their deleted repos.
 
-**Evidence scope:** These are the counts of the committed metadata file `asset_map.json` (SHA-256 `ec83ae2e0abfee9ed96a041afcdbb07cdac89d03774a4c930bfe1fb2075d732a`), not a live authenticated Hugging Face census. Legacy repository links are **not** verified producer lineage. The historical November 20 sweep describes a past intake, not the current unmapped denominator.
+**Evidence scope:** These are the counts of the committed metadata file `asset_map.json` (SHA-256 `7f13622313b4127a5fbf9b501f896258e6c85d9e81ca9f72f91654bd8a0afee5`), not a live authenticated Hugging Face census. Legacy repository links are **not** verified producer lineage. The historical November 20 sweep describes a past intake, not the current unmapped denominator.
 
 ## Source-binding evidence qualification (2026-11-20)
 
-The current map has 332 legacy repository hints across 367 typed assets. The source-binding audit classifies 51 card-method links to `estate-cards` as `SHOWCASE_LINK_NOT_PRODUCER_PROOF`. Its 58 override-method links to the same repository are included separately in the producer-evidence audit. Neither class verifies a producer. The [current unsigned shadow receipt](receipts/source-binding-shadow-ec83ae2e0abf.json) binds every classification to the exact map bytes. The [previous receipt](receipts/source-binding-shadow-20261120.json) remains available for its own input digest. The November 20 baseline had 648 hints among 666 assets and 428 card-method links to `estate-cards`.
+The current map has 349 legacy repository hints across 423 typed assets. The source-binding audit classifies 51 card-method links to `estate-cards` as `SHOWCASE_LINK_NOT_PRODUCER_PROOF`. Its 58 override-method links to the same repository are included separately in the producer-evidence audit. Neither class verifies a producer. The [current unsigned shadow receipt](receipts/source-binding-shadow-7f13622313b4.json) binds every classification to the exact map bytes. The [previous receipt](receipts/source-binding-shadow-20261120.json) remains available for its own input digest. The November 20 baseline had 648 hints among 666 assets and 428 card-method links to `estate-cards`.
 
 ```bash
 python tools/source_binding_audit.py --input asset_map.json --output source-binding-replay.json
@@ -32,7 +32,7 @@ The output is exclusive-create and should be retained with the source map commit
 2. Card evidence: the asset's own README.md on the Hub is fetched and scanned for github.com/szl-holdings/ links; a link to an existing repo is accepted.
 3. Otherwise the asset is recorded UNMAPPED with a family tag. This prevents unsupported hint generation; it does not certify a found link as the actual producer.
 
-## Historical unmapped gap ledger (129, prior sweep; superseded by the 35-row current unmapped count)
+## Historical unmapped gap ledger (129, prior sweep; superseded by the 74-row current unmapped count)
 
 | Family | Count | Meaning |
 | --- | --- | --- |
