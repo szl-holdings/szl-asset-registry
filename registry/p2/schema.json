@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "szl.p2-estate-catalog-row/v1",
+  "title": "SZL P2 authoritative estate asset catalog row",
+  "description": "One row per estate asset (GitHub repo or typed Hugging Face asset). Reuses stable asset_id form '<asset_type>:<namespace>/<name>' from szl-asset-registry registry_db/DESIGN.md. Unknown values are the string 'UNKNOWN' (null only for proven_replacement). Metadata presence is not evidence of training or operation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "asset_kind",
+    "name",
+    "visibility",
+    "source_owner",
+    "immutable_github_sha",
+    "typed_hub_id_revision",
+    "license_evidence",
+    "artifacts_and_sha256",
+    "build_test_results",
+    "runtime_state",
+    "retirement_dependency_map",
+    "evidence_factory_vnext",
+    "observed_at"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "pattern": "^(github_repo:szl-holdings/|hf_(model|dataset|space|kernel|bucket):SZLHOLDINGS/).+"
+    },
+    "asset_kind": {
+      "enum": [
+        "github_repo",
+        "hf_model",
+        "hf_dataset",
+        "hf_space",
+        "hf_kernel",
+        "hf_bucket"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private",
+        "internal",
+        "UNKNOWN"
+      ]
+    },
+    "source_owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_owner",
+        "producing_source",
+        "producing_source_evidence"
+      ],
+      "properties": {
+        "provider_owner": {
+          "type": "string"
+        },
+        "producing_source": {
+          "type": "string",
+          "description": "Verified producing GitHub repo, or UNKNOWN. Legacy hints are never promoted here."
+        },
+        "producing_source_evidence": {
+          "type": "string"
+        },
+        "legacy_source_hint": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Legacy asset_map.json hint; discovery metadata only, not producer proof."
+        }
+      }
+    },
+    "immutable_github_sha": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|UNKNOWN)$"
+    },
+    "typed_hub_id_revision": {
+      "type": "string",
+      "pattern": "^((model|dataset|space|kernel|bucket):SZLHOLDINGS/.+@[0-9a-f]{40}|UNKNOWN)$"
+    },
+    "license_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spdx",
+        "source",
+        "status"
+      ],
+      "properties": {
+        "spdx": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "DETECTED",
+            "DETECTED_NOASSERTION",
+            "DECLARED_OTHER",
+            "DECLARED_MULTIPLE",
+            "FILE_PRESENT_ID_UNKNOWN",
+            "UNKNOWN"
+          ]
+        },
+        "license_file_present": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "license_file_git_oid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "artifacts_and_sha256": {
+      "oneOf": [
+        {
+          "const": "UNKNOWN"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^([0-9a-f]{64}|UNKNOWN)$"
+              },
+              "size_bytes": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "git_oid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "digest_kind": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artifacts_note": {
+      "type": "string"
+    },
+    "build_test_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "run_id",
+        "conclusion",
+        "checked_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "conclusion": {
+          "type": "string"
+        },
+        "checked_at": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array"
+        }
+      }
+    },
+    "runtime_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "hardware",
+        "endpoint",
+        "checked_at"
+      ],
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "hardware": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "checked_at": {
+          "type": "string"
+        }
+      }
+    },
+    "retirement_dependency_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lifecycle_state",
+        "preserve_published_id",
+        "proven_replacement",
+        "inbound_dependents",
+        "outbound_dependencies",
+        "retirement_gate"
+      ],
+      "properties": {
+        "lifecycle_state": {
+          "enum": [
+            "PRESENT",
+            "ARCHIVED",
+            "COVERAGE_GAP",
+            "UNKNOWN"
+          ]
+        },
+        "preserve_published_id": {
+          "const": true
+        },
+        "proven_replacement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inbound_dependents": {
+          "oneOf": [
+            {
+              "const": "UNKNOWN"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "outbound_dependencies": {
+          "oneOf": [
+            {
+              "const": "UNKNOWN"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "dependency_review_status": {
+          "type": "string"
+        },
+        "retirement_gate": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_factory_vnext": {
+      "type": "object",
+      "required": [
+        "definition_source",
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "properties": {
+        "definition_source": {
+          "type": "string"
+        },
+        "P0": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "P1": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "P2": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "P3": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "P4": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "P5": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        },
+        "P6": {
+          "type": "object",
+          "required": [
+            "scope",
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "provider_flags": {
+      "type": "object"
+    },
+    "observed_at": {
+      "type": "string"
+    }
+  }
+}
