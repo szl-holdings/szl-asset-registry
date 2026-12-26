@@ -1,0 +1,152 @@
+{
+ "github": {
+  "absence_rule": "An id absent from a later observation is NOT_IN_LIVE_OBS / NOT_IN_PUBLIC_OBS, never assumed deleted.",
+  "active_note": "The 401-ID baseline list records 371 non-archived repos (30 archived), while the cited baseline says 249 active. Live catalog: 252 non-archived, 152 archived. The cited 249 does not match this 401-ID list; no separate ID list for '249 active' was found.",
+  "added_note": "The 3 added repos are private restricted security-advisory repositories, which attachment 01 says explain the authoritative count of 404 and are outside general consolidation scope.",
+  "added_since_baseline_count": 3,
+  "added_since_baseline_private_withheld": 3,
+  "added_since_baseline_public": [],
+  "archived_since_baseline_count": 122,
+  "baseline_active_not_archived": 371,
+  "baseline_archived": {
+   "False": 371,
+   "True": 30
+  },
+  "baseline_count": 401,
+  "baseline_id_sets_identical": true,
+  "baseline_ids_absent_from_live": 0,
+  "baseline_sources": [
+   {
+    "file": "04_fa1e0d061995.json",
+    "records": 401,
+    "sha256": "64b345b4f02a68c7720af155a8b3d766f5653b22e48075810571c8602cb164cc"
+   },
+   {
+    "file": "06_e58f7fa07556.csv",
+    "records": 401,
+    "sha256": "2a22bd127803e4513fd6f46a86a9c13781cf36675d9dfb5ef073da0f7fa21f93"
+   }
+  ],
+  "cited_baseline_active": 249,
+  "head_moved_since_baseline": 100,
+  "live_active_not_archived": 252,
+  "live_archived": 152,
+  "live_count": 404,
+  "renamed": 0,
+  "unarchived_since_baseline_count": 0,
+  "visibility_changed_count": 16,
+  "visibility_changed_directions": {
+   "public->private": 16
+  }
+ },
+ "huggingface_public": {
+  "absent_status_counts": {
+   "PRESENT_AS_KERNEL_TYPED_ROW": 14
+  },
+  "baseline_kernel_ids_also_listed_as_public_model_rows": 14,
+  "baseline_public_by_type": {
+   "dataset": 165,
+   "kernel": 14,
+   "model": 161,
+   "space": 85
+  },
+  "baseline_public_model_rows_excluding_kernels": 147,
+  "baseline_public_not_public_in_live_catalog": [
+   {
+    "id": "SZLHOLDINGS/YARQA-ATTN",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/governed-inference-meter",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-block-kv",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-blocked",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-formulas",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-governed-norm",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-govsign",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-invariants",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-kernels",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-lambda-gate",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-maskmod",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ouroboros",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-provctl",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receipt-attn",
+    "status": "PRESENT_AS_KERNEL_TYPED_ROW",
+    "type": "model"
+   }
+  ],
+  "baseline_public_typed_rows": 425,
+  "baseline_source": {
+   "file": "owner_only_live_typed_inventory_20261226.csv (owner-only; csv_* columns)",
+   "sha256": "85de10016049d87e7bd5f274857afc57baaf77f3d547b87df9a0a732ed5470d0"
+  },
+  "interpretation": "All 14 kernel ids are also listed among the 161 baseline public model-type rows, so the baseline has 147 public models excluding kernels. Live public models excluding kernels: 148. No baseline public id is missing from the live catalog: the 14 baseline public model-type rows absent from live hf_model rows are the 14 kernels, present as hf_kernel rows. Two live public assets are not in the baseline CSV at all (1 model, 1 Space).",
+  "live_public_by_type": {
+   "dataset": 165,
+   "kernel": 14,
+   "model": 148,
+   "space": 86
+  },
+  "live_public_not_baseline_public": [
+   {
+    "baseline": "NOT_IN_BASELINE_CSV",
+    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3-GGUF",
+    "type": "model"
+   },
+   {
+    "baseline": "NOT_IN_BASELINE_CSV",
+    "id": "SZLHOLDINGS/receiptagent-v3-gguf-demo",
+    "type": "space"
+   }
+  ],
+  "live_public_typed_rows_disjoint": 413
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "attachments": [
+  {
+   "bytes": 16872,
+   "file": "01_ea749fb24c14.md",
+   "role": "CTO directive: estate consolidation and production qualification (counts only)",
+   "sha256": "b0033111fc3a9ef1bf2cad87faff4ea7e525f82fa810cc1e9237281167bf667e"
+  },
+  {
+   "bytes": 7504,
+   "file": "02_2b9e2a55a9c6.md",
+   "role": "Developer execution payload: consolidation decision (no archive/delete authorization)",
+   "sha256": "891494441be07c9cc8b5807674020d1908502ed1be53a5a0c067b7b49c14a505"
+  },
+  {
+   "bytes": 61062,
+   "file": "03_a8c67f2611cb.json",
+   "role": "49 model-pointer consolidation review queue (owner-only)",
+   "sha256": "3e6e0dd76ee5717ca583f5e7802fe4b0f0db4874795d5eb260ca47795261269b"
+  },
+  {
+   "bytes": 346942,
+   "file": "04_fa1e0d061995.json",
+   "role": "401 GitHub repo pointer consolidation review (owner-only); GitHub baseline ID list",
+   "sha256": "64b345b4f02a68c7720af155a8b3d766f5653b22e48075810571c8602cb164cc"
+  },
+  {
+   "bytes": 11108,
+   "file": "05_6e162417d6e2.md",
+   "role": "Python estate backend/frontend remediation workorder",
+   "sha256": "12b0cb63b1e8cf542cdfa22afcdcadbb0153ee2cd265eb3d2540df5ee3cca019"
+  },
+  {
+   "bytes": 91460,
+   "file": "06_e58f7fa07556.csv",
+   "role": "401 GitHub repo census CSV (owner-only)",
+   "sha256": "2a22bd127803e4513fd6f46a86a9c13781cf36675d9dfb5ef073da0f7fa21f93"
+  },
+  {
+   "bytes": 15906,
+   "file": "07_51f28eeb374e.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "b931675f5be195e6b989babb9dbf20b36ff7f36eb9d4aeba6d16fcca62f6a09f"
+  },
+  {
+   "bytes": 13366,
+   "file": "08_3af1df9a691e.json",
+   "role": "33 proposed production workorders",
+   "sha256": "3d2a10f248ef6d4249c5b24749a28784c3a8dc2c3464af5da88447d14c4f8003"
+  },
+  {
+   "bytes": 69382,
+   "file": "09_a3a0a0f0dec0.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "78f5bde3b9faa692768c7589645b4e98d6a5ba9d7bb877be9604656cb6a62243"
+  },
+  {
+   "bytes": 384,
+   "file": "10_0bd43c9cc7fc.zip.txt",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "eac6338fcbca84d45ade2ae9f90608d0dcbdc0ed6eacf746b7ba3a9961fbf571"
+  },
+  {
+   "bytes": 7815,
+   "file": "11_beb5641df796.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "99f4b056b2b7a04b86bb639066f9b7b5697876fd7f72340181619534509f4ee0"
+  },
+  {
+   "bytes": 36381,
+   "file": "12_226400cee8a3.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "9e7cffeaffd441c606e014510cf735f22983c9b7ab1dea1e9bf3e408708a3d0a"
+  },
+  {
+   "bytes": 810,
+   "file": "13_4f2a7b300218.csv",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "c7fbc3d65bd6730e5ace2d48c200e89f19a6369a3581fdcdc3437cf38e1ec6dd"
+  },
+  {
+   "bytes": 39072,
+   "file": "14_fea20b659e0d.csv",
+   "role": "283-repo inventory CSV (+3 restricted rows without numeric id)",
+   "sha256": "500fdee127affba64a4f59991583d4afb0cdd8c3c24b1b6db1d587f13fd83f7c"
+  },
+  {
+   "bytes": 328,
+   "file": "15_ba48a75230a9.zip.txt",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "beef2c40c8c45d25558cff995fbbcda3d112cf2beb928fe4ae168e6ec178f713"
+  },
+  {
+   "bytes": 19946,
+   "file": "16_78b73035c747.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "93fb54e99022606edf781844f079518d869e09512aeb064f4eed580726589cfa"
+  },
+  {
+   "bytes": 6027,
+   "file": "17_5907af7cdf40.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "7325814bf41a9639037c700741c19730d61b0bb31497f1f796d73b903142472c"
+  },
+  {
+   "bytes": 8354,
+   "file": "18_dac60081db4b.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "63e49a5b8035798ebdcc9d9c2f176037264548ce5dc192692394aed3afcff03f"
+  },
+  {
+   "bytes": 7161,
+   "file": "19_ffd25459d569.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "c20c59d43e6dec0fb7aaa5ceb46f2d24ae8ae95c882bb305f315652e40056e09"
+  },
+  {
+   "bytes": 9999,
+   "file": "20_b0faada6b198.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "270d70edaaec444d9e160e5d04f7c3238f1e4dc3fefc6baa8f4ad65cfa2d454e"
+  },
+  {
+   "bytes": 9966,
+   "file": "21_c10766fd939e.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "d0634310b190881fdce9eb407b6601325b2ed473a4587cd748295d9dbab7b66c"
+  },
+  {
+   "bytes": 331383,
+   "file": "22_4c81a19c16cd.csv",
+   "role": "514-row HF typed worklist (model/dataset/space/kernel)",
+   "sha256": "acf0abc1379f130fc8bf5b5bcb204fb1209b6307f20643a4d8a6baaf974f0ba4"
+  },
+  {
+   "bytes": 360024,
+   "file": "23_fe9ff0bdb1a1.csv",
+   "role": "280-repo role worklist",
+   "sha256": "8a29f340387a672d977e0db96eb2d6f7f4e678b12437a944cee0b2c9ae941efa"
+  },
+  {
+   "bytes": 19345,
+   "file": "24_b3a2c2fc9948.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "c388ad0bfc309d6e2fdff6aa333ebe67861f1c450629ea84831c2c187de87df3"
+  },
+  {
+   "bytes": 19926,
+   "file": "25_b9e8f7a11e42.pdf.txt",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "9343d8cc915367bd97c6f41226e3c4d097bc4d769b0a4c0db1d96217fa00cee2"
+  },
+  {
+   "bytes": 23184,
+   "file": "26_2e7bb912d869.pdf.txt",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "66962ec8b7a5594fd5c2cdbfb1c7503ac101ab01fa663729f17637c1b001553b"
+  },
+  {
+   "bytes": 22564,
+   "file": "27_c361a8e93b63.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "e45f3fccdc24ba0544440054aed58ae7ade4fbfb12ea525215138e9c499612c7"
+  },
+  {
+   "bytes": 28472,
+   "file": "28_e8da78c49570.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "28e7d31d5ba56029d69882ab48682595b0ebbc42a29f2e55db7c8f561a0a7c77"
+  },
+  {
+   "bytes": 29239,
+   "file": "29_05893867745c.pdf.txt",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "7b3c518627468d53fe858207950e1d39764e6786ac5d58b40449af616b5f7dea"
+  },
+  {
+   "bytes": 28233,
+   "file": "30_1a60f00f3c22.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "20a1228b0e8880f1654b01094acd2c0d1017859eacad1ec4bbe59d80c3ca3002"
+  },
+  {
+   "bytes": 28967,
+   "file": "31_bff4945cd741.pdf.txt",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "5067e6b4c4bf074ac0f9b1f989b3dd60b1f7e2c69b32353c5977a0faf743d36c"
+  },
+  {
+   "bytes": 13233,
+   "file": "32_bb846367dd2b.md",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "813023199fbffe016efb5a5e338217cd7db5de084c80d63e4f3b5dcd12810fa4"
+  },
+  {
+   "bytes": 817,
+   "file": "4f2a7b3002183d3b435e036cb25e73fa351fef5ccb254639a654da23eb06fd18.csv",
+   "role": "narrative payload / program brief; indexed by hash, no per-asset rows ingested",
+   "sha256": "970f655ed1f16d56893e25e59a408a42b440cee83e03355853d741e5ff298123"
+  }
+ ],
+ "attachments_indexed": 33,
+ "mutation_policy": "Recommendations are recorded as review metadata only. mutation_allowed=false on every row. No archive, retirement, deletion or visibility change was made.",
+ "owner_only_note": "Attachment contents marked OWNER_ONLY are not copied here. Only aggregate counts and per-public-row review metadata inside catalog.public.jsonl are published.",
+ "processed_counts": {
+  "github_rows_in_49_model_pointer_queue": {
+   "full": 49,
+   "public": 41
+  },
+  "github_rows_matched_to_280_role_worklist": {
+   "full": 280,
+   "public": 247
+  },
+  "github_rows_matched_to_283_inventory": {
+   "full": 280,
+   "public": 247
+  },
+  "github_rows_matched_to_401_pointer_review": {
+   "full": 401,
+   "public": 352
+  },
+  "hf_rows_matched_to_514_worklist": {
+   "full": 471,
+   "public": 394
+  },
+  "hf_worklist_514_match_detail": {
+   "matched_typed": 471,
+   "model_row_matched_to_kernel_typed_row": 13,
+   "not_in_live_catalog": 30
+  },
+  "pointer_review_recommendations_full": {
+   "HOLD_PRIOR_SCOPE_OR_EVIDENCE": 40,
+   "HOLD_PYPI_COMPATIBILITY": 13,
+   "HOLD_SCOPE_OR_SOURCE": 3,
+   "HOLD_UNRESOLVED_POINTER": 1,
+   "KEEP_APP_UNTIL_RUNTIME_AND_WRITER_PARITY": 66,
+   "KEEP_DISTINCT": 69,
+   "KEEP_SHARE_CONTRACT_ONLY": 25,
+   "KEEP_SOURCE_PENDING_DEPENDENCY_REVIEW": 29,
+   "NOT_IN_401_REVIEW": 3,
+   "PRESERVE_ARCHIVE": 30,
+   "REVIEW_DATASET_POINTER_SECOND": 71,
+   "REVIEW_MODEL_POINTER_FIRST": 49,
+   "REVIEW_REDIRECT_NOT_ARCHIVE": 5
+  },
+  "pointer_review_recommendations_public": {
+   "HOLD_PRIOR_SCOPE_OR_EVIDENCE": 31,
+   "HOLD_PYPI_COMPATIBILITY": 13,
+   "HOLD_SCOPE_OR_SOURCE": 3,
+   "KEEP_APP_UNTIL_RUNTIME_AND_WRITER_PARITY": 63,
+   "KEEP_DISTINCT": 57,
+   "KEEP_SHARE_CONTRACT_ONLY": 22,
+   "KEEP_SOURCE_PENDING_DEPENDENCY_REVIEW": 23,
+   "PRESERVE_ARCHIVE": 30,
+   "REVIEW_DATASET_POINTER_SECOND": 64,
+   "REVIEW_MODEL_POINTER_FIRST": 41,
+   "REVIEW_REDIRECT_NOT_ARCHIVE": 5
+  }
+ },
+ "registry_627_refresh_patch": {
+  "path": "/var/tmp/dcin-hf-alignment-20261226/szl_asset_registry_627_refresh.patch (local)",
+  "sha256": "53b40c3abb2ea2f9568aabd614265c415ea52e95d966184fd87c83c7dcab3686",
+  "status": "Corresponds to open PRs #68 and #69 (asset_map.json refresh). Not part of registry/p2; left to those PRs."
+ },
+ "registry_typed_source_binding_patch": {
+  "path": "/var/tmp/chakana-hold-closure-20261226/inputs/SZL_Registry_Typed_Source_Binding.patch (local)",
+  "sha256": "91486c54979bbbe01fc4318c92d46f9142f9430bc6dee70b05cf036d102a7b6c",
+  "status": "Does not apply to current main: its target files were already changed by #64 (5657919, merged in #66). Not applied. Its admission rules (recognized schema, exact typed target equality, nonzero 40-hex revision, 64-hex digests) were used as the grading reference for source_binding_evidence."
+ }
+}
