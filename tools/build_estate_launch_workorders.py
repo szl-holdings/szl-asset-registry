@@ -1,6 +1,6 @@
 """Generate auditable launch workorders, never a release/ownership decision."""
 from __future__ import annotations
-import argparse,csv,hashlib,json,re,sys
+import argparse,csv,errno,hashlib,json,os,re,secrets,stat,sys
 from collections import Counter
 from pathlib import Path
 
@@ -72,15 +72,108 @@ def aggregate(rows):
             "by_disposition":dict(Counter(x["disposition"] for x in rows)),
             "unresolved_revision_count":sum(not x["revision"] for x in rows)}
 
+def _require_private_platform():
+    # Only filesystems with verified Linux permission and POSIX ACL semantics.
+    # Windows ACLs/network filesystems are not qualified by these checks.
+    if (sys.platform != "linux" or not all(hasattr(os, n) for n in
+            ("O_NOFOLLOW","O_DIRECTORY","geteuid","fchmod","getxattr","supports_dir_fd"))
+            or not {os.open,os.link,os.unlink,os.stat}.issubset(os.supports_dir_fd)):
+        raise ValueError("PRIVATE_OUTPUT_PLATFORM_UNSUPPORTED")
+
+def _require_local_fs(fd):
+    # fdinfo binds the open descriptor to a mount ID; do not trust a path
+    # string or silently assume a network mount implements local POSIX ACLs.
+    with open(f"/proc/self/fdinfo/{fd}","r",encoding="ascii") as f:
+        ids=[line.split()[1] for line in f if line.startswith("mnt_id:")]
+    if len(ids)!=1:
+        raise ValueError("PRIVATE_OUTPUT_FILESYSTEM_UNKNOWN")
+    with open("/proc/self/mountinfo","r",encoding="utf-8") as f:
+        matches=[]
+        for line in f:
+            before,sep,after=line.partition(" - ")
+            if sep and before.split() and before.split()[0]==ids[0] and after.split():
+                matches.append(after.split()[0])
+    if matches not in [["ext4"],["xfs"],["btrfs"],["tmpfs"],["overlay"]]:
+        raise ValueError("PRIVATE_OUTPUT_FILESYSTEM_UNSUPPORTED")
+
+def _require_no_acl(fd, name):
+    try:
+        os.getxattr(fd,name)
+    except OSError as exc:
+        if exc.errno == errno.ENODATA:
+            return
+        raise ValueError("PRIVATE_OUTPUT_ACL_UNVERIFIED") from None
+    # Reject all extended/default ACLs rather than interpreting them as private.
+    raise ValueError("PRIVATE_OUTPUT_ACL_PRESENT")
+
+def _open_private_parent(path):
+    _require_private_platform()
+    if not path.name or path.name in (".","..") or ".." in path.parts:
+        raise ValueError("PRIVATE_OUTPUT_PATH_INVALID")
+    flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
+    fd=os.open("/" if path.is_absolute() else ".",flags)
+    try:
+        parts=path.parent.parts[1:] if path.is_absolute() else path.parent.parts
+        for part in parts:
+            if part==".":continue
+            next_fd=os.open(part,flags,dir_fd=fd)
+            os.close(fd);fd=next_fd
+        _require_local_fs(fd)
+        st=os.fstat(fd)
+        if not stat.S_ISDIR(st.st_mode) or st.st_uid!=os.geteuid() or stat.S_IMODE(st.st_mode)!=0o700:
+            raise ValueError("PRIVATE_OUTPUT_PARENT_NOT_PRIVATE")
+        _require_no_acl(fd,"system.posix_acl_access")
+        _require_no_acl(fd,"system.posix_acl_default")
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+def write_owner_private(path,rows):
+    """Publish a complete CSV exclusively into a verified owner-only directory."""
+    path=Path(path)
+    parent_fd=_open_private_parent(path)
+    temp=None; fd=None
+    try:
+        # Precheck prevents needless writes; final hard-link is the atomic
+        # no-replacement operation, including races and symlink destinations.
+        try:
+            os.stat(path.name,dir_fd=parent_fd,follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            raise FileExistsError("PRIVATE_OUTPUT_EXISTS")
+        candidate=".workorders-"+secrets.token_hex(16)
+        fd=os.open(candidate,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,
+                   0o600,dir_fd=parent_fd)
+        temp=candidate  # only clean up a file successfully created by us
+        os.fchmod(fd,0o600)
+        st=os.fstat(fd)
+        if (not stat.S_ISREG(st.st_mode) or st.st_uid!=os.geteuid()
+                or stat.S_IMODE(st.st_mode)!=0o600 or st.st_nlink!=1):
+            raise ValueError("PRIVATE_OUTPUT_FILE_UNSAFE")
+        _require_no_acl(fd,"system.posix_acl_access")
+        with os.fdopen(fd,"w",encoding="utf-8-sig",newline="") as f:
+            fd=None
+            writer=csv.DictWriter(f,fieldnames=list(rows[0]))
+            writer.writeheader();writer.writerows(rows)
+            f.flush();os.fsync(f.fileno())
+        # Same directory, no overwrite, no symlink following.
+        os.link(temp,path.name,src_dir_fd=parent_fd,dst_dir_fd=parent_fd,follow_symlinks=False)
+    finally:
+        if fd is not None:os.close(fd)
+        try:
+            if temp is not None:os.unlink(temp,dir_fd=parent_fd)
+        finally:
+            os.close(parent_fd)
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("owner_inventory");p.add_argument("--owner-private-out",type=Path)
     args=p.parse_args(argv)
     try:
         rows=plan(read_inventory(args.owner_inventory))
         if args.owner_private_out:
-            # Never write another file over the original inventory or an existing report.
-            with args.owner_private_out.open("x",encoding="utf-8-sig",newline="") as f:
-                writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+            write_owner_private(args.owner_private_out,rows)
     except (OSError,ValueError,TypeError,KeyError,csv.Error):
         print(json.dumps({"state":"HOLD","release_authority":False,"reason":"INVALID_OR_UNAVAILABLE_INVENTORY"}));return 2
     print(json.dumps(aggregate(rows),indent=2,sort_keys=True));return 2

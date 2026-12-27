@@ -1,5 +1,7 @@
-import copy,importlib.util,pathlib,tempfile,unittest
+import copy,csv,errno,importlib.util,os,pathlib,stat,tempfile,unittest
+from unittest.mock import patch
 p=pathlib.Path(__file__).resolve().parents[1]/"tools/build_estate_launch_workorders.py"
+ROOT=p.parents[1]
 s=importlib.util.spec_from_file_location("workorders",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 def row(kind="hf_model",name="SZLHOLDINGS/test",revision="a"*40,vis="public",archived="False"):
  return {"kind":kind,"identity":name,"revision":revision,"visibility":vis,"archived":archived}
@@ -37,8 +39,49 @@ class Tests(unittest.TestCase):
   self.assertRaises(ValueError,m.plan,[row(archived="True")])
  def test_reject_csv_formula_identity(self):
   self.assertRaises(ValueError,m.plan,[row(name="SZLHOLDINGS/=evil")])
+ def test_owner_private_actual_csv_restrictive_umask_independent(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   p=pathlib.Path(d)/"report.csv";old=os.umask(0)
+   try:m.write_owner_private(p,m.plan([row(name="SZLHOLDINGS/synthetic-private",vis="private")]))
+   finally:os.umask(old)
+   self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600)
+   self.assertEqual(p.stat().st_uid,os.geteuid())
+   with p.open(encoding="utf-8-sig",newline="") as f:
+    rr=list(csv.DictReader(f));self.assertEqual(rr[0]["asset_id"],"SZLHOLDINGS/synthetic-private")
+   self.assertEqual([x.name for x in pathlib.Path(d).iterdir()],["report.csv"])
+ def test_private_out_refuses_existing_and_symlink(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   p=pathlib.Path(d)/"exists.csv";p.write_text("preserve");q=pathlib.Path(d)/"link.csv";q.symlink_to(p)
+   for target in (p,q):
+    with self.assertRaises(FileExistsError):m.write_owner_private(target,m.plan([row()]))
+   self.assertEqual(p.read_text(),"preserve");self.assertTrue(q.is_symlink())
+ def test_private_out_refuses_symlink_parent_and_permissive_parent(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   parent=pathlib.Path(d);actual=parent/"actual";actual.mkdir(mode=0o700);link=parent/"link";link.symlink_to(actual,target_is_directory=True)
+   with self.assertRaises(OSError):m.write_owner_private(link/"bad.csv",m.plan([row()]))
+   actual.chmod(0o755)
+   with self.assertRaisesRegex(ValueError,"PARENT_NOT_PRIVATE"):m.write_owner_private(actual/"bad.csv",m.plan([row()]))
+   self.assertFalse((actual/"bad.csv").exists())
+ def test_private_out_rejects_unverified_platform_acl_and_fs(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   p=pathlib.Path(d)/"report.csv"
+   with patch.object(m.sys,"platform","win32"):
+    with self.assertRaisesRegex(ValueError,"PLATFORM_UNSUPPORTED"):m.write_owner_private(p,m.plan([row()]))
+   with patch.object(m.os,"getxattr",side_effect=OSError(errno.ENOTSUP,"unverified")):
+    with self.assertRaisesRegex(ValueError,"ACL_UNVERIFIED"):m.write_owner_private(p,m.plan([row()]))
+   with patch.object(m.os,"getxattr",return_value=b"acl"):
+    with self.assertRaisesRegex(ValueError,"ACL_PRESENT"):m.write_owner_private(p,m.plan([row()]))
+   with patch.object(m,"_require_local_fs",side_effect=ValueError("PRIVATE_OUTPUT_FILESYSTEM_UNSUPPORTED")):
+    with self.assertRaisesRegex(ValueError,"FILESYSTEM_UNSUPPORTED"):m.write_owner_private(p,m.plan([row()]))
+   self.assertFalse(p.exists());self.assertEqual(list(pathlib.Path(d).iterdir()),[])
+ def test_owner_private_write_failure_never_creates_target(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   p=pathlib.Path(d)/"report.csv"
+   with patch.object(m.os,"fsync",side_effect=OSError("synthetic write failure")):
+    with self.assertRaises(OSError):m.write_owner_private(p,m.plan([row()]))
+   self.assertEqual(list(pathlib.Path(d).iterdir()),[])
  def test_no_existing_file_replacement(self):
-  with tempfile.TemporaryDirectory() as d:
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
    p=pathlib.Path(d)/"out.csv";p.write_text("preserve")
    f=pathlib.Path(d)/"in.csv";f.write_text("invalid")
    self.assertEqual(m.main([str(f),"--owner-private-out",str(p)]),2);self.assertEqual(p.read_text(),"preserve")

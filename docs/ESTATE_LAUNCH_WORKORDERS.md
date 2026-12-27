@@ -4,7 +4,7 @@ The launch planner adapts Google SRE release and launch coordination, Google's M
 
 Common gate: typed identity + immutable source, rights/owner, dependency security, independent review. Kind-specific gates are enumerated in code. Archived pointers are preservation/producer-review workorders, not new apps. An omitted revision or unknown visibility prioritizes resolution, does not authorize training or publication. A filename candidate is not trained weights or readiness.
 
-The planner consumes a bounded owner-private inventory CSV with typed rows; stdout is aggregate only. The optional output is owner-private, explicitly named, never overwritten. Never commit owner-private workorders or share them with external model providers. Public export requires a separate allowlist and review.
+The planner consumes a bounded owner-private inventory CSV with typed rows; stdout is aggregate only. The optional row output is explicitly named, never overwritten and only enabled on qualified Linux local filesystems. It requires a directly owner-controlled directory mode 0700, no symlink traversal, no extended access/default ACLs, and verified 0600 file ownership before writing. It publishes a complete file via an exclusive same-directory hard link; errors and unverified ACL or filesystem semantics refuse row export rather than claim privacy. On Windows or unsupported storage, omit `--owner-private-out` for aggregate-only execution; use a separately reviewed Windows ACL export implementation rather than a permission guess. Never commit owner-private workorders or share them with external model providers. Public export requires a separate allowlist and review.
 
 References:
 - https://sre.google/sre-book/launch-checklist/
@@ -16,5 +16,12 @@ References:
 - https://huggingface.co/docs/kernels/kernel-requirements
 - https://huggingface.co/docs/hub/spaces-overview
 
-Example: python -I -B tools/build_estate_launch_workorders.py owner-private-inventory.csv --owner-private-out launch-workorders.csv
+Example (Linux; create a dedicated new owner-only directory):
+
+```sh
+mkdir -m 700 owner-private-output
+python -I -B tools/build_estate_launch_workorders.py owner-private-inventory.csv --owner-private-out owner-private-output/launch-workorders.csv
+```
+
+Choose an owner-private location outside shared folders and version control. No raw paths or inventory values are printed on refusal.
 Exit 2 is expected: this tool cannot authorize releases, even with a complete inventory.
