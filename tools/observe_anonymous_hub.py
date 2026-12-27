@@ -7,7 +7,9 @@ must own a new independent review and admission step; absence is not deletion.
 from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timezone
+import http.client
 import json
+import math
 import re
 import time
 from urllib.error import HTTPError, URLError
@@ -50,11 +52,17 @@ def bad_constant(_):
     raise ObservationError("INVALID_JSON_CONSTANT")
 
 
+def finite_float(number):
+    value = float(number)
+    require(math.isfinite(value), "INVALID_JSON_CONSTANT")
+    return value
+
+
 def decode(body):
     require(type(body) is bytes and len(body) <= MAX_BYTES, "INVALID_BODY_SIZE")
     try:
         return json.loads(body.decode("utf-8"), object_pairs_hook=unique_keys,
-                          parse_constant=bad_constant)
+                          parse_constant=bad_constant, parse_float=finite_float)
     except (UnicodeError, ValueError, RecursionError):
         raise ObservationError("INVALID_JSON") from None
 
@@ -67,6 +75,9 @@ class NoRedirect(HTTPRedirectHandler):
 def anonymous_get(url, timeout):
     """Anonymous HTTPS GET only; no ambient proxy/token/cookie handling."""
     validate_get_url(url)
+    require(type(timeout) in (int, float) and 0 < timeout <= 15.0
+            and math.isfinite(timeout), "INVALID_REQUEST_TIMEOUT")
+    request_deadline = time.monotonic() + timeout
     try:
         # The builder's path/host are fixed before this boundary. Neither a
         # provider URL nor arbitrary request headers pass through the caller.
@@ -74,20 +85,28 @@ def anonymous_get(url, timeout):
                                        "Accept-Encoding": "identity"},
                           method="GET")
         with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=timeout) as response:
+            # urllib's socket timeout is an inactivity bound, not a hard
+            # elapsed-time limit. Reject results that overrun the budget.
+            require(time.monotonic() <= request_deadline, "REQUEST_WINDOW_EXPIRED")
             require(response.status == 200, "HTTP_NOT_OK")
             require(response.geturl() == url, "RESPONSE_ORIGIN_CHANGED")
             require(response.headers.get_content_type() == "application/json",
                     "INVALID_MEDIA_TYPE")
             body = response.read(MAX_BYTES + 1)
             links = response.headers.get_all("Link", [])
+            require(time.monotonic() <= request_deadline, "REQUEST_WINDOW_EXPIRED")
             return body, links
     except HTTPError as exc:
+        try:
+            exc.close()
+        except (OSError, http.client.HTTPException):
+            raise ObservationError("TRANSPORT_UNAVAILABLE") from None
         if exc.code == 429:
             raise ObservationError("RATE_LIMITED") from None
         if exc.code in (401, 403, 404):
             raise ObservationError("VISIBILITY_UNAVAILABLE") from None
         raise ObservationError("HTTP_NOT_OK") from None
-    except (OSError, URLError, TimeoutError):
+    except (OSError, URLError, TimeoutError, http.client.HTTPException):
         raise ObservationError("TRANSPORT_UNAVAILABLE") from None
 
 
@@ -116,6 +135,8 @@ def next_cursor(links, kind, limit):
         require(url.scheme == "https" and url.netloc == "huggingface.co"
                 and url.path == "/api/" + kind and not url.fragment,
                 "PAGINATION_SCOPE_CHANGED")
+        require(re.search(r"%(?![0-9A-Fa-f]{2})", url.query) is None,
+                "INVALID_PERCENT_ESCAPE")
         pairs = parse_qsl(url.query, keep_blank_values=True, strict_parsing=True,
                           encoding="utf-8", errors="strict", max_num_fields=6)
         params = dict(pairs)
@@ -201,7 +222,9 @@ def read_document(get, url, deadline, clock):
     require(budget > 0, "WINDOW_EXPIRED")
     body, links = get(url, min(15.0, budget))
     require(clock() <= deadline, "WINDOW_EXPIRED")
-    return decode(body), links
+    document = decode(body)
+    require(clock() <= deadline, "WINDOW_EXPIRED")
+    return document, links
 
 
 def one_listing(get, page_size, deadline, clock):
@@ -253,7 +276,9 @@ def observe_public_hub(get=anonymous_get, *, clock=time.monotonic):
     Dependency injection is for offline tests and is not an attestation
     boundary. Even the real anonymous transport cannot provide an atomic
     visibility snapshot or rule out revocation after the last observation.
-    The deadline is checked before/after requests, not a hard process timeout.
+    Deadlines are checked before/after requests and after processing.
+    Socket timeouts bound inactivity; neither a blocked read nor resolution
+    is guaranteed to stop at the elapsed deadline. This is not a hard timeout.
     """
     begin = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     deadline = clock() + MAX_WINDOW
@@ -268,13 +293,16 @@ def observe_public_hub(get=anonymous_get, *, clock=time.monotonic):
         check = {key: confirm_row(get, key, value, deadline, clock)
                  for key, value in sorted(second.items())}
         require(details == check, "DETAIL_CHANGED_DURING_OBSERVATION")
-    except (ObservationError, OSError, TypeError, ValueError, RecursionError):
+        counts = Counter(k for k, _ in first)
+        gated = Counter(k for (k, _), g in details.items() if g is not False)
+        end = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        require(end >= begin, "WALL_WINDOW_INVERTED")
+        require(clock() <= deadline, "WINDOW_EXPIRED")
+    except (ObservationError, OSError, TypeError, ValueError, RecursionError,
+            http.client.HTTPException):
         return {"schema": "szl.anonymous-hub-observation-hold/v1",
                 "status": "HOLD", "result": "OBSERVATION_REJECTED",
                 "publication_authority": False, "identifier_output": "DISABLED"}
-    end = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    counts = Counter(k for k, _ in first)
-    gated = Counter(k for (k, _), g in details.items() if g is not False)
     return {
         "schema": "szl.anonymous-hub-observation-hold/v1",
         "status": "HOLD", "result": "TYPED_READBACKS_MATCHED",
