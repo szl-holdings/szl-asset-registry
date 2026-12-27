@@ -562,10 +562,19 @@ class DriftGateTests(unittest.TestCase):
         exit_code, verdict = self.run_gate_real()
         self.assertEqual(exit_code, 0)
         self.assertEqual(verdict["asset_total"], 367)
-        self.assertEqual(verdict["pins_total"], 41)
-        self.assertEqual(verdict["pins_valid"], 41)
-        self.assertEqual(verdict["backlog_total"], 326)
+        self.assertEqual(verdict["pins_total"], 42)
+        self.assertEqual(verdict["pins_valid"], 42)
+        self.assertEqual(verdict["backlog_total"], 325)
         self.assertEqual(verdict["defects"], [])
+
+    def test_forge_source_pin_keeps_its_typed_identity(self):
+        doc = json.loads(REAL_PINS.read_text(encoding="utf-8"))
+        key = "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent"
+        pin = doc["pins"][key]
+        self.assertEqual(pin["source_repo"], "szl-forge")
+        self.assertIn("github.com/szl-holdings/szl-forge", pin["evidence_quote"])
+        self.assertNotIn(key, {row["key"] for row in doc["backlog"]})
+        self.assertEqual(doc["backlog_total"], len(doc["backlog"]))
 
     def test_real_map_all_six_twin_keys_pinnable(self):
         """Kimi vector 16: both real cross-type twin pairs pin independently."""
