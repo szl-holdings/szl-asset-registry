@@ -11,13 +11,19 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+try:
+    from packaging.utils import parse_wheel_filename, parse_sdist_filename
+    from packaging.version import Version
+except ImportError:
+    parse_wheel_filename = parse_sdist_filename = Version = None
+
 PROJECTS = frozenset({"szl", "szl-recall", "szlholdings", "szl-receipts", "szl-receipt-dsse",
                      "szl-re", "szl-lyte-enterprise", "szl-os", "szlabeler", "szl-gui",
                      "szl-khipu-kernels", "szl-frontier-control-plane"})
 MAX_BYTES = 2_000_000
 REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 DIGEST = re.compile(r"[0-9a-f]{64}")
-FILENAME = re.compile(r"[A-Za-z0-9_.+-]+")
+FILENAME = re.compile(r"[A-Za-z0-9_.+!-]{1,255}")
 PROJECT_NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?")
 def norm(value):
     if type(value) is not str or not PROJECT_NAME.fullmatch(value):
@@ -60,6 +66,14 @@ def check_project(row):
                "repository_claims", "file_count", "checked", "files"}
     if set(row) != allowed or row["normalized_name_match"] is not True or type(row["version"]) is not str or not row["version"]:
         return {"project": n, "state": "METADATA_INVALID_HOLD"}
+    if Version is None:
+        return {"project": n, "state": "FILENAME_PARSER_UNAVAILABLE_HOLD"}
+    try:
+        version = Version(row["version"])
+    except ValueError:
+        return {"project": n, "state": "METADATA_INVALID_HOLD"}
+    if str(version) != row["version"]:
+        return {"project": n, "state": "METADATA_INVALID_HOLD"}
     claims = repos(row["repository_claims"])
     files = row["files"]
     if type(files) is not list or type(row["file_count"]) is not int or type(row["checked"]) is not int or not 1 <= row["file_count"] <= 50 or row["checked"] != len(files) or row["file_count"] != len(files):
@@ -71,6 +85,19 @@ def check_project(row):
         fn, sha = f["filename"], f["sha256"]
         if type(fn) is not str or not FILENAME.fullmatch(fn) or fn in seen or type(sha) is not str or not DIGEST.fullmatch(sha) or sha == "0"*64:
             return {"project": n, "state": "ARTIFACT_IDENTITY_INVALID_HOLD"}
+        # Bind the artifact name and parsed PEP 440 version to this project.
+        # A matching attestation subject alone cannot establish that identity.
+        try:
+            if f["type"] == "bdist_wheel":
+                parsed_name, parsed_version, _, _ = parse_wheel_filename(fn)
+            elif f["type"] == "sdist":
+                parsed_name, parsed_version = parse_sdist_filename(fn)
+            else:
+                raise ValueError("ARTIFACT_TYPE")
+            if parsed_name != n or str(parsed_version) != str(version):
+                raise ValueError("ARTIFACT_NAME_VERSION")
+        except (TypeError, ValueError):
+            return {"project": n, "state": "ARTIFACT_NAME_VERSION_TYPE_HOLD"}
         seen.add(fn)
         if f["yanked"] is not False:
             return {"project": n, "state": "YANKED_OR_UNKNOWN_HOLD"}

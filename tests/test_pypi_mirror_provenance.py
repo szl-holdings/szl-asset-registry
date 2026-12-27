@@ -6,7 +6,7 @@ def fixture():
  rows=[]
  for p in sorted(m.PROJECTS):
   repo="szl-holdings/source"
-  rows.append({"project":p,"http":"200","version":"1.0","normalized_name_match":True,"requires_python":">=3.10","repository_claims":[repo],"file_count":1,"checked":1,"files":[{"filename":"a-1.0.whl","sha256":"a"*64,"type":"bdist_wheel","yanked":False,"provenance_http":"200","publishers":[{"kind":"GitHub","repository":repo,"workflow":"release.yml"}],"subject_match":True,"cryptographic_verification":False}]})
+  rows.append({"project":p,"http":"200","version":"1.0","normalized_name_match":True,"requires_python":">=3.10","repository_claims":[repo],"file_count":1,"checked":1,"files":[{"filename":p.replace("-","_")+"-1.0-py3-none-any.whl","sha256":"a"*64,"type":"bdist_wheel","yanked":False,"provenance_http":"200","publishers":[{"kind":"GitHub","repository":repo,"workflow":"release.yml"}],"subject_match":True,"cryptographic_verification":False}]})
  return {"schema":"szl.pypi-mirror-observation/v1","observed_at":"2026-12-27T06:00:00+00:00","projects":rows}
 class TestAudit(unittest.TestCase):
  def test_all_metadata_matches_never_authorizes(self):
@@ -36,6 +36,32 @@ class TestAudit(unittest.TestCase):
   r=fixture()["projects"][0];r["files"].append(copy.deepcopy(r["files"][0]));r["checked"]=r["file_count"]=2;self.assertEqual(m.check_project(r)["state"],"ARTIFACT_IDENTITY_INVALID_HOLD")
  def test_404_not_absent_or_owned(self):
   r=fixture()["projects"][0];r["http"]="404";self.assertEqual(m.check_project(r)["state"],"METADATA_UNAVAILABLE_HOLD")
+ def test_wrong_project_and_version_and_type(self):
+  for filename,kind in [("other-1.0-py3-none-any.whl","bdist_wheel"),("szl-9.0-py3-none-any.whl","bdist_wheel"),("szl-1.0.tar.gz","bdist_wheel"),("szl-1.0-py3-none-any.whl","sdist"),("szl-1.0-py3-none-any.whl","unknown"),("szl-1.0.whl","bdist_wheel")]:
+   with self.subTest(filename=filename,kind=kind):
+    r=fixture()["projects"][0];r["files"][0]["filename"]=filename;r["files"][0]["type"]=kind
+    self.assertEqual(m.check_project(r)["state"],"ARTIFACT_NAME_VERSION_TYPE_HOLD")
+ def test_realistic_sdist_and_build_tag(self):
+  r=fixture()["projects"][0];self.assertEqual(r["project"],"szl")
+  for filename,kind in [("szl-1.0.tar.gz","sdist"),("szl-1.0.zip","sdist"),("szl-1.0-1-py3-none-any.whl","bdist_wheel")]:
+   with self.subTest(filename=filename):
+    r["files"][0]["filename"]=filename;r["files"][0]["type"]=kind
+    self.assertEqual(m.check_project(r)["state"],"SOURCE_CANDIDATE_UNVERIFIED")
+ def test_version_canonical_and_malformed(self):
+  for v in ("invalid","1.a","v1.0"," 1.0","1.0 "):
+   r=fixture()["projects"][0];r["version"]=v
+   self.assertEqual(m.check_project(r)["state"],"METADATA_INVALID_HOLD")
+ def test_normalized_version_and_project(self):
+  r=next(x for x in fixture()["projects"] if x["project"]=="szl-receipt-dsse")
+  r["project"]="SZL_RECEIPT.DSSE";r["version"]="1.0rc1"
+  r["files"][0]["filename"]="szl_receipt_dsse-1.0rc1-py3-none-any.whl"
+  self.assertEqual(m.check_project(r)["state"],"SOURCE_CANDIDATE_UNVERIFIED")
+  r["files"][0]["filename"]="szl_receipt_dsse-1.0.0rc1-py3-none-any.whl"
+  self.assertEqual(m.check_project(r)["state"],"ARTIFACT_NAME_VERSION_TYPE_HOLD")
+ def test_missing_parser_holds(self):
+  from unittest.mock import patch
+  with patch.object(m,"Version",None):
+   self.assertEqual(m.check_project(fixture()["projects"][0])["state"],"FILENAME_PARSER_UNAVAILABLE_HOLD")
  def test_duplicate_json(self):
   with tempfile.TemporaryDirectory() as d:
    p=pathlib.Path(d)/"a.json";p.write_text('{"x":1,"x":2}',encoding="utf-8");self.assertRaises(ValueError,m.read_observation,p)
