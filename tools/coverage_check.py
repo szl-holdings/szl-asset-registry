@@ -387,6 +387,33 @@ def collect_violations(registry_root, snapshots=None):
     return sorted(violations)
 
 
+# Public diagnostics may report only these static categories, never row labels,
+# source paths, mismatched values, exception text, or other input-derived data.
+PUBLIC_VIOLATION_CODES = frozenset({
+    "COV002_COVERAGE_COUNT_MISMATCH",
+    "COV003_CENSUS_ROW_MISMATCH",
+    "COV004_ROW_FIELD_INVALID",
+    "COV005_DUPLICATE_ASSET_ID",
+    "COV006_STATS_MISMATCH",
+    "COV007_FAMILY_COUNT_MISMATCH",
+    "COV008_UNRESOLVED_NOT_IN_UNMAPPED",
+    "COV009_UNMAPPED_REASON_MISSING",
+    "COV010_OVERRIDE_CONTRACT",
+    "COV011_OVERRIDE_EVIDENCE_MISSING",
+    "COV012_UNRESOLVED_RECORD_INVALID",
+    "COV013_SOURCE_REPO_NOT_IN_AUDIT",
+})
+
+
+def _public_violations(violations):
+    categories = []
+    for violation in violations:
+        code = violation.partition(" ")[0] if type(violation) is str else ""
+        categories.append(code if code in PUBLIC_VIOLATION_CODES else "UNKNOWN_VIOLATION")
+    # Preserve multiplicity (one category per original violation) and determinism.
+    return sorted(categories)
+
+
 def _error_payload(message):
     return {"schema": SCHEMA, "clean": False, "error": message, "violations": []}
 
@@ -401,11 +428,11 @@ def main(argv=None):
     try:
         snapshots = load_snapshots(root)
         violations = collect_violations(root, snapshots)
-    except InputError as exc:
-        print(json.dumps(_error_payload(str(exc))))
+    except InputError:
+        print(json.dumps(_error_payload("INPUT_INVALID")))
         return 2
-    except Exception as exc:
-        print(json.dumps(_error_payload("internal error: " + type(exc).__name__ + ": " + str(exc))))
+    except Exception:
+        print(json.dumps(_error_payload("INTERNAL_ERROR")))
         return 2
 
     assets = snapshots["asset_map"]["assets"]
@@ -429,7 +456,7 @@ def main(argv=None):
     payload = {
         "schema": SCHEMA,
         "clean": len(violations) == 0,
-        "violations": violations,
+        "violations": _public_violations(violations),
         "counts": {
             "total": len(assets),
             "mapped": sum(1 for row in rows if row.get("method") in MAPPED_METHODS),
