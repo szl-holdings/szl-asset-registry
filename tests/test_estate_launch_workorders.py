@@ -1,4 +1,4 @@
-import copy,csv,errno,importlib.util,os,pathlib,stat,tempfile,unittest
+import contextlib,copy,csv,errno,importlib.util,io,json,os,pathlib,stat,tempfile,unittest
 from unittest.mock import patch
 p=pathlib.Path(__file__).resolve().parents[1]/"tools/build_estate_launch_workorders.py"
 ROOT=p.parents[1]
@@ -42,7 +42,7 @@ class Tests(unittest.TestCase):
  def test_owner_private_actual_csv_restrictive_umask_independent(self):
   with tempfile.TemporaryDirectory(dir=ROOT) as d:
    p=pathlib.Path(d)/"report.csv";old=os.umask(0)
-   try:m.write_owner_private(p,m.plan([row(name="SZLHOLDINGS/synthetic-private",vis="private")]))
+   try:self.assertEqual(m.write_owner_private(p,m.plan([row(name="SZLHOLDINGS/synthetic-private",vis="private")])),"COMMITTED")
    finally:os.umask(old)
    self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600)
    self.assertEqual(p.stat().st_uid,os.geteuid())
@@ -80,6 +80,73 @@ class Tests(unittest.TestCase):
    with patch.object(m.os,"fsync",side_effect=OSError("synthetic write failure")):
     with self.assertRaises(OSError):m.write_owner_private(p,m.plan([row()]))
    self.assertEqual(list(pathlib.Path(d).iterdir()),[])
+ def test_post_commit_cleanup_failure_reported_truthfully(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   parent=pathlib.Path(d);p=parent/"report.csv";f=parent/"in.csv"
+   fields=sorted(m.REQUIRED);r={k:"synthetic" for k in fields};r.update(row(name="SZLHOLDINGS/synthetic-private",vis="private"))
+   with f.open("w",encoding="utf-8",newline="") as out:
+    w=csv.DictWriter(out,fieldnames=fields);w.writeheader();w.writerow(r)
+   capture=io.StringIO()
+   with patch.object(m.os,"unlink",side_effect=OSError(errno.EIO,"redacted synthetic failure")),contextlib.redirect_stdout(capture):
+    self.assertEqual(m.main([str(f),"--owner-private-out",str(p)]),2)
+   result=json.loads(capture.getvalue())
+   self.assertEqual(result["state"],"HOLD");self.assertFalse(result["release_authority"])
+   self.assertEqual(result["private_output_state"],"COMMITTED_CLEANUP_REQUIRED")
+   self.assertEqual(result["private_output_retry"],"DO_NOT_RETRY_OR_OVERWRITE")
+   self.assertNotIn("synthetic-private",capture.getvalue());self.assertNotIn(str(p),capture.getvalue())
+   remnants=list(parent.glob(".workorders-*"));self.assertEqual(len(remnants),1)
+   self.assertEqual(p.stat().st_ino,remnants[0].stat().st_ino)
+   self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600);self.assertEqual(stat.S_IMODE(remnants[0].stat().st_mode),0o600)
+   self.assertEqual(p.read_bytes(),remnants[0].read_bytes())
+   with self.assertRaises(FileExistsError):m.write_owner_private(p,m.plan([row()]))
+ def test_post_commit_directory_sync_failure_is_not_refusal(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   parent=pathlib.Path(d);p=parent/"report.csv";real_sync=os.fsync
+   def fail_directory(fd):
+    if stat.S_ISDIR(os.fstat(fd).st_mode):raise OSError(errno.EIO,"synthetic durability failure")
+    real_sync(fd)
+   with patch.object(m.os,"fsync",side_effect=fail_directory):
+    self.assertEqual(m.write_owner_private(p,m.plan([row()])),"COMMITTED_DURABILITY_UNVERIFIED")
+   self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600);self.assertEqual(list(parent.glob(".workorders-*")),[])
+ def test_post_commit_cleanup_and_durability_failure(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   p=pathlib.Path(d)/"report.csv";real_sync=os.fsync
+   def fail_directory(fd):
+    if stat.S_ISDIR(os.fstat(fd).st_mode):raise OSError(errno.EIO,"synthetic durability failure")
+    real_sync(fd)
+   with patch.object(m.os,"fsync",side_effect=fail_directory),patch.object(m.os,"unlink",side_effect=OSError(errno.EIO,"cleanup failure")):
+    self.assertEqual(m.write_owner_private(p,m.plan([row()])),"COMMITTED_CLEANUP_AND_DURABILITY_REQUIRED")
+   self.assertTrue(p.exists())
+ def test_link_error_with_verified_commit_is_not_retried(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   p=pathlib.Path(d)/"report.csv";real_link=os.link
+   def link_then_error(*args,**kw):
+    real_link(*args,**kw);raise OSError(errno.EIO,"synthetic ambiguous result")
+   with patch.object(m.os,"link",side_effect=link_then_error) as call:
+    self.assertEqual(m.write_owner_private(p,m.plan([row()])),"COMMITTED")
+    self.assertEqual(call.call_count,1)
+   self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600)
+ def test_unknown_publication_preserves_safe_temp_without_retry(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   parent=pathlib.Path(d);p=parent/"report.csv";real_stat=os.stat
+   after_link=[False]
+   def unknown_link(*args,**kw):
+    after_link[0]=True;raise OSError(errno.EIO,"synthetic ambiguous link")
+   def unknown_stat(path,*args,**kw):
+    if after_link[0] and path=="report.csv":raise OSError(errno.EIO,"synthetic ambiguous read")
+    return real_stat(path,*args,**kw)
+   with patch.object(m.os,"link",side_effect=unknown_link) as call,patch.object(m.os,"stat",side_effect=unknown_stat):
+    self.assertEqual(m.write_owner_private(p,m.plan([row()])),"PUBLICATION_UNKNOWN_CLEANUP_REQUIRED")
+    self.assertEqual(call.call_count,1)
+   self.assertFalse(p.exists());remnants=list(parent.glob(".workorders-*"));self.assertEqual(len(remnants),1)
+   self.assertEqual(stat.S_IMODE(remnants[0].stat().st_mode),0o600)
+ def test_precommit_failure_and_cleanup_error_is_separate(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   parent=pathlib.Path(d);p=parent/"report.csv"
+   with patch.object(m.os,"fsync",side_effect=OSError(errno.EIO,"write failure")),patch.object(m.os,"unlink",side_effect=OSError(errno.EIO,"cleanup failure")):
+    self.assertEqual(m.write_owner_private(p,m.plan([row()])),"REFUSED_CLEANUP_REQUIRED")
+   self.assertFalse(p.exists());remnants=list(parent.glob(".workorders-*"));self.assertEqual(len(remnants),1)
+   self.assertEqual(stat.S_IMODE(remnants[0].stat().st_mode),0o600)
  def test_no_existing_file_replacement(self):
   with tempfile.TemporaryDirectory(dir=ROOT) as d:
    p=pathlib.Path(d)/"out.csv";p.write_text("preserve")

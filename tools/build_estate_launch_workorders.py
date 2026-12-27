@@ -77,7 +77,7 @@ def _require_private_platform():
     # Windows ACLs/network filesystems are not qualified by these checks.
     if (sys.platform != "linux" or not all(hasattr(os, n) for n in
             ("O_NOFOLLOW","O_DIRECTORY","geteuid","fchmod","getxattr","supports_dir_fd"))
-            or not {os.open,os.link,os.unlink,os.stat}.issubset(os.supports_dir_fd)):
+            or not {"open","link","unlink","stat"}.issubset({f.__name__ for f in os.supports_dir_fd})):
         raise ValueError("PRIVATE_OUTPUT_PLATFORM_UNSUPPORTED")
 
 def _require_local_fs(fd):
@@ -130,10 +130,12 @@ def _open_private_parent(path):
         raise
 
 def write_owner_private(path,rows):
-    """Publish a complete CSV exclusively into a verified owner-only directory."""
+    """Publish a complete CSV exclusively and report the observed commit state."""
     path=Path(path)
     parent_fd=_open_private_parent(path)
-    temp=None; fd=None
+    temp=None; fd=None; failure=None
+    committed=False; publication_unknown=False
+    cleanup_required=False; durability_unverified=False
     try:
         # Precheck prevents needless writes; final hard-link is the atomic
         # no-replacement operation, including races and symlink destinations.
@@ -158,23 +160,72 @@ def write_owner_private(path,rows):
             writer=csv.DictWriter(f,fieldnames=list(rows[0]))
             writer.writeheader();writer.writerows(rows)
             f.flush();os.fsync(f.fileno())
-        # Same directory, no overwrite, no symlink following.
-        os.link(temp,path.name,src_dir_fd=parent_fd,dst_dir_fd=parent_fd,follow_symlinks=False)
-    finally:
-        if fd is not None:os.close(fd)
+        # Same directory, no overwrite, no symlink following. A successful
+        # link is the publication boundary: later errors cannot undo it.
         try:
-            if temp is not None:os.unlink(temp,dir_fd=parent_fd)
-        finally:
-            os.close(parent_fd)
+            os.link(temp,path.name,src_dir_fd=parent_fd,dst_dir_fd=parent_fd,follow_symlinks=False)
+        except OSError:
+            # An I/O failure may leave the syscall outcome uncertain. Read
+            # only the destination identity; never reattempt the link.
+            try:
+                observed=os.stat(path.name,dir_fd=parent_fd,follow_symlinks=False)
+            except FileNotFoundError:
+                raise
+            except OSError:
+                publication_unknown=True
+            else:
+                if (observed.st_dev,observed.st_ino)==(st.st_dev,st.st_ino):
+                    committed=True
+                else:
+                    raise
+        else:
+            committed=True
+    except (OSError,ValueError,TypeError,KeyError,csv.Error) as exc:
+        failure=exc
+    finally:
+        if fd is not None:
+            try:os.close(fd)
+            except OSError as exc:
+                if failure is None:failure=exc
+        if temp is not None and not publication_unknown:
+            try:os.unlink(temp,dir_fd=parent_fd)
+            except FileNotFoundError:pass
+            except OSError:cleanup_required=True
+        if committed:
+            # File bytes were synced prior to publication; directory sync is
+            # a separate durability claim. Preserve the complete destination.
+            try:os.fsync(parent_fd)
+            except OSError:durability_unverified=True
+        try:os.close(parent_fd)
+        except OSError as exc:
+            if committed:durability_unverified=True
+            elif failure is None:failure=exc
+    if publication_unknown:
+        return "PUBLICATION_UNKNOWN_CLEANUP_REQUIRED"
+    if committed:
+        if cleanup_required and durability_unverified:return "COMMITTED_CLEANUP_AND_DURABILITY_REQUIRED"
+        if cleanup_required:return "COMMITTED_CLEANUP_REQUIRED"
+        if durability_unverified:return "COMMITTED_DURABILITY_UNVERIFIED"
+        return "COMMITTED"
+    if cleanup_required:return "REFUSED_CLEANUP_REQUIRED"
+    if failure is not None:raise failure
+    raise ValueError("PRIVATE_OUTPUT_UNAVAILABLE")
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("owner_inventory");p.add_argument("--owner-private-out",type=Path)
     args=p.parse_args(argv)
     try:
         rows=plan(read_inventory(args.owner_inventory))
-        if args.owner_private_out:
-            write_owner_private(args.owner_private_out,rows)
     except (OSError,ValueError,TypeError,KeyError,csv.Error):
         print(json.dumps({"state":"HOLD","release_authority":False,"reason":"INVALID_OR_UNAVAILABLE_INVENTORY"}));return 2
-    print(json.dumps(aggregate(rows),indent=2,sort_keys=True));return 2
+    result=aggregate(rows)
+    if args.owner_private_out:
+        try:
+            output_state=write_owner_private(args.owner_private_out,rows)
+        except (OSError,ValueError,TypeError,KeyError,csv.Error):
+            print(json.dumps({"state":"HOLD","release_authority":False,"reason":"PRIVATE_OUTPUT_REFUSED_OR_UNAVAILABLE",
+                              "private_output_state":"REFUSED_OR_UNAVAILABLE","private_output_retry":"REVIEW_REQUIRED"}));return 2
+        result["private_output_state"]=output_state
+        result["private_output_retry"]="DO_NOT_RETRY_OR_OVERWRITE"
+    print(json.dumps(result,indent=2,sort_keys=True));return 2
 if __name__=="__main__":raise SystemExit(main())
