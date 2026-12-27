@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
+      - name: Install pinned distribution filename parser for offline audit tests
+        run: |
+          printf '%s\n' 'packaging==26.4 --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2' > "$RUNNER_TEMP/mirror-audit-requirements.txt"
+          python -m pip install --disable-pip-version-check --force-reinstall --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/mirror-audit-requirements.txt"
       - run: python tools/validate.py
       - run: python -m unittest discover -s tests -v
       - run: python tools/test_unmapped_reasons.py
