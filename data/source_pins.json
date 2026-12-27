@@ -677,10 +677,6 @@
    "reason": "unmapped_method_deferred"
   },
   {
-   "key": "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
-   "reason": "unmapped_method_deferred"
-  },
-  {
    "key": "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
    "reason": "card_method_deferred"
   },
@@ -1305,8 +1301,8 @@
    "reason": "override_method_deferred"
   }
  ],
- "backlog_total": 326,
- "generated": "2026-11-27T23:59:00Z",
+ "backlog_total": 325,
+ "generated": "2026-12-26T23:56:38Z",
  "pins": {
   "datasets/SZLHOLDINGS/SZLHOLDINGS": {
    "evidence_quote": "normalized name identity: asset id == szl-holdings/szlholdings.com (normalized asset name == normalized repo name), measured at fetch time",
@@ -1356,6 +1352,13 @@
    "readme_sha256": "289b7dbe242d37da8d12a0c5e1bf913749fb155503159cb04478173f760fce1b",
    "revision_sha": "4471d9c94220b2dff8ead40b3eb0edc3c763ecd7",
    "source_repo": "wink-observatory"
+  },
+  "models/SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent": {
+   "evidence_quote": "- Source: https://github.com/szl-holdings/szl-forge",
+   "pinned_utc": "2026-12-26T23:56:38Z",
+   "readme_sha256": "d0055b840ae013dcf29075a99548a7aecb0891ae0fee3ecedd21fc842e180e21",
+   "revision_sha": "3f9721424820e79a9fcd376d4e481f1609d7c545",
+   "source_repo": "szl-forge"
   },
   "spaces/SZLHOLDINGS/a11oy": {
    "evidence_quote": "normalized name identity: asset id == szl-holdings/a11oy (normalized asset name == normalized repo name), measured at fetch time",
@@ -1596,7 +1599,7 @@
    "source_repo": "yarqa"
   }
  },
- "pins_seed_batch": 1,
- "seed_scope": "batch-1: method==name assets with a Hub README at main",
- "source": "offline seeder v481: measured fetch (github head + hub readme), verify-after-read pass 2 stable"
+ "pins_seed_batch": 2,
+ "seed_scope": "Batch 1 preserved. Batch 2 adds the Forge ReceiptAgent source link only.",
+ "source": "Batch 1 used offline seeder v481. Batch 2 verified the GitHub main revision and raw public Hub card twice at ef4846e52ee8b9a9e4d2014a1339fb14781e54c8."
 }
