@@ -1,4 +1,5 @@
 """Synthetic metadata-only tests of exact source-binding admission and load."""
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -104,7 +105,7 @@ class IngestTests(unittest.TestCase):
                 snapshot_mutator(snap)
             db = str(root/"test.sqlite")
             loader.load(db, snap)
-            with sqlite3.connect(db) as c:
+            with closing(sqlite3.connect(db)) as c:
                 self.assertEqual(c.execute(
                     "SELECT alignment_state FROM asset_alignment WHERE asset_id=?",
                     (ASSET,)).fetchone()[0], expected_state)
