@@ -1,4 +1,4 @@
-"""Offline public-only projection candidate; observation origin is asserted, not verified."""
+"""Offline aggregate-only reconciliation report; supplied visibility is never attested."""
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
@@ -79,7 +79,7 @@ def public_set(snapshot, as_of):
 
 
 def public_repos(snapshot, as_of):
-    # Optional separate observation; without it no source hint may be retained.
+    # Optional separate asserted observation; counts can overlap but no names are emitted.
     if snapshot is None:
         return set()
     fields(snapshot, ("schema", "observed_at", "source", "rows"),
@@ -131,46 +131,47 @@ def existing_index(doc):
 
 
 def reconcile(snapshot, existing, as_of, github=None):
+    """Return aggregate review counts only; no input identity can leave this API."""
     public = public_set(snapshot, as_of)
-    allowed_repos = public_repos(github, as_of)
+    asserted_repos = public_repos(github, as_of)
     old = existing_index(existing)
-    stats = Counter()
     review = Counter()
-    families = Counter()
-    rows = []
-    for key in sorted(public, key=lambda k: (KINDS.index(k[0]), k[1])):
-        kind, ident = key
+    for key in public:
         row = old.get(key)
-        # A previously private row cannot carry its old hint into this projection.
         if row is None or row["private"]:
             review["new_or_previously_private"] += 1
-            family, method, source = "other", "unmapped", None
+        elif row["method"] == "unmapped":
+            review["legacy_unmapped"] += 1
+        elif row["source_repo"] not in asserted_repos:
+            review["hints_withheld_unconfirmed_source"] += 1
         else:
-            family, method, source = row["family"], row["method"], row["source_repo"]
-            if method != "unmapped" and source not in allowed_repos:
-                review["hints_withheld_unconfirmed_source"] += 1
-                method, source = "unmapped", None
-            elif method != "unmapped":
-                review["legacy_hints_retained_not_provenance"] += 1
-        rows.append(dict(id=ident,type=kind,private=False,source_repo=source,
-                         method=method,family=family))
-        stats[method] += 1
-        if method == "unmapped":
-            families[family] += 1
-    for k, row in old.items():
-        if k not in public:
-            review["withheld_old_private_rows" if row["private"] else "withheld_unconfirmed_public_rows"] += 1
-    result = dict(generated=snapshot["observed_at"],stats={m:stats[m] for m in METHODS},
-                  coverage={"total":len(rows),"mapped":len(rows)-stats["unmapped"],
-                            "unmapped":stats["unmapped"]},
-                  unmapped_family_counts=dict(sorted(families.items())),assets=rows)
-    summary = {"status":"SOURCE_CANDIDATE_ONLY","observation_origin":"SUPPLIED_OBSERVATION_UNVERIFIED",
-               "visibility_now":"NOT_ATTESTED","producer_identity":"NOT_ATTESTED",
-               "release_admission":"HOLD","coverage":result["coverage"],
-               "counts":{k:review[k] for k in ("new_or_previously_private",
-                "hints_withheld_unconfirmed_source","legacy_hints_retained_not_provenance",
-                "withheld_old_private_rows","withheld_unconfirmed_public_rows")}}
-    return result, summary
+            # An asserted public repository list is still not independently
+            # verified source identity or permission to disclose the hint.
+            review["asserted_source_hint_matches_not_provenance"] += 1
+    for key, row in old.items():
+        if key not in public:
+            review["withheld_old_private_rows" if row["private"] else
+                   "withheld_unconfirmed_public_rows"] += 1
+    # A valid-looking observation may be forged. Never return an asset-map-shaped
+    # object, typed IDs, repository names, source hints, hashes of IDs, or raw rows.
+    # The same HOLD envelope is returned by the API, CLI stdout and report file.
+    return {
+        "schema": "szl.public-reconciliation-hold-report/v2",
+        "status": "HOLD",
+        "release_admission": "HOLD",
+        "observation_origin": "SUPPLIED_OBSERVATION_UNVERIFIED",
+        "visibility_now": "NOT_ATTESTED",
+        "producer_identity": "NOT_ATTESTED",
+        "identifier_output": "DISABLED",
+        "counts": {
+            "asserted_observed_typed_rows": len(public),
+            **{key: review[key] for key in (
+                "new_or_previously_private", "legacy_unmapped",
+                "hints_withheld_unconfirmed_source",
+                "asserted_source_hint_matches_not_provenance",
+                "withheld_old_private_rows", "withheld_unconfirmed_public_rows")},
+        },
+    }
 
 
 def unique(pairs):
@@ -189,25 +190,33 @@ def load(path):
                       parse_constant=lambda _: (_ for _ in ()).throw(ReconcileError("invalid JSON constant")))
 
 
+class RedactedParser(argparse.ArgumentParser):
+    """argparse's default error prints unknown argument tokens and paths."""
+    def error(self, _message):
+        raise ReconcileError("invalid command arguments")
+
+
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--public-observation",required=True)
-    p.add_argument("--existing-map",required=True)
-    p.add_argument("--as-of",required=True)
+    p = RedactedParser(prog="reconcile_public_observation", description=__doc__,
+                       allow_abbrev=False)
+    p.add_argument("--public-observation", required=True)
+    p.add_argument("--existing-map", required=True)
+    p.add_argument("--as-of", required=True)
     p.add_argument("--public-github-observation")
-    p.add_argument("--candidate-out",help="Optional new output file; never overwrite")
-    a=p.parse_args(argv)
+    p.add_argument("--report-out", help="Optional aggregate HOLD report; never overwrite")
     try:
-        candidate,summary=reconcile(load(a.public_observation),load(a.existing_map),a.as_of,
-                                    load(a.public_github_observation) if a.public_github_observation else None)
-        if a.candidate_out:
-            # Exclusive creation: never replace a reviewed map or prior draft.
-            with Path(a.candidate_out).open("x",encoding="utf-8") as f:
-                f.write(json.dumps(candidate,sort_keys=True,separators=(",",":"))+"\n")
-    except (OSError,ValueError,TypeError,RecursionError):
+        a = p.parse_args(argv)
+        report = reconcile(load(a.public_observation), load(a.existing_map), a.as_of,
+                           load(a.public_github_observation) if a.public_github_observation else None)
+        encoded = json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n"
+        if a.report_out:
+            # No candidate rows exist; report is deliberately incompatible with asset_map.json.
+            with Path(a.report_out).open("x", encoding="utf-8") as f:
+                f.write(encoded)
+    except (OSError, ValueError, TypeError, RecursionError):
         print('{"status":"HOLD","reason":"invalid_or_unavailable_input_or_output"}')
         return 1
-    print(json.dumps(summary,sort_keys=True,separators=(",",":")))
+    print(encoded, end="")
     return 0
 
 
