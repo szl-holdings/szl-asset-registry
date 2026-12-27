@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
 if str(TOOLS_DIR) not in sys.path:
@@ -216,7 +217,7 @@ class CoverageCheckTest(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertFalse(payload["clean"])
         self.assertEqual(payload["violations"], [])
-        self.assertIn("hf_census_20261127.json", payload["error"])
+        self.assertEqual(payload["error"], "INPUT_INVALID")
 
     def test_input_error_malformed(self):
         root = self.fresh()
@@ -224,7 +225,41 @@ class CoverageCheckTest(unittest.TestCase):
         rc, payload = self.captured_main(root)
         self.assertEqual(rc, 2)
         self.assertFalse(payload["clean"])
-        self.assertIn("invalid JSON", payload["error"])
+        self.assertEqual(payload["error"], "INPUT_INVALID")
+
+    def test_cli_redacts_synthetic_private_rows_values_and_source_names(self):
+        root = self.fresh()
+        canary = "SYNTHETIC-PRIVATE-CANARY"
+        mutate(root, "asset_map", lambda m: m["assets"][1].update(
+            id="SZLHOLDINGS/" + canary, source_repo=canary))
+        original = coverage_check.collect_violations(root)
+        self.assertTrue(any(canary in entry for entry in original))
+        rc, payload = self.captured_main(root)
+        self.assertEqual(rc, 1)
+        self.assertFalse(payload["clean"])
+        self.assertEqual(len(payload["violations"]), len(original))
+        self.assertEqual(payload["violations"],
+                         sorted(v.partition(" ")[0] for v in original))
+        self.assertNotIn(canary, json.dumps(payload))
+        self.assertNotIn(str(root), json.dumps(payload))
+
+    def test_cli_redacts_exception_text_and_unknown_categories(self):
+        root = self.fresh()
+        canary = "SYNTHETIC-PATH-OR-IDENTITY"
+        for error, category in ((coverage_check.InputError(canary), "INPUT_INVALID"),
+                                (RuntimeError(canary), "INTERNAL_ERROR")):
+            with patch.object(coverage_check, "load_snapshots", side_effect=error):
+                rc, payload = self.captured_main(root)
+            self.assertEqual(rc, 2)
+            self.assertEqual(payload["error"], category)
+            self.assertNotIn(canary, json.dumps(payload))
+        with patch.object(coverage_check, "collect_violations",
+                          return_value=[canary, "COV013_SOURCE_REPO_NOT_IN_AUDIT " + canary]):
+            rc, payload = self.captured_main(root)
+        self.assertEqual(rc, 1)
+        self.assertEqual(payload["violations"],
+                         ["COV013_SOURCE_REPO_NOT_IN_AUDIT", "UNKNOWN_VIOLATION"])
+        self.assertNotIn(canary, json.dumps(payload))
 
     def test_determinism(self):
         root = self.fresh()
