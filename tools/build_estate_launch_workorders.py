@@ -16,7 +16,25 @@ GATES={
 PART=re.compile(r"[A-Za-z0-9_.-]{1,128}")
 SHA=re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 REQUIRED={"kind","identity","visibility","revision","archived","observed_artifact_hint","next_gate","production_state"}
-OPTIONAL={"root_evidence","workflow_file_count","qualification_note","observed_runtime_stage"}
+OPTIONAL={"root_evidence","workflow_file_count","qualification_note","observed_runtime_stage",
+          "observed_role_revision","observed_role_blob_sha"}
+MIRROR_HINT="szl.repository-role/mirror-stub-declaration-v1"
+GIT_SHA=re.compile(r"[0-9a-f]{40}")
+
+def mirror_declaration(row,kind,rev):
+    """Validate an opt-in observation, not a producer or retirement claim."""
+    marker=row.get("observed_artifact_hint")==MIRROR_HINT
+    source=row.get("observed_role_revision","")
+    blob=row.get("observed_role_blob_sha","")
+    if not marker and source=="" and blob=="":
+        return False
+    if (not marker or kind!="github_repository" or not isinstance(source,str)
+            or not isinstance(blob,str) or not GIT_SHA.fullmatch(source)
+            or set(source)=={"0"} or source!=rev or not GIT_SHA.fullmatch(blob)
+            or set(blob)=={"0"}):
+        raise ValueError("MIRROR_DECLARATION_INVALID")
+    return True
+
 MAX_ROWS=10000
 
 def read_inventory(path):
@@ -51,9 +69,14 @@ def plan(rows):
         archived=row.get("archived")
         if archived not in ("True","False") or (archived=="True" and kind!="github_repository"):
             raise ValueError("ARCHIVE_STATE_INVALID")
+        mirror=mirror_declaration(row,kind,rev)
         if archived=="True":
             gates=("PRESERVE_ARCHIVED_HISTORY","CANONICAL_PRODUCER_AND_POINTER_REVIEW","RIGHTS_AND_OWNER")
             disposition="ARCHIVED_REVIEW_ONLY"
+        elif mirror:
+            gates=("CANONICAL_PRODUCER_AND_POINTER_REVIEW","PRESERVE_REPOSITORY_HISTORY",
+                   "IDENTITY_AND_EXACT_SOURCE","RIGHTS_AND_OWNER","INDEPENDENT_REVIEW")
+            disposition="MIRROR_REVIEW_ONLY"
         else:
             gates=SHARED+GATES[kind]
             disposition="QUALIFICATION_REQUIRED"
