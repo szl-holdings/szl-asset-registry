@@ -5,6 +5,56 @@ ROOT=p.parents[1]
 s=importlib.util.spec_from_file_location("workorders",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 def row(kind="hf_model",name="SZLHOLDINGS/test",revision="a"*40,vis="public",archived="False"):
  return {"kind":kind,"identity":name,"revision":revision,"visibility":vis,"archived":archived}
+def mirror_row(kind="github_repository",revision="a"*40,vis="private",archived="False"):
+ r=row(kind=kind,name="szl-holdings/synthetic-mirror" if kind=="github_repository" else "SZLHOLDINGS/synthetic-mirror",revision=revision,vis=vis,archived=archived)
+ r.update(observed_artifact_hint=m.MIRROR_HINT,observed_role_revision=revision,observed_role_blob_sha="b"*40)
+ return r
+class MirrorDeclarationTests(unittest.TestCase):
+ def test_exact_declaration_stays_hold_and_does_not_claim_producer(self):
+  p=m.plan([mirror_row()])[0]
+  self.assertEqual(p["disposition"],"MIRROR_REVIEW_ONLY")
+  self.assertEqual(p["next_gate"],"CANONICAL_PRODUCER_AND_POINTER_REVIEW")
+  self.assertIn("PRESERVE_REPOSITORY_HISTORY",p["required_gates"])
+  self.assertNotIn("REPRODUCIBLE_BUILD",p["required_gates"])
+  self.assertEqual((p["state"],p["evidence_state"],p["release_authority"]),("HOLD","NOT_RUN","false"))
+ def test_freeform_and_name_not_authority(self):
+  r=row("github_repository","szl-holdings/synthetic-mirror")
+  r.update(observed_artifact_hint="Mirror stub for HF",observed_role_revision="",observed_role_blob_sha="")
+  self.assertEqual(m.plan([r])[0]["disposition"],"QUALIFICATION_REQUIRED")
+ def test_unqualified_marker_and_partial_fields_refused(self):
+  for field in ("observed_role_revision","observed_role_blob_sha","observed_artifact_hint"):
+   r=mirror_row();r.pop(field)
+   with self.subTest(field=field):self.assertRaisesRegex(ValueError,"MIRROR_DECLARATION_INVALID",m.plan,[r])
+ def test_stale_or_invalid_observation_refused(self):
+  for field,value in (("observed_role_revision","c"*40),("observed_role_blob_sha","0"*40),("observed_role_blob_sha","main"),("observed_role_blob_sha","b"*64)):
+   r=mirror_row();r[field]=value
+   with self.subTest(field=field,value=value):self.assertRaisesRegex(ValueError,"MIRROR_DECLARATION_INVALID",m.plan,[r])
+ def test_non_github_role_refused(self):
+  self.assertRaisesRegex(ValueError,"MIRROR_DECLARATION_INVALID",m.plan,[mirror_row(kind="hf_model")])
+ def test_archive_and_visibility_still_precede_review(self):
+  self.assertEqual(m.plan([mirror_row(archived="True")])[0]["disposition"],"ARCHIVED_REVIEW_ONLY")
+  self.assertEqual(m.plan([mirror_row(vis="unknown")])[0]["next_gate"],"VISIBILITY_AND_OWNER_CONFIRMATION")
+ def test_owner_entrypoint_aggregate_and_private_output(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as d:
+   path=pathlib.Path(d)/"in.csv";output=pathlib.Path(d)/"out.csv"
+   fields=sorted(m.REQUIRED|{"observed_role_revision","observed_role_blob_sha"})
+   r={k:"synthetic" for k in fields};r.update(mirror_row())
+   with path.open("w",encoding="utf-8",newline="") as f:
+    w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerow(r)
+   capture=io.StringIO()
+   with contextlib.redirect_stdout(capture):
+    self.assertEqual(m.main([str(path),"--owner-private-out",str(output)]),2)
+   result=json.loads(capture.getvalue())
+   self.assertEqual(result["by_disposition"],{"MIRROR_REVIEW_ONLY":1})
+   self.assertEqual(result["qualified_by_this_tool"],0)
+   self.assertFalse(result["release_authority"])
+   self.assertNotIn("synthetic-mirror",capture.getvalue())
+   self.assertNotIn("b"*40,capture.getvalue())
+   self.assertEqual(result["private_output_state"],"COMMITTED")
+   self.assertEqual(stat.S_IMODE(output.stat().st_mode),0o600)
+   with output.open(encoding="utf-8-sig",newline="") as f:
+    p=next(csv.DictReader(f));self.assertEqual(p["state"],"HOLD")
+    self.assertEqual(p["disposition"],"MIRROR_REVIEW_ONLY")
 class Tests(unittest.TestCase):
  def test_ordinary_model_not_operational(self):
   p=m.plan([row()])[0];self.assertEqual(p["state"],"HOLD");self.assertIn("HELDOUT_EVAL_BASELINES",p["required_gates"]);self.assertEqual(p["release_authority"],"false")
